@@ -21,7 +21,7 @@ func customers_start():
 		customer_appear()
 	else:
 		pass
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(15).timeout
 	customers_start()
 
 
@@ -43,26 +43,44 @@ func _print(msg):
 	temp.queue_free()
 
 func equip_item(item):
-	
-	$CanvasLayer/equip.text = item
-	equipped = item
-	
+	if equipped == "none" || item == "none":
+		$CanvasLayer/equip.text = item
+		equipped = item
+		return 1
+	else:
+		_print("Your hand isn't empty.")
+		return 0
 
 func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		_print("equip meat")
-		equip_item("meat1")
+		if equip_item("meat1"):
+			_print("equip meat")
 	
 func _on_grill_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		print("grill 0")
 		match_grill(0)
+func _on_grill_1_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		print("grill 1")
+		match_grill(1)
+func _on_grill_2_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		print("grill 2")
+		match_grill(2)
+func _on_grill_3_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		print("grill 3")
+		match_grill(3)
+
+
+
 
 var grills_case = [
-	0
+	0,0,0,0
 ]
 var grills_ids = [
-	0
+	0, 0, 0, 0
 ]
 
 # empty / meat1 / meat2 / meat3 
@@ -72,20 +90,20 @@ func match_grill(n):
 		0: grill_cook(n)
 		1: _print("still raw")
 		2: 
-			_print("good meat")
-			grills_case[n] = 0
-			$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
-			$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
-			equip_item("meat2")
-			grills_ids[n] += 1
+			if equip_item("meat2"):
+				_print("good meat")
+				grills_case[n] = 0
+				$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
+				$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
+				grills_ids[n] += 1
 		3: 
-			_print("bad meat")
-			grills_case[n] = 0
-			$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
-			$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
-			$map/table/Node2D/grill.get_child(n).get_node("meat3").visible = 0
-			equip_item("meat3")
-			grills_ids[n] += 1
+			if equip_item("meat3"):
+				_print("bad meat")
+				grills_case[n] = 0
+				$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
+				$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
+				$map/table/Node2D/grill.get_child(n).get_node("meat3").visible = 0
+				grills_ids[n] += 1
 			
 		
 		
@@ -149,26 +167,25 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 					equip_item("none")
 					
 			3:
-				equip_item("good_burger")
-				preparing_case = 0
-				$map/table/Node2D/preparing/down_bread.visible = 0
-				$map/table/Node2D/preparing/meat2.visible = 0
-				$map/table/Node2D/preparing/meat3.visible = 0
-				$map/table/Node2D/preparing/up_bread.visible = 0
+				if equip_item("good_burger"):
+					preparing_case = 0
+					$map/table/Node2D/preparing/down_bread.visible = 0
+					$map/table/Node2D/preparing/meat2.visible = 0
+					$map/table/Node2D/preparing/meat3.visible = 0
+					$map/table/Node2D/preparing/up_bread.visible = 0
 			5:
-				equip_item("bad_burger")
-				preparing_case = 0
-				$map/table/Node2D/preparing/down_bread.visible = 0
-				$map/table/Node2D/preparing/meat2.visible = 0
-				$map/table/Node2D/preparing/meat3.visible = 0
-				$map/table/Node2D/preparing/up_bread.visible = 0
+				if equip_item("bad_burger"):
+					preparing_case = 0
+					$map/table/Node2D/preparing/down_bread.visible = 0
+					$map/table/Node2D/preparing/meat2.visible = 0
+					$map/table/Node2D/preparing/meat3.visible = 0
+					$map/table/Node2D/preparing/up_bread.visible = 0
 
 
 func _on_bread_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		_print("took bread")
-		equip_item("bread")
-
+		if equip_item("bread"):
+			_print("took bread")
 
 func _on_basket_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -198,8 +215,8 @@ func customer_appear():
 	current_customers += 1
 	$map/customers.get_child(temp).visible = 1
 	customer_case[temp] = 1
-	temp = randi_range(0, menu.size()-1)
-	$map/customers.get_child(temp).get_node("order").text = menu[temp]
+	var temp2 = randi_range(0, menu.size()-1)
+	$map/customers.get_child(temp).get_node("order").text = menu[temp2]
 	
 	
 
@@ -241,6 +258,17 @@ func customer_interact(n):
 				
 			else:
 				_print("im still waiting")
-
-
 #
+
+func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		put_plate(0)
+
+var plate_case = ["empty", 0, 0, 0]
+
+func put_plate(n):
+	#print(plate_case)
+	#$map/plates.get_child(n)
+	if equipped == "none":
+		_print("nothing in hand")
+	

@@ -96,7 +96,7 @@ corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0.016438399, 0.0459783, 0.08098947, 1)
-skew = Vector2(0.375, 0)
+skew = Vector2(0.5, 0)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bekt7"]
 radius = 22.0
@@ -117,6 +117,23 @@ corner_radius_bottom_left = 25
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vlew8"]
 radius = 32.0
 height = 96.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir15t"]
+bg_color = Color(0.8, 0.8, 0.792, 1)
+skew = Vector2(0.295, 0)
+border_width_left = 7
+border_width_top = 7
+border_width_right = 7
+border_width_bottom = 7
+border_color = Color(0.9214348, 0.9217454, 0.91452676, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ncv88"]
+radius = 23.0
+height = 62.0
 
 [node name="game" type="Node2D" unique_id=1513445094]
 script = ExtResource("1_uwrxv")
@@ -518,7 +535,141 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
 [node name="grill0" type="Area2D" parent="map/table/Node2D/grill/0" unique_id=1143789292]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/0/grill0" unique_id=1187134393]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="1" type="Node2D" parent="map/table/Node2D/grill" unique_id=2035288994]
+position = Vector2(25, -51)
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/grill/1" unique_id=664355725]
+offset_left = -623.0
+offset_top = 98.0
+offset_right = -556.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="meat1" type="Panel" parent="map/table/Node2D/grill/1" unique_id=74811274]
 visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/table/Node2D/grill/1" unique_id=1676486234]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/table/Node2D/grill/1" unique_id=652468156]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="grill1" type="Area2D" parent="map/table/Node2D/grill/1" unique_id=2147059058]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/1/grill1" unique_id=1466321075]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="2" type="Node2D" parent="map/table/Node2D/grill" unique_id=518134131]
+position = Vector2(106, -51)
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/grill/2" unique_id=233064827]
+offset_left = -623.0
+offset_top = 98.0
+offset_right = -556.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="meat1" type="Panel" parent="map/table/Node2D/grill/2" unique_id=1045796139]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/table/Node2D/grill/2" unique_id=1565759374]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/table/Node2D/grill/2" unique_id=589217230]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="grill2" type="Area2D" parent="map/table/Node2D/grill/2" unique_id=2084117891]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/2/grill2" unique_id=2084470088]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="3" type="Node2D" parent="map/table/Node2D/grill" unique_id=1989280802]
+position = Vector2(81, 1)
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/grill/3" unique_id=398310339]
+offset_left = -623.0
+offset_top = 98.0
+offset_right = -556.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
+
+[node name="meat1" type="Panel" parent="map/table/Node2D/grill/3" unique_id=75492179]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/table/Node2D/grill/3" unique_id=1311421874]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/table/Node2D/grill/3" unique_id=159670573]
+visible = false
+offset_left = -609.0
+offset_top = 105.0
+offset_right = -569.0
+offset_bottom = 137.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="grill3" type="Area2D" parent="map/table/Node2D/grill/3" unique_id=1616555085]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/3/grill3" unique_id=1746743400]
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
@@ -547,6 +698,52 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/basket/basket_area" unique_id=768593499]
 position = Vector2(580, 305)
 shape = SubResource("CapsuleShape2D_vlew8")
+
+[node name="plates" type="Node2D" parent="map" unique_id=1069025668]
+
+[node name="plate0" type="Node2D" parent="map/plates" unique_id=1925903003]
+
+[node name="Panel3" type="Panel" parent="map/plates/plate0" unique_id=869159903]
+offset_left = -447.0
+offset_top = 96.0
+offset_right = -384.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
+
+[node name="plate0" type="Area2D" parent="map/plates/plate0" unique_id=376648156]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/plates/plate0/plate0" unique_id=1518452142]
+position = Vector2(-415, 119)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="meat1" type="Panel" parent="map/plates/plate0" unique_id=134125283]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/plates/plate0" unique_id=926549707]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/plates/plate0" unique_id=2064420259]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673015012]
 
@@ -599,5 +796,9 @@ text = "Sell"
 [connection signal="input_event" from="map/table/Node2D/bread_container/Panel/bread_container_area" to="." method="_on_bread_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/preparing/preparing_area" to="." method="_on_preparing_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/0/grill0" to="." method="_on_grill_0_input_event"]
+[connection signal="input_event" from="map/table/Node2D/grill/1/grill1" to="." method="_on_grill_1_input_event"]
+[connection signal="input_event" from="map/table/Node2D/grill/2/grill2" to="." method="_on_grill_2_input_event"]
+[connection signal="input_event" from="map/table/Node2D/grill/3/grill3" to="." method="_on_grill_3_input_event"]
 [connection signal="input_event" from="map/table/basket/basket_area" to="." method="_on_basket_area_input_event"]
+[connection signal="input_event" from="map/plates/plate0/plate0" to="." method="_on_plate_0_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]

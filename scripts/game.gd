@@ -12,12 +12,24 @@ var game_on = 0
 func start_game():
 	print("game start")
 	game_on = 1
+	customers_start()
+
+var current_customers = 0
+
+func customers_start():
+	if current_customers < 3:
+		customer_appear()
+	else:
+		pass
+	await get_tree().create_timer(5).timeout
+	customers_start()
+
 
 func check_event(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		return 1
 
-var equipped = null
+var equipped = "none"
 
 func _print(msg):
 	#pass
@@ -31,8 +43,10 @@ func _print(msg):
 	temp.queue_free()
 
 func equip_item(item):
+	
 	$CanvasLayer/equip.text = item
 	equipped = item
+	
 
 func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -171,5 +185,62 @@ var money = 0
 func sell(amount):
 	money += amount
 	$CanvasLayer/money.text = "money: " + str(money)
+
+var menu = [
+	"Burger"
+]
+
+func customer_appear():
+	var temp = randi_range(0,2)
+	while $map/customers.get_child(temp).visible == true:
+		temp = randi_range(0,2)
+	
+	current_customers += 1
+	$map/customers.get_child(temp).visible = 1
+	customer_case[temp] = 1
+	temp = randi_range(0, menu.size()-1)
+	$map/customers.get_child(temp).get_node("order").text = menu[temp]
+	
+	
+
+var customer_case = [
+	0, 0, 0
+]
+
+func _on_cusomter_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		customer_interact(0)
+func _on_cusomter_2_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		customer_interact(1)
+func _on_cusomter_3_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		customer_interact(2)
+
+
+
+
+func customer_interact(n):
+	match customer_case[n]:
+		1:
+			if equipped == "good_burger":
+				_print("thanks")
+				equip_item("none")
+				customer_case[0] = 0
+				$map/customers.get_child(n).visible = 0
+				current_customers -= 1
+				sell(20)
+			elif equipped == "bad_burger":
+				_print("huh")
+				equip_item("none")
+				customer_case[0] = 0
+				$map/customers.get_child(n).visible = 0
+				current_customers -= 1
+				
+				sell(5)
+				
+			else:
+				_print("im still waiting")
+
 
 #

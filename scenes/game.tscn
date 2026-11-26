@@ -11,6 +11,25 @@ bg_color = Color(0.30819124, 0.6011039, 0.73943883, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iywne"]
 bg_color = Color(0.28235295, 0.64705884, 0.14509805, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlew8"]
+bg_color = Color(0, 0, 0, 0.40784314)
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_8jhjc"]
+radius = 39.0
+height = 116.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_lbhrr"]
+radius = 54.0
+height = 120.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_iywne"]
+radius = 31.0
+height = 120.0
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqjtg"]
 bg_color = Color(0.36914596, 0.20037824, 0.037521865, 1)
 skew = Vector2(0.5, 0)
@@ -127,22 +146,180 @@ offset_bottom = 360.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iywne")
 
-[node name="Node2D" type="Node2D" parent="map" unique_id=1674529160]
+[node name="customers" type="Node2D" parent="map" unique_id=1674529160]
 
-[node name="Frame00001" type="Sprite2D" parent="map/Node2D" unique_id=8747924]
+[node name="customer0" type="Node2D" parent="map/customers" unique_id=1519697370]
 visible = false
+
+[node name="Frame00001" type="Sprite2D" parent="map/customers/customer0" unique_id=8747924]
 position = Vector2(-396, 58)
 texture = ExtResource("3_lnu2h")
 
-[node name="Frame00002" type="Sprite2D" parent="map/Node2D" unique_id=1471725387]
+[node name="Panel" type="Panel" parent="map/customers/customer0" unique_id=1603289575]
+offset_left = -323.0
+offset_top = -234.0
+offset_right = -155.0
+offset_bottom = -156.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel2" type="Panel" parent="map/customers/customer0" unique_id=1542645805]
+offset_left = -313.0
+offset_top = -160.0
+offset_right = -293.0
+offset_bottom = -140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel3" type="Panel" parent="map/customers/customer0" unique_id=1825195913]
+offset_left = -329.0
+offset_top = -145.0
+offset_right = -309.0
+offset_bottom = -125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel4" type="Panel" parent="map/customers/customer0" unique_id=1384233063]
+offset_left = -349.0
+offset_top = -137.0
+offset_right = -329.0
+offset_bottom = -117.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="order" type="Label" parent="map/customers/customer0" unique_id=2020948680]
+offset_left = -290.0
+offset_top = -212.0
+offset_right = -181.0
+offset_bottom = -177.0
+theme_override_font_sizes/font_size = 25
+text = "1 burger."
+
+[node name="cusomter1_area" type="Area2D" parent="map/customers/customer0" unique_id=2041680624]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=416098434]
+position = Vector2(-395, -121)
+shape = SubResource("CapsuleShape2D_8jhjc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=901938281]
+position = Vector2(-427, -12)
+shape = SubResource("CapsuleShape2D_lbhrr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=277559564]
+position = Vector2(-375, -12)
+shape = SubResource("CapsuleShape2D_iywne")
+
+[node name="customer1" type="Node2D" parent="map/customers" unique_id=636862458]
 visible = false
-position = Vector2(-6, 58)
+position = Vector2(401, 0)
+
+[node name="Frame00001" type="Sprite2D" parent="map/customers/customer1" unique_id=1652270931]
+position = Vector2(-396, 58)
 texture = ExtResource("3_lnu2h")
 
-[node name="Frame00003" type="Sprite2D" parent="map/Node2D" unique_id=1647202674]
+[node name="Panel" type="Panel" parent="map/customers/customer1" unique_id=544920264]
+offset_left = -323.0
+offset_top = -234.0
+offset_right = -155.0
+offset_bottom = -156.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel2" type="Panel" parent="map/customers/customer1" unique_id=680299721]
+offset_left = -313.0
+offset_top = -160.0
+offset_right = -293.0
+offset_bottom = -140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel3" type="Panel" parent="map/customers/customer1" unique_id=144147505]
+offset_left = -329.0
+offset_top = -145.0
+offset_right = -309.0
+offset_bottom = -125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel4" type="Panel" parent="map/customers/customer1" unique_id=432723555]
+offset_left = -349.0
+offset_top = -137.0
+offset_right = -329.0
+offset_bottom = -117.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="order" type="Label" parent="map/customers/customer1" unique_id=678067242]
+offset_left = -290.0
+offset_top = -212.0
+offset_right = -181.0
+offset_bottom = -177.0
+theme_override_font_sizes/font_size = 25
+text = "1 burger."
+
+[node name="cusomter2_area" type="Area2D" parent="map/customers/customer1" unique_id=1790617010]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer1/cusomter2_area" unique_id=1122850775]
+position = Vector2(-395, -121)
+shape = SubResource("CapsuleShape2D_8jhjc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/customers/customer1/cusomter2_area" unique_id=1345042979]
+position = Vector2(-427, -12)
+shape = SubResource("CapsuleShape2D_lbhrr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer1/cusomter2_area" unique_id=2021286304]
+position = Vector2(-375, -12)
+shape = SubResource("CapsuleShape2D_iywne")
+
+[node name="customer2" type="Node2D" parent="map/customers" unique_id=802164254]
 visible = false
-position = Vector2(376, 58)
+position = Vector2(772, 0)
+
+[node name="Frame00001" type="Sprite2D" parent="map/customers/customer2" unique_id=2106928389]
+position = Vector2(-396, 58)
 texture = ExtResource("3_lnu2h")
+
+[node name="Panel" type="Panel" parent="map/customers/customer2" unique_id=700220305]
+offset_left = -323.0
+offset_top = -234.0
+offset_right = -155.0
+offset_bottom = -156.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel2" type="Panel" parent="map/customers/customer2" unique_id=1227534039]
+offset_left = -313.0
+offset_top = -160.0
+offset_right = -293.0
+offset_bottom = -140.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel3" type="Panel" parent="map/customers/customer2" unique_id=1225792516]
+offset_left = -329.0
+offset_top = -145.0
+offset_right = -309.0
+offset_bottom = -125.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="Panel4" type="Panel" parent="map/customers/customer2" unique_id=1918411710]
+offset_left = -349.0
+offset_top = -137.0
+offset_right = -329.0
+offset_bottom = -117.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
+
+[node name="order" type="Label" parent="map/customers/customer2" unique_id=133441295]
+offset_left = -290.0
+offset_top = -212.0
+offset_right = -181.0
+offset_bottom = -177.0
+theme_override_font_sizes/font_size = 25
+text = "1 burger."
+
+[node name="cusomter3_area" type="Area2D" parent="map/customers/customer2" unique_id=62373818]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer2/cusomter3_area" unique_id=164939407]
+position = Vector2(-395, -121)
+shape = SubResource("CapsuleShape2D_8jhjc")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/customers/customer2/cusomter3_area" unique_id=1515462035]
+position = Vector2(-427, -12)
+shape = SubResource("CapsuleShape2D_lbhrr")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer2/cusomter3_area" unique_id=500951347]
+position = Vector2(-375, -12)
+shape = SubResource("CapsuleShape2D_iywne")
 
 [node name="table" type="Node2D" parent="map" unique_id=261539203]
 
@@ -407,6 +584,7 @@ theme_override_font_sizes/font_size = 39
 text = "money: 0"
 
 [node name="sell" type="Button" parent="CanvasLayer" unique_id=1219581967]
+visible = false
 offset_left = 1120.0
 offset_top = 197.0
 offset_right = 1214.0
@@ -414,6 +592,9 @@ offset_bottom = 268.0
 theme_override_font_sizes/font_size = 45
 text = "Sell"
 
+[connection signal="input_event" from="map/customers/customer0/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
+[connection signal="input_event" from="map/customers/customer1/cusomter2_area" to="." method="_on_cusomter_2_area_input_event"]
+[connection signal="input_event" from="map/customers/customer2/cusomter3_area" to="." method="_on_cusomter_3_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/meat_container/Panel/meat_container_area" to="." method="_on_meat_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/bread_container/Panel/bread_container_area" to="." method="_on_bread_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/preparing/preparing_area" to="." method="_on_preparing_area_input_event"]

@@ -25,8 +25,8 @@ bg_color = Color(0.32419044, 0.17256188, 0.030878453, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
 bg_color = Color(0.20371777, 0.09972445, 0.012431764, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
-size = Vector2(174, 86)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(151, 145)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
 bg_color = Color(0.6343545, 0.20984882, 0.5197683, 1)
@@ -38,6 +38,9 @@ corner_radius_bottom_left = 25
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0tnpc"]
 bg_color = Color(0, 0, 0, 1)
 border_color = Color(0.23416293, 0.11793072, 0.01623419, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(153, 139)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
 bg_color = Color(0.69953525, 0.56175864, 0.21245739, 1)
@@ -54,6 +57,9 @@ corner_radius_bottom_left = 25
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvuet"]
 bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
 skew = Vector2(0.295, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
+size = Vector2(174, 86)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtaks"]
 bg_color = Color(0.39487812, 0.17835954, 0.14531654, 1)
@@ -76,6 +82,22 @@ skew = Vector2(0.375, 0)
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bekt7"]
 radius = 22.0
 height = 64.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trtic"]
+bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vlew8"]
+radius = 32.0
+height = 96.0
 
 [node name="game" type="Node2D" unique_id=1513445094]
 script = ExtResource("1_uwrxv")
@@ -146,13 +168,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_lnu2h")
 offset_left = -642.0
 offset_top = 152.0
 offset_right = 639.0
-offset_bottom = 360.0
+offset_bottom = 340.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="Node2D" type="Node2D" parent="map/table" unique_id=43583069]
 
 [node name="meat_container" type="Node2D" parent="map/table/Node2D" unique_id=32707585]
+position = Vector2(0, -16)
 
 [node name="Panel" type="Panel" parent="map/table/Node2D/meat_container" unique_id=364807887]
 offset_left = -600.0
@@ -165,9 +188,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 [node name="meat_container_area" type="Area2D" parent="map/table/Node2D/meat_container/Panel" unique_id=2090102954]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/meat_container/Panel/meat_container_area" unique_id=508309987]
-visible = false
 position = Vector2(77.5, 70.5)
-shape = SubResource("RectangleShape2D_vlew8")
+shape = SubResource("RectangleShape2D_lbhrr")
 
 [node name="Panel4" type="Panel" parent="map/table/Node2D/meat_container/Panel" unique_id=1314689091]
 layout_mode = 0
@@ -187,6 +209,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0tnpc")
 
 [node name="bread_container" type="Node2D" parent="map/table/Node2D" unique_id=151562958]
+position = Vector2(0, -16)
 
 [node name="Panel" type="Panel" parent="map/table/Node2D/bread_container" unique_id=247217288]
 offset_left = -412.0
@@ -199,9 +222,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 [node name="bread_container_area" type="Area2D" parent="map/table/Node2D/bread_container/Panel" unique_id=1018163618]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/bread_container/Panel/bread_container_area" unique_id=280478258]
-visible = false
 position = Vector2(77.5, 70.5)
-shape = SubResource("RectangleShape2D_vlew8")
+shape = SubResource("RectangleShape2D_iywne")
 
 [node name="Panel4" type="Panel" parent="map/table/Node2D/bread_container/Panel" unique_id=1543270669]
 layout_mode = 0
@@ -324,6 +346,31 @@ position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
+[node name="basket" type="Node2D" parent="map/table" unique_id=2071571903]
+position = Vector2(-3, 2)
+
+[node name="Panel4" type="Panel" parent="map/table/basket" unique_id=333439773]
+offset_left = 544.0
+offset_top = 255.0
+offset_right = 616.0
+offset_bottom = 353.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
+
+[node name="Panel5" type="Panel" parent="map/table/basket" unique_id=82049650]
+offset_left = 544.0
+offset_top = 255.0
+offset_right = 616.0
+offset_bottom = 287.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
+
+[node name="basket_area" type="Area2D" parent="map/table/basket" unique_id=1202598588]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/basket/basket_area" unique_id=768593499]
+position = Vector2(580, 305)
+shape = SubResource("CapsuleShape2D_vlew8")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673015012]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1027529985]
@@ -339,7 +386,37 @@ theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 39
 text = "Hello"
 
+[node name="equip" type="Label" parent="CanvasLayer" unique_id=337635388]
+offset_left = 1008.0
+offset_top = 69.0
+offset_right = 1150.0
+offset_bottom = 147.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 39
+text = "none"
+
+[node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
+offset_left = 1008.0
+offset_top = 129.0
+offset_right = 1150.0
+offset_bottom = 207.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 39
+text = "money: 0"
+
+[node name="sell" type="Button" parent="CanvasLayer" unique_id=1219581967]
+offset_left = 1120.0
+offset_top = 197.0
+offset_right = 1214.0
+offset_bottom = 268.0
+theme_override_font_sizes/font_size = 45
+text = "Sell"
+
 [connection signal="input_event" from="map/table/Node2D/meat_container/Panel/meat_container_area" to="." method="_on_meat_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/bread_container/Panel/bread_container_area" to="." method="_on_bread_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/preparing/preparing_area" to="." method="_on_preparing_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/0/grill0" to="." method="_on_grill_0_input_event"]
+[connection signal="input_event" from="map/table/basket/basket_area" to="." method="_on_basket_area_input_event"]
+[connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]

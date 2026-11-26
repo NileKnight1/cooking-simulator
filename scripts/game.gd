@@ -30,11 +30,14 @@ func _print(msg):
 	await get_tree().create_timer(3.0).timeout
 	temp.queue_free()
 
+func equip_item(item):
+	$CanvasLayer/equip.text = item
+	equipped = item
 
 func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_print("equip meat")
-		equipped = "meat1"
+		equip_item("meat1")
 	
 func _on_grill_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -44,6 +47,10 @@ func _on_grill_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 var grills_case = [
 	0
 ]
+var grills_ids = [
+	0
+]
+
 # empty / meat1 / meat2 / meat3 
 
 func match_grill(n):
@@ -55,22 +62,25 @@ func match_grill(n):
 			grills_case[n] = 0
 			$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
 			$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
-			equipped = "meat2"
+			equip_item("meat2")
+			grills_ids[n] += 1
 		3: 
 			_print("bad meat")
 			grills_case[n] = 0
 			$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 0
 			$map/table/Node2D/grill.get_child(n).get_node("meat2").visible = 0
 			$map/table/Node2D/grill.get_child(n).get_node("meat3").visible = 0
-			equipped = "meat3"
+			equip_item("meat3")
+			grills_ids[n] += 1
 			
 		
 		
 
 func grill_cook(n):
 	if equipped == "meat1":
+		var temp = grills_ids[n]
 		_print("cooking")
-		equipped = null
+		equip_item("none")
 		$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 1
 		grills_case[n] = 1
 		await get_tree().create_timer(3).timeout
@@ -79,6 +89,7 @@ func grill_cook(n):
 		_print("meat ready")
 		await get_tree().create_timer(3).timeout
 		if grills_case[n] == 0: return
+		if temp != grills_ids[n]: return
 		_print("meat damage")
 		$map/table/Node2D/grill.get_child(n).get_node("meat3").visible = 1
 		grills_case[n] = 3
@@ -95,7 +106,7 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 				if equipped == "bread":
 					$map/table/Node2D/preparing/down_bread.visible = 1
 					preparing_case = 1
-					equipped = null
+					equip_item("none")
 					
 				else:
 					_print("bring bread")
@@ -103,11 +114,11 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 				if equipped == "meat2":
 					$map/table/Node2D/preparing/meat2.visible = 1
 					preparing_case = 2
-					equipped = null
+					equip_item("none")
 				elif equipped == "meat3":
 					$map/table/Node2D/preparing/meat3.visible = 1
 					preparing_case = 4
-					equipped = null
+					equip_item("none")
 					
 				else:
 					_print("bring meat")
@@ -115,23 +126,23 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 				if equipped == "bread":
 					$map/table/Node2D/preparing/up_bread.visible = 1
 					preparing_case = 3
-					equipped = null
+					equip_item("none")
 					
 			4:
 				if equipped == "bread":
 					$map/table/Node2D/preparing/up_bread.visible = 1
 					preparing_case = 5
-					equipped = null
+					equip_item("none")
 					
 			3:
-				equipped = "good_burger"
+				equip_item("good_burger")
 				preparing_case = 0
 				$map/table/Node2D/preparing/down_bread.visible = 0
 				$map/table/Node2D/preparing/meat2.visible = 0
 				$map/table/Node2D/preparing/meat3.visible = 0
 				$map/table/Node2D/preparing/up_bread.visible = 0
 			5:
-				equipped = "bad_burger"
+				equip_item("bad_burger")
 				preparing_case = 0
 				$map/table/Node2D/preparing/down_bread.visible = 0
 				$map/table/Node2D/preparing/meat2.visible = 0
@@ -142,7 +153,23 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 func _on_bread_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_print("took bread")
-		equipped = "bread"
+		equip_item("bread")
 
+
+func _on_basket_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		equip_item("none")
+
+func _on_sell_pressed() -> void:
+	match equipped:
+		"good_burger": sell(20)
+		"bad_burger": sell(5)
+		
+
+var money = 0
+
+func sell(amount):
+	money += amount
+	$CanvasLayer/money.text = "money: " + str(money)
 
 #

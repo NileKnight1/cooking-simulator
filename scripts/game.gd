@@ -24,7 +24,6 @@ func customers_start():
 	await get_tree().create_timer(15).timeout
 	customers_start()
 
-
 func check_event(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		return 1
@@ -162,23 +161,35 @@ func sell(amount):
 	$CanvasLayer/money.text = "Money: " + str(money) + "$"
 
 var menu = [
-	"Burger"
+	"meat2",
+	"lettuce",
+	"cheese"
 ]
 
 var sat_val_dec = 2
 
 func customer_appear():
 	var temp = randi_range(0,2)
-	while $map/customers.get_child(temp).visible == true:
-		temp = randi_range(0,2)
+	#while $map/customers.get_child(temp).visible == true:
+		#temp = randi_range(0,2)
 	
 	var id = customer_ids[temp]
 	
 	current_customers += 1
 	$map/customers.get_child(temp).visible = 1
 	customer_case[temp] = 1
-	var temp2 = randi_range(0, menu.size()-1)
-	$map/customers.get_child(temp).get_node("order").text = menu[temp2]
+	
+	
+	#$map/customers.get_child(temp).get_node("order").text = menu[temp2]
+	
+	_put_item("bread", $map/customers.get_child(temp))
+	for i in range(2):
+		var temp2 = randi_range(0, menu.size()-1)
+		_put_item(menu[temp2],  $map/customers.get_child(temp))
+	
+	_put_item("bread", $map/customers.get_child(temp))
+	
+	
 	
 	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
 	bar.value = 100
@@ -186,7 +197,7 @@ func customer_appear():
 	while bar.value != 0:
 		await get_tree().create_timer(1).timeout
 		bar.value -= sat_val_dec
-		_print("-1")
+		#_print("-1")
 		#_print(str(bar.value))
 		#print("ID " + str(id))
 		#print("customer_ids[temp] " + str(customer_ids[temp]))
@@ -210,13 +221,13 @@ var customer_case = [
 
 func _on_cusomter_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		customer_interact(0)
+		_customer_interact(0)
 func _on_cusomter_2_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		customer_interact(1)
+		_customer_interact(1)
 func _on_cusomter_3_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		customer_interact(2)
+		_customer_interact(2)
 
 
 func customer_interact(n):
@@ -247,7 +258,43 @@ func customer_interact(n):
 				
 			else:
 				_print("im still waiting") 
-#
+
+func _customer_interact(n):
+	if customer_case[n]:
+		if equipped != "complex":
+			_print("im still waiting") 
+		else:
+			var hand = $CanvasLayer/items.get_child(0)
+			var order = $map/customers.get_child(n).get_node("items").get_child(0)
+			var mistakes = 0
+			for i in range(min(hand.get_child_count(),order.get_child_count())):
+				#print(order.get_child(i).get_theme_stylebox("panel").bg_color)
+				#print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
+				if order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
+					mistakes += 1
+			_print(str(mistakes))
+			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
+			
+			_equip_item("none")
+			$map/customers.get_child(n).visible = 0
+			current_customers -= 1
+			var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
+			_print(str(bar_value))
+			sell(1.3*bar_value)
+			customer_ids[n] += 1
+			#customer_appear()
+			
+				
+			
+var menu_colors = [
+	"(0.6995, 0.5618, 0.2125, 1.0)", #breaed
+	"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
+	"(0.3949, 0.1784, 0.1453, 1.0)", #meat2
+	"(0.1567, 0.0529, 0.0381, 1.0)", #meat3
+	"(1.0, 0.854, 0.27, 1.0)", #lettuce
+	"(0.6998, 0.9605, 0.3215, 1.0)", #cheese
+]
+
 
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):

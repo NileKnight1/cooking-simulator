@@ -248,14 +248,6 @@ offset_right = -329.0
 offset_bottom = -117.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
 
-[node name="order" type="Label" parent="map/customers/customer0" unique_id=2020948680]
-offset_left = -290.0
-offset_top = -212.0
-offset_right = -181.0
-offset_bottom = -177.0
-theme_override_font_sizes/font_size = 25
-text = "1 burger."
-
 [node name="cusomter1_area" type="Area2D" parent="map/customers/customer0" unique_id=2041680624]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=416098434]
@@ -287,6 +279,9 @@ offset_bottom = -189.0
 value = 100.0
 texture_under = SubResource("GradientTexture2D_vlew8")
 texture_progress = SubResource("GradientTexture2D_8jhjc")
+
+[node name="items" type="Node2D" parent="map/customers/customer0" unique_id=1812115454]
+position = Vector2(-271, -299)
 
 [node name="customer1" type="Node2D" parent="map/customers" unique_id=636862458]
 visible = false
@@ -364,6 +359,9 @@ value = 100.0
 texture_under = SubResource("GradientTexture2D_vlew8")
 texture_progress = SubResource("GradientTexture2D_8jhjc")
 
+[node name="items" type="Node2D" parent="map/customers/customer1" unique_id=1420016932]
+position = Vector2(-271, -299)
+
 [node name="customer2" type="Node2D" parent="map/customers" unique_id=802164254]
 visible = false
 position = Vector2(772, 0)
@@ -439,6 +437,9 @@ offset_bottom = -189.0
 value = 100.0
 texture_under = SubResource("GradientTexture2D_vlew8")
 texture_progress = SubResource("GradientTexture2D_8jhjc")
+
+[node name="items" type="Node2D" parent="map/customers/customer2" unique_id=1395918124]
+position = Vector2(-271, -299)
 
 [node name="table" type="Node2D" parent="map" unique_id=261539203]
 

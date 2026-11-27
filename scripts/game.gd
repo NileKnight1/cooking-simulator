@@ -43,7 +43,18 @@ func _print(msg):
 	temp.queue_free()
 
 func equip_item(item):
-	if equipped == "none" || item == "none":
+	if equipped == "none" && item != "none":
+		$CanvasLayer/equip.text = item
+		equipped = item
+		#for i in $CanvasLayer/equipped_items.get_children():
+			#i.visible = 0
+			#print("x")
+		
+		$CanvasLayer/equipped_items.get_node(equipped).visible = 1
+		
+		return 1
+	elif item == "none":
+		$CanvasLayer/equipped_items.get_node(equipped).visible = 0
 		$CanvasLayer/equip.text = item
 		equipped = item
 		return 1
@@ -235,8 +246,6 @@ func _on_cusomter_3_area_input_event(viewport: Node, event: InputEvent, shape_id
 		customer_interact(2)
 
 
-
-
 func customer_interact(n):
 	match customer_case[n]:
 		1:
@@ -263,12 +272,49 @@ func customer_interact(n):
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		put_plate(0)
+func _on_plate_1_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		put_plate(1)
+func _on_plate_2_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		put_plate(2)
+func _on_plate_3_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		put_plate(3)
 
-var plate_case = ["empty", 0, 0, 0]
+
+
+
+var plate_case = ["none", "none", "none", "none"]
 
 func put_plate(n):
 	#print(plate_case)
 	#$map/plates.get_child(n)
-	if equipped == "none":
+	if plate_case[n] == "none" && equipped == "none":
 		_print("nothing in hand")
+	elif plate_case[n] != "none" && equipped == "none":
+		equip_item(plate_case[n])
+		plate_case[n] = "none"
+		$map/plates.get_child(n).get_node(equipped).visible = 0
+		#_print("pl")
+	elif plate_case[n] != "none" && equipped != "none":
+		#_print("You hand isn't empty")
+		_print("here")
+		var temp = plate_case[n]
+		$map/plates.get_child(n).get_node(plate_case[n]).visible = 0
+		plate_case[n] = equipped
+		$map/plates.get_child(n).get_node(plate_case[n]).visible = 1
+		equip_item("none")
+		equip_item(temp)
+		
+		#
+		#$map/plates.get_child(n).get_node(equipped).visible = 1
+	else:
+		
+		plate_case[n] = equipped
+		$map/plates.get_child(n).get_node(equipped).visible = 1
+		equip_item("none")
+		
+		
 	
+ 

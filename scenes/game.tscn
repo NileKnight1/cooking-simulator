@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b7yf1f6uhwd47" path="res://assets/bgs1.png" id="2_yqjtg"]
 [ext_resource type="Texture2D" uid="uid://c77ra0gl8ofq4" path="res://assets/frame_00001.png" id="3_lnu2h"]
 [ext_resource type="FontFile" uid="uid://babqk7aj6snro" path="res://assets/Fredoka-Bold.ttf" id="4_lbhrr"]
+[ext_resource type="Texture2D" uid="uid://cf4vbjcbrx4di" path="res://assets/istockphoto-524626093-612x612-removebg-preview.png" id="5_iywne"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
 bg_color = Color(0.30819124, 0.6011039, 0.73943883, 1)
@@ -745,6 +746,393 @@ offset_bottom = 135.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
 
+[node name="bread" type="Panel" parent="map/plates/plate0" unique_id=1369885158]
+visible = false
+offset_left = -437.0
+offset_top = 104.0
+offset_right = -397.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="good_burger" type="Node2D" parent="map/plates/plate0" unique_id=437886629]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate0/good_burger" unique_id=1432491837]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat2" type="Panel" parent="map/plates/plate0/good_burger" unique_id=764433387]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate0/good_burger" unique_id=791441015]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="bad_burger" type="Node2D" parent="map/plates/plate0" unique_id=46756148]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate0/bad_burger" unique_id=1192407327]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat3" type="Panel" parent="map/plates/plate0/bad_burger" unique_id=2071306123]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate0/bad_burger" unique_id=2077497480]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="plate1" type="Node2D" parent="map/plates" unique_id=1601708043]
+position = Vector2(18, -52)
+
+[node name="Panel3" type="Panel" parent="map/plates/plate1" unique_id=159590667]
+offset_left = -447.0
+offset_top = 96.0
+offset_right = -384.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
+
+[node name="plate1" type="Area2D" parent="map/plates/plate1" unique_id=615269692]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/plates/plate1/plate1" unique_id=114128948]
+position = Vector2(-415, 119)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="meat1" type="Panel" parent="map/plates/plate1" unique_id=85889494]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/plates/plate1" unique_id=332650023]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/plates/plate1" unique_id=2138032316]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="bread" type="Panel" parent="map/plates/plate1" unique_id=66577756]
+visible = false
+offset_left = -437.0
+offset_top = 104.0
+offset_right = -397.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="good_burger" type="Node2D" parent="map/plates/plate1" unique_id=1660271748]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate1/good_burger" unique_id=1591909608]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat2" type="Panel" parent="map/plates/plate1/good_burger" unique_id=1883780161]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate1/good_burger" unique_id=1917016750]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="bad_burger" type="Node2D" parent="map/plates/plate1" unique_id=723976019]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate1/bad_burger" unique_id=1555281974]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat3" type="Panel" parent="map/plates/plate1/bad_burger" unique_id=679208609]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate1/bad_burger" unique_id=794994198]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="plate2" type="Node2D" parent="map/plates" unique_id=1379047015]
+position = Vector2(73, 0)
+
+[node name="Panel3" type="Panel" parent="map/plates/plate2" unique_id=1698960941]
+offset_left = -447.0
+offset_top = 96.0
+offset_right = -384.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
+
+[node name="plate2" type="Area2D" parent="map/plates/plate2" unique_id=1691553334]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/plates/plate2/plate2" unique_id=2113881881]
+position = Vector2(-415, 119)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="meat1" type="Panel" parent="map/plates/plate2" unique_id=56544718]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/plates/plate2" unique_id=291998139]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/plates/plate2" unique_id=1678532639]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="bread" type="Panel" parent="map/plates/plate2" unique_id=78769426]
+visible = false
+offset_left = -437.0
+offset_top = 104.0
+offset_right = -397.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="good_burger" type="Node2D" parent="map/plates/plate2" unique_id=431361838]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate2/good_burger" unique_id=1895908127]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat2" type="Panel" parent="map/plates/plate2/good_burger" unique_id=2134742478]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate2/good_burger" unique_id=461333932]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="bad_burger" type="Node2D" parent="map/plates/plate2" unique_id=1352231037]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate2/bad_burger" unique_id=1884928976]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat3" type="Panel" parent="map/plates/plate2/bad_burger" unique_id=1911145763]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate2/bad_burger" unique_id=527980369]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="plate3" type="Node2D" parent="map/plates" unique_id=423557897]
+position = Vector2(91, -52)
+
+[node name="Panel3" type="Panel" parent="map/plates/plate3" unique_id=1505826838]
+offset_left = -447.0
+offset_top = 96.0
+offset_right = -384.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
+
+[node name="plate3" type="Area2D" parent="map/plates/plate3" unique_id=1862874171]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/plates/plate3/plate3" unique_id=1257451700]
+position = Vector2(-415, 119)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="meat1" type="Panel" parent="map/plates/plate3" unique_id=1886257194]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="map/plates/plate3" unique_id=522308627]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="map/plates/plate3" unique_id=429419030]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="bread" type="Panel" parent="map/plates/plate3" unique_id=661683100]
+visible = false
+offset_left = -437.0
+offset_top = 104.0
+offset_right = -397.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="good_burger" type="Node2D" parent="map/plates/plate3" unique_id=1401730038]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate3/good_burger" unique_id=706498329]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat2" type="Panel" parent="map/plates/plate3/good_burger" unique_id=267566010]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate3/good_burger" unique_id=946132041]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="bad_burger" type="Node2D" parent="map/plates/plate3" unique_id=272839306]
+visible = false
+
+[node name="down_bread" type="Panel" parent="map/plates/plate3/bad_burger" unique_id=1171606599]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat3" type="Panel" parent="map/plates/plate3/bad_burger" unique_id=811575817]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="up_bread" type="Panel" parent="map/plates/plate3/bad_burger" unique_id=1604788926]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673015012]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1027529985]
@@ -761,6 +1149,7 @@ theme_override_font_sizes/font_size = 39
 text = "Hello"
 
 [node name="equip" type="Label" parent="CanvasLayer" unique_id=337635388]
+visible = false
 offset_left = 1008.0
 offset_top = 69.0
 offset_right = 1150.0
@@ -772,9 +1161,9 @@ text = "none"
 
 [node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
 offset_left = 1008.0
-offset_top = 129.0
-offset_right = 1150.0
-offset_bottom = 207.0
+offset_top = 170.0
+offset_right = 1164.0
+offset_bottom = 248.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 39
@@ -789,6 +1178,105 @@ offset_bottom = 268.0
 theme_override_font_sizes/font_size = 45
 text = "Sell"
 
+[node name="hand" type="Sprite2D" parent="CanvasLayer" unique_id=1784474100]
+position = Vector2(845.00006, 675)
+scale = Vector2(0.36935383, 0.5710783)
+texture = ExtResource("5_iywne")
+
+[node name="equipped_items" type="Node2D" parent="CanvasLayer" unique_id=1202744826]
+position = Vector2(1805, 357)
+scale = Vector2(2.3599987, 2.3599987)
+
+[node name="meat1" type="Panel" parent="CanvasLayer/equipped_items" unique_id=2113730473]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="meat2" type="Panel" parent="CanvasLayer/equipped_items" unique_id=1642599334]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="meat3" type="Panel" parent="CanvasLayer/equipped_items" unique_id=2006469041]
+visible = false
+offset_left = -436.0
+offset_top = 103.0
+offset_right = -396.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="bread" type="Panel" parent="CanvasLayer/equipped_items" unique_id=2075346299]
+visible = false
+offset_left = -437.0
+offset_top = 104.0
+offset_right = -397.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="good_burger" type="Node2D" parent="CanvasLayer/equipped_items" unique_id=851347150]
+visible = false
+
+[node name="down_bread" type="Panel" parent="CanvasLayer/equipped_items/good_burger" unique_id=514979286]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat2" type="Panel" parent="CanvasLayer/equipped_items/good_burger" unique_id=1223530418]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtaks")
+
+[node name="up_bread" type="Panel" parent="CanvasLayer/equipped_items/good_burger" unique_id=1212045101]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="bad_burger" type="Node2D" parent="CanvasLayer/equipped_items" unique_id=309032145]
+visible = false
+
+[node name="down_bread" type="Panel" parent="CanvasLayer/equipped_items/bad_burger" unique_id=951687972]
+offset_left = -437.0
+offset_top = 105.0
+offset_right = -397.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat3" type="Panel" parent="CanvasLayer/equipped_items/bad_burger" unique_id=344894558]
+offset_left = -437.0
+offset_top = 97.0
+offset_right = -397.0
+offset_bottom = 129.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvpfn")
+
+[node name="up_bread" type="Panel" parent="CanvasLayer/equipped_items/bad_burger" unique_id=702567350]
+offset_left = -437.0
+offset_top = 94.0
+offset_right = -397.0
+offset_bottom = 122.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
 [connection signal="input_event" from="map/customers/customer0/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
 [connection signal="input_event" from="map/customers/customer1/cusomter2_area" to="." method="_on_cusomter_2_area_input_event"]
 [connection signal="input_event" from="map/customers/customer2/cusomter3_area" to="." method="_on_cusomter_3_area_input_event"]
@@ -801,4 +1289,8 @@ text = "Sell"
 [connection signal="input_event" from="map/table/Node2D/grill/3/grill3" to="." method="_on_grill_3_input_event"]
 [connection signal="input_event" from="map/table/basket/basket_area" to="." method="_on_basket_area_input_event"]
 [connection signal="input_event" from="map/plates/plate0/plate0" to="." method="_on_plate_0_input_event"]
+[connection signal="input_event" from="map/plates/plate1/plate1" to="." method="_on_plate_1_input_event"]
+[connection signal="input_event" from="map/plates/plate2/plate2" to="." method="_on_plate_0_input_event"]
+[connection signal="input_event" from="map/plates/plate2/plate2" to="." method="_on_plate_2_input_event"]
+[connection signal="input_event" from="map/plates/plate3/plate3" to="." method="_on_plate_3_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]

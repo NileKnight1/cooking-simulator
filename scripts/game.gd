@@ -212,16 +212,20 @@ var money = 0
 
 func sell(amount):
 	money += amount
-	$CanvasLayer/money.text = "money: " + str(money)
+	$CanvasLayer/money.text = "Money: " + str(money) + "$"
 
 var menu = [
 	"Burger"
 ]
 
+var sat_val_dec = 2
+
 func customer_appear():
 	var temp = randi_range(0,2)
 	while $map/customers.get_child(temp).visible == true:
 		temp = randi_range(0,2)
+	
+	var id = customer_ids[temp]
 	
 	current_customers += 1
 	$map/customers.get_child(temp).visible = 1
@@ -229,7 +233,29 @@ func customer_appear():
 	var temp2 = randi_range(0, menu.size()-1)
 	$map/customers.get_child(temp).get_node("order").text = menu[temp2]
 	
+	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
+	bar.value = 100
 	
+	while bar.value != 0:
+		await get_tree().create_timer(1).timeout
+		bar.value -= sat_val_dec
+		_print("-1")
+		#_print(str(bar.value))
+		print("ID " + str(id))
+		print("customer_ids[temp] " + str(customer_ids[temp]))
+		if id != customer_ids[temp]:
+			return
+		#if bar.value == 0: break
+	
+	_print("bye")
+	customer_case[0] = 0
+	$map/customers.get_child(temp).visible = 0
+	current_customers -= 1
+	customer_ids[temp] += 1
+
+
+
+var customer_ids = [0, 0, 0]
 
 var customer_case = [
 	0, 0, 0
@@ -250,12 +276,16 @@ func customer_interact(n):
 	match customer_case[n]:
 		1:
 			if equipped == "good_burger":
-				_print("thanks")
 				equip_item("none")
 				customer_case[0] = 0
 				$map/customers.get_child(n).visible = 0
 				current_customers -= 1
-				sell(20)
+				var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
+				#_print("thanks")
+				_print(str(bar_value))
+				sell(1.3*bar_value)
+				customer_ids[n] += 1
+				
 			elif equipped == "bad_burger":
 				_print("huh")
 				equip_item("none")
@@ -263,10 +293,13 @@ func customer_interact(n):
 				$map/customers.get_child(n).visible = 0
 				current_customers -= 1
 				
-				sell(5)
+				var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
+				sell(0.3*bar_value)
+				
+				customer_ids[n] += 1
 				
 			else:
-				_print("im still waiting")
+				_print("im still waiting") 
 #
 
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

@@ -31,6 +31,33 @@ height = 120.0
 radius = 31.0
 height = 120.0
 
+[sub_resource type="Gradient" id="Gradient_u5sy4"]
+offsets = PackedFloat32Array(0, 0.2943723, 1)
+colors = PackedColorArray(0.6818911, 0, 0.21303907, 1, 0.90492207, 0.72226566, 0, 1, 0.06499994, 0.78, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gee14"]
+gradient = SubResource("Gradient_u5sy4")
+height = 18
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rysoc"]
+texture = SubResource("GradientTexture2D_gee14")
+
+[sub_resource type="Gradient" id="Gradient_iywne"]
+offsets = PackedFloat32Array(0)
+colors = PackedColorArray(0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_vlew8"]
+gradient = SubResource("Gradient_iywne")
+height = 18
+
+[sub_resource type="Gradient" id="Gradient_p57ef"]
+offsets = PackedFloat32Array(0, 0.2943723, 1)
+colors = PackedColorArray(0.6818911, 0, 0.21303907, 1, 0.90492207, 0.72226566, 0, 1, 0.06499994, 0.78, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8jhjc"]
+gradient = SubResource("Gradient_p57ef")
+height = 18
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yqjtg"]
 bg_color = Color(0.36914596, 0.20037824, 0.037521865, 1)
 skew = Vector2(0.5, 0)
@@ -223,6 +250,24 @@ shape = SubResource("CapsuleShape2D_lbhrr")
 position = Vector2(-375, -12)
 shape = SubResource("CapsuleShape2D_iywne")
 
+[node name="sat" type="Node2D" parent="map/customers/customer0" unique_id=1438902871]
+
+[node name="Panel" type="Panel" parent="map/customers/customer0/sat" unique_id=1298537206]
+offset_left = -416.0
+offset_top = -209.0
+offset_right = -348.0
+offset_bottom = -187.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rysoc")
+
+[node name="bar" type="TextureProgressBar" parent="map/customers/customer0/sat" unique_id=467658627]
+offset_left = -414.0
+offset_top = -207.0
+offset_right = -350.0
+offset_bottom = -189.0
+value = 100.0
+texture_under = SubResource("GradientTexture2D_vlew8")
+texture_progress = SubResource("GradientTexture2D_8jhjc")
+
 [node name="customer1" type="Node2D" parent="map/customers" unique_id=636862458]
 visible = false
 position = Vector2(401, 0)
@@ -281,6 +326,24 @@ shape = SubResource("CapsuleShape2D_lbhrr")
 position = Vector2(-375, -12)
 shape = SubResource("CapsuleShape2D_iywne")
 
+[node name="sat" type="Node2D" parent="map/customers/customer1" unique_id=1375899870]
+
+[node name="Panel" type="Panel" parent="map/customers/customer1/sat" unique_id=1452777236]
+offset_left = -416.0
+offset_top = -209.0
+offset_right = -348.0
+offset_bottom = -187.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rysoc")
+
+[node name="bar" type="TextureProgressBar" parent="map/customers/customer1/sat" unique_id=1964838273]
+offset_left = -414.0
+offset_top = -207.0
+offset_right = -350.0
+offset_bottom = -189.0
+value = 100.0
+texture_under = SubResource("GradientTexture2D_vlew8")
+texture_progress = SubResource("GradientTexture2D_8jhjc")
+
 [node name="customer2" type="Node2D" parent="map/customers" unique_id=802164254]
 visible = false
 position = Vector2(772, 0)
@@ -338,6 +401,24 @@ shape = SubResource("CapsuleShape2D_lbhrr")
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer2/cusomter3_area" unique_id=500951347]
 position = Vector2(-375, -12)
 shape = SubResource("CapsuleShape2D_iywne")
+
+[node name="sat" type="Node2D" parent="map/customers/customer2" unique_id=1929819345]
+
+[node name="Panel" type="Panel" parent="map/customers/customer2/sat" unique_id=1979428302]
+offset_left = -416.0
+offset_top = -209.0
+offset_right = -348.0
+offset_bottom = -187.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_rysoc")
+
+[node name="bar" type="TextureProgressBar" parent="map/customers/customer2/sat" unique_id=773859801]
+offset_left = -414.0
+offset_top = -207.0
+offset_right = -350.0
+offset_bottom = -189.0
+value = 100.0
+texture_under = SubResource("GradientTexture2D_vlew8")
+texture_progress = SubResource("GradientTexture2D_8jhjc")
 
 [node name="table" type="Node2D" parent="map" unique_id=261539203]
 
@@ -1138,11 +1219,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1027529985]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1336107196]
-visible = false
-offset_left = 24.0
-offset_top = 17.0
-offset_right = 166.0
-offset_bottom = 95.0
+offset_left = 912.0
+offset_top = 20.0
+offset_right = 1054.0
+offset_bottom = 98.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 39
@@ -1160,14 +1240,14 @@ theme_override_font_sizes/font_size = 39
 text = "none"
 
 [node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
-offset_left = 1008.0
-offset_top = 170.0
-offset_right = 1164.0
-offset_bottom = 248.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 30.0
+offset_top = 11.0
+offset_right = 186.0
+offset_bottom = 89.0
+theme_override_colors/font_color = Color(0.67, 0, 0.26800007, 1)
 theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 39
-text = "money: 0"
+theme_override_font_sizes/font_size = 55
+text = "Money: 0$"
 
 [node name="sell" type="Button" parent="CanvasLayer" unique_id=1219581967]
 visible = false
@@ -1290,7 +1370,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
 [connection signal="input_event" from="map/table/basket/basket_area" to="." method="_on_basket_area_input_event"]
 [connection signal="input_event" from="map/plates/plate0/plate0" to="." method="_on_plate_0_input_event"]
 [connection signal="input_event" from="map/plates/plate1/plate1" to="." method="_on_plate_1_input_event"]
-[connection signal="input_event" from="map/plates/plate2/plate2" to="." method="_on_plate_0_input_event"]
 [connection signal="input_event" from="map/plates/plate2/plate2" to="." method="_on_plate_2_input_event"]
 [connection signal="input_event" from="map/plates/plate3/plate3" to="." method="_on_plate_3_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]

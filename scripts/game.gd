@@ -270,18 +270,26 @@ var plate_case = ["none", "none", "none", "none"]
 func put_plate(n):
 	#print(plate_case)
 	#$map/plates.get_child(n)
-	if plate_case[n] == "none" && equipped == "none":
+	
+	if plate_case[n] == "none" && equipped == "complex":
+		_put_item(equipped, $map/plates.get_child(n))
+		plate_case[n] = "complex"
+		_equip_item("none")
+	elif plate_case[n] == "complex" && equipped == "none":
+		_equip_item($map/plates.get_child(n).get_node("items"))
+		remove_item($map/plates.get_child(n).get_node("items"))
+		plate_case[n] = "none"
+		
+	elif plate_case[n] == "none" && equipped == "none":
 		_print("nothing in hand")
 	elif plate_case[n] != "none" && equipped == "none":
 		_equip_item(plate_case[n])
 		plate_case[n] = "none"
 		remove_item($map/plates.get_child(n))
-		
 	elif plate_case[n] != "none" && equipped != "none":
 		_print("here")
 		var temp = plate_case[n]
 		remove_item($map/plates.get_child(n))
-		
 		plate_case[n] = equipped
 		put_item(plate_case[n], $map/plates.get_child(n))
 		_equip_item("none")
@@ -353,13 +361,14 @@ func put_item(item, loc, remove = 0):
 	loc.add_child(temp)
 
 func _put_item(item, loc, ):
-	print(loc.get_node("items").get_child_count())
+	#print(loc.get_node("items").get_child_count())
 	
 	if item == "complex":
 		#temp = item.duplicate()
 		#equipped = "complex"
 		var temp = $CanvasLayer/items.get_child(0).duplicate()
 		loc.get_node("items").add_child(temp)
+		
 		
 		return
 	

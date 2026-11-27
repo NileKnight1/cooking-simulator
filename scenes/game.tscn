@@ -743,6 +743,8 @@ position = Vector2(-415, 119)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_ncv88")
 
+[node name="items" type="Node2D" parent="map/plates/plate0" unique_id=1005732374]
+
 [node name="items" type="Node2D" parent="map" unique_id=1344294600]
 
 [node name="cheese" type="Panel" parent="map/items" unique_id=1789911042]

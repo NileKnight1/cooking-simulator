@@ -62,11 +62,6 @@ func equip_item(item):
 		_print("Your hand isn't empty.")
 		return 0
 
-func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if check_event(event):
-		if equip_item("meat1"):
-			_print("equip meat")
-	
 func _on_grill_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		print("grill 0")
@@ -192,11 +187,6 @@ func _on_preparing_area_input_event(viewport: Node, event: InputEvent, shape_idx
 					$map/table/Node2D/preparing/meat3.visible = 0
 					$map/table/Node2D/preparing/up_bread.visible = 0
 
-
-func _on_bread_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if check_event(event):
-		if equip_item("bread"):
-			_print("took bread")
 
 func _on_basket_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -349,5 +339,28 @@ func put_plate(n):
 		equip_item("none")
 		
 		
+func _on_lettuce_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("lettuce", 1)
+func _on_cheese_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("cheese", 1)
+func _on_bread_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("bread", 1)
+func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("meat1", 1)
+
+func _equip_item(item, src = 0):
+	if src && item == equipped:
+		$CanvasLayer/items.get_child(0).queue_free()
+		equipped = "none"
+	elif equipped == "none":
+		var temp = $map/items.get_node(item).duplicate()
+		$CanvasLayer/items.add_child(temp)
+		equipped = item
 	
- 
+	
+	
+	

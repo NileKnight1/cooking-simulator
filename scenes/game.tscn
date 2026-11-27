@@ -90,7 +90,19 @@ border_color = Color(0.23416293, 0.11793072, 0.01623419, 1)
 size = Vector2(153, 139)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
-bg_color = Color(0.69953525, 0.56175864, 0.21245739, 1)
+bg_color = Color(0.76156545, 0.5974676, 0.116562314, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.41957775, 0.3316852, 0.10606686, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1j6l"]
+bg_color = Color(0.8402181, 0.6610207, 0.13931748, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -136,6 +148,41 @@ skew = Vector2(0.5, 0)
 radius = 22.0
 height = 64.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
+bg_color = Color(0.016438399, 0.0459783, 0.08098947, 1)
+skew = Vector2(-0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_264po"]
+bg_color = Color(0.81, 0.80244005, 0.74520004, 1)
+skew = Vector2(-0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1kice"]
+bg_color = Color(0.49428302, 0.44790745, 0.14120907, 1)
+skew = Vector2(-0.5, 0)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hdxto"]
+radius = 29.937683
+height = 104.59741
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5newe"]
+bg_color = Color(0.8842496, 0.6009115, 0.73867214, 1)
+skew = Vector2(0.295, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37s47"]
+bg_color = Color(0.7792914, 0.7792914, 0.7792913, 1)
+skew = Vector2(0.295, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bt5mj"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(0.295, 0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bekt7"]
+size = Vector2(110, 59)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhx41"]
+bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
+skew = Vector2(0.5, 0)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trtic"]
 bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
 border_width_left = 1
@@ -178,6 +225,18 @@ corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvpfn"]
 bg_color = Color(0.15672615, 0.05287116, 0.038103968, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pl11u"]
+bg_color = Color(0.8402181, 0.6610207, 0.13931748, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.41957775, 0.3316852, 0.10606686, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
@@ -319,14 +378,6 @@ offset_right = -329.0
 offset_bottom = -117.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
 
-[node name="order" type="Label" parent="map/customers/customer1" unique_id=678067242]
-offset_left = -290.0
-offset_top = -212.0
-offset_right = -181.0
-offset_bottom = -177.0
-theme_override_font_sizes/font_size = 25
-text = "1 burger."
-
 [node name="cusomter2_area" type="Area2D" parent="map/customers/customer1" unique_id=1790617010]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer1/cusomter2_area" unique_id=1122850775]
@@ -397,14 +448,6 @@ offset_top = -137.0
 offset_right = -329.0
 offset_bottom = -117.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
-
-[node name="order" type="Label" parent="map/customers/customer2" unique_id=133441295]
-offset_left = -290.0
-offset_top = -212.0
-offset_right = -181.0
-offset_bottom = -177.0
-theme_override_font_sizes/font_size = 25
-text = "1 burger."
 
 [node name="cusomter3_area" type="Area2D" parent="map/customers/customer2" unique_id=62373818]
 
@@ -530,6 +573,58 @@ offset_right = 52.0
 offset_bottom = 135.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="potatoes_container" type="Node2D" parent="map/table/Node2D" unique_id=5020837]
+position = Vector2(789, -16)
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/potatoes_container" unique_id=1010334106]
+offset_left = -412.0
+offset_top = 194.0
+offset_right = -258.0
+offset_bottom = 334.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="potatoes_container" type="Area2D" parent="map/table/Node2D/potatoes_container/Panel" unique_id=965723528]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/potatoes_container/Panel/potatoes_container" unique_id=1889373162]
+position = Vector2(77.5, 70.5)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Panel4" type="Panel" parent="map/table/Node2D/potatoes_container/Panel" unique_id=1468634329]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 97.0
+offset_right = 52.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
+
+[node name="packets_container" type="Node2D" parent="map/table/Node2D" unique_id=721624789]
+position = Vector2(789, -16)
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/packets_container" unique_id=495813918]
+offset_left = -412.0
+offset_top = 194.0
+offset_right = -258.0
+offset_bottom = 334.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="potatoes_container" type="Area2D" parent="map/table/Node2D/packets_container/Panel" unique_id=1854861890]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/packets_container/Panel/potatoes_container" unique_id=1775883299]
+position = Vector2(77.5, 70.5)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="Panel4" type="Panel" parent="map/table/Node2D/packets_container/Panel" unique_id=784683870]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 97.0
+offset_right = 52.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
 
 [node name="cheese_container" type="Node2D" parent="map/table/Node2D" unique_id=451533873]
 position = Vector2(182, -16)
@@ -697,6 +792,111 @@ position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
+[node name="fryer" type="Node2D" parent="map/table/Node2D" unique_id=1733665971]
+
+[node name="Panel" type="Panel" parent="map/table/Node2D/fryer" unique_id=1565417797]
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
+
+[node name="Panel4" type="Panel" parent="map/table/Node2D/fryer" unique_id=181358602]
+offset_left = 569.0
+offset_top = 136.0
+offset_right = 590.0
+offset_bottom = 160.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
+
+[node name="Panel2" type="Panel" parent="map/table/Node2D/fryer" unique_id=173264834]
+offset_left = 515.0
+offset_top = 57.0
+offset_right = 590.0
+offset_bottom = 133.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_264po")
+
+[node name="Panel3" type="Panel" parent="map/table/Node2D/fryer" unique_id=1993989581]
+offset_left = 517.0
+offset_top = 59.026665
+offset_right = 588.0
+offset_bottom = 130.97333
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1kice")
+
+[node name="fryer" type="Area2D" parent="map/table/Node2D/fryer" unique_id=2114777889]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/fryer/fryer" unique_id=608101507]
+position = Vector2(537, 90.000015)
+rotation = -0.3675562
+shape = SubResource("CapsuleShape2D_hdxto")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/table/Node2D/fryer/fryer" unique_id=897599685]
+position = Vector2(574.00006, 100.000015)
+rotation = -0.3675562
+shape = SubResource("CapsuleShape2D_hdxto")
+
+[node name="items" type="Node2D" parent="map/table/Node2D/fryer" unique_id=1641163234]
+position = Vector2(653.00006, 24.999985)
+rotation = 1.2418357
+
+[node name="cutting_board" type="Node2D" parent="map/table/Node2D" unique_id=1206661236]
+
+[node name="Panel2" type="Panel" parent="map/table/Node2D/cutting_board" unique_id=544258953]
+offset_left = 173.0
+offset_top = 137.0
+offset_right = 264.0
+offset_bottom = 197.405
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5newe")
+
+[node name="Panel4" type="Panel" parent="map/table/Node2D/cutting_board" unique_id=1692174141]
+offset_left = 184.0
+offset_top = 126.0
+offset_right = 187.02605
+offset_bottom = 149.95363
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_37s47")
+
+[node name="Panel3" type="Panel" parent="map/table/Node2D/cutting_board" unique_id=1443552591]
+offset_left = 187.0
+offset_top = 136.0
+offset_right = 190.02605
+offset_bottom = 159.95363
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
+
+[node name="cutting_board" type="Area2D" parent="map/table/Node2D/cutting_board" unique_id=1144695332]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/cutting_board/cutting_board" unique_id=928133535]
+position = Vector2(219, 106.5)
+shape = SubResource("RectangleShape2D_bekt7")
+
+[node name="items" type="Node2D" parent="map/table/Node2D/cutting_board" unique_id=1701124484]
+position = Vector2(189, -8)
+
+[node name="packing_board" type="Node2D" parent="map/table/Node2D" unique_id=218146988]
+
+[node name="Panel2" type="Panel" parent="map/table/Node2D/packing_board" unique_id=1399105596]
+offset_left = 396.0
+offset_top = 145.0
+offset_right = 487.0
+offset_bottom = 209.24344
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bhx41")
+
+[node name="Area2D" type="Area2D" parent="map/table/Node2D/packing_board" unique_id=2147374158]
+
 [node name="basket" type="Node2D" parent="map/table" unique_id=2071571903]
 position = Vector2(-3, 2)
 
@@ -795,6 +995,80 @@ offset_right = 52.0
 offset_bottom = 135.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="potato" type="Panel" parent="map/items" unique_id=2036608584]
+offset_left = 12.0
+offset_top = 97.0
+offset_right = 52.0
+offset_bottom = 135.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
+
+[node name="potato_cut" type="Node2D" parent="map/items" unique_id=1030239369]
+
+[node name="potato" type="Panel" parent="map/items/potato_cut" unique_id=1858841252]
+offset_left = 16.0
+offset_top = 103.0
+offset_right = 21.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato2" type="Panel" parent="map/items/potato_cut" unique_id=988657493]
+offset_left = 16.0
+offset_top = 103.0
+offset_right = 21.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato3" type="Panel" parent="map/items/potato_cut" unique_id=2019221266]
+offset_left = 21.0
+offset_top = 103.0
+offset_right = 26.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato4" type="Panel" parent="map/items/potato_cut" unique_id=1157425999]
+offset_left = 26.0
+offset_top = 103.0
+offset_right = 31.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato5" type="Panel" parent="map/items/potato_cut" unique_id=1848235532]
+offset_left = 31.0
+offset_top = 103.0
+offset_right = 36.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato6" type="Panel" parent="map/items/potato_cut" unique_id=105763158]
+offset_left = 36.0
+offset_top = 103.0
+offset_right = 41.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato7" type="Panel" parent="map/items/potato_cut" unique_id=966140982]
+offset_left = 41.0
+offset_top = 103.0
+offset_right = 46.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
+
+[node name="potato8" type="Panel" parent="map/items/potato_cut" unique_id=1517225288]
+offset_left = 46.0
+offset_top = 103.0
+offset_right = 51.0
+offset_bottom = 132.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pl11u")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=673015012]
 
@@ -948,6 +1222,8 @@ scale = Vector2(2.3599987, 2.3599987)
 [connection signal="input_event" from="map/customers/customer2/cusomter3_area" to="." method="_on_cusomter_3_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/meat_container/Panel/meat_container_area" to="." method="_on_meat_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/bread_container/Panel/bread_container_area" to="." method="_on_bread_container_area_input_event"]
+[connection signal="input_event" from="map/table/Node2D/potatoes_container/Panel/potatoes_container" to="." method="_on_potatoes_container_input_event"]
+[connection signal="input_event" from="map/table/Node2D/packets_container/Panel/potatoes_container" to="." method="_on_potatoes_container_input_event"]
 [connection signal="input_event" from="map/table/Node2D/cheese_container/Panel/cheese_container" to="." method="_on_cheese_container_input_event"]
 [connection signal="input_event" from="map/table/Node2D/lettuce_container/Panel/lettuce_container" to="." method="_on_lettuce_container_area_input_event"]
 [connection signal="input_event" from="map/table/Node2D/preparing/preparing_area" to="." method="_on_preparing_input_event"]
@@ -955,6 +1231,8 @@ scale = Vector2(2.3599987, 2.3599987)
 [connection signal="input_event" from="map/table/Node2D/grill/1/grill1" to="." method="_on_grill_1_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/2/grill2" to="." method="_on_grill_2_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/3/grill3" to="." method="_on_grill_3_input_event"]
+[connection signal="input_event" from="map/table/Node2D/fryer/fryer" to="." method="_on_fryer_input_event"]
+[connection signal="input_event" from="map/table/Node2D/cutting_board/cutting_board" to="." method="_on_cutting_board_input_event"]
 [connection signal="input_event" from="map/table/basket/basket_area" to="." method="_on_basket_area_input_event"]
 [connection signal="input_event" from="map/plates/plate0/plate0" to="." method="_on_plate_0_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]

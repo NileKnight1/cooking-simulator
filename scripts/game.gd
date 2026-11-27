@@ -24,9 +24,12 @@ func customers_start():
 	await get_tree().create_timer(15).timeout
 	customers_start()
 
-func check_event(event):
-	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
-		return 1
+func check_event(event, right = 0):
+	if event is InputEventMouseButton and event.pressed:
+		if !right and event.button_index == MOUSE_BUTTON_LEFT:
+			return 1
+		elif right and event.button_index == MOUSE_BUTTON_RIGHT:
+			return 1
 
 var equipped = "none"
 
@@ -403,7 +406,9 @@ func put_item(item, loc, remove = 0):
 		temp = item.duplicate()
 		equipped = "complex"
 	else:
+		#print("item:" + str(item))
 		temp = $map/items.get_node(item).duplicate()
+		
 	
 	loc.add_child(temp)
 
@@ -484,3 +489,31 @@ func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int
 		#else:
 			#
 	
+
+
+func _on_cutting_board_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_print("left")
+		if equipped == "potato":
+			_equip_item("none")
+			put_item("potato", $map/table/Node2D/cutting_board/items)
+		elif equipped == "none":
+			if $map/table/Node2D/cutting_board/items.get_children():
+				var temp = $map/table/Node2D/cutting_board/items.get_child(0).name
+				print(temp)
+				_equip_item(str(temp))
+				remove_item($map/table/Node2D/cutting_board/items)
+	if check_event(event, 1):
+		_print("right")
+		if $map/table/Node2D/cutting_board/items.get_children():
+			remove_item($map/table/Node2D/cutting_board/items)
+			put_item("potato_cut", $map/table/Node2D/cutting_board/items)
+			
+
+func _on_potatoes_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("potato", 1)
+
+
+func _on_fryer_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if 

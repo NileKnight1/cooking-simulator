@@ -408,6 +408,7 @@ func _equip_item(item, src = 0):
 		equipped = "none"
 		if $CanvasLayer/items.get_child_count():
 			$CanvasLayer/items.get_child(0).queue_free()
+			
 	elif equipped == "none":
 		put_item(item, $CanvasLayer/items)
 		equipped = item

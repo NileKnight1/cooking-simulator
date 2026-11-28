@@ -682,3 +682,20 @@ func _on_packing_board_input_event(viewport: Node, event: InputEvent, shape_idx:
 func _on_chicken_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("chicken1", 1)
+
+
+func _on_upgrade_pressed() -> void:
+	$CanvasLayer/upgrade_menu.visible = !$CanvasLayer/upgrade_menu.visible
+func _on_close_pressed() -> void:
+	$CanvasLayer/upgrade_menu.visible = !$CanvasLayer/upgrade_menu.visible
+func _on_ingredients_pressed() -> void:
+	$CanvasLayer/upgrade_menu/menu1.visible = 0
+	$CanvasLayer/upgrade_menu/menu2.visible = 1
+func _on_utilities_pressed() -> void:
+	$CanvasLayer/upgrade_menu/menu1.visible = 0
+	$CanvasLayer/upgrade_menu/menu3.visible = 1
+func _on_back_pressed() -> void:
+	$CanvasLayer/upgrade_menu/menu1.visible = 1
+	$CanvasLayer/upgrade_menu/menu2.visible = 0
+	$CanvasLayer/upgrade_menu/menu3.visible = 0
+	

@@ -72,18 +72,8 @@ bg_color = Color(0.32419044, 0.17256188, 0.030878453, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u5sy4"]
 bg_color = Color(0.20371777, 0.09972445, 0.012431764, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
-size = Vector2(65, 65)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
-bg_color = Color(0.6343545, 0.20984882, 0.5197683, 1)
-corner_radius_top_left = 25
-corner_radius_top_right = 25
-corner_radius_bottom_right = 25
-corner_radius_bottom_left = 25
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
-size = Vector2(65, 65)
+size = Vector2(154, 159)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
 bg_color = Color(0.76156545, 0.5974676, 0.116562314, 1)
@@ -97,23 +87,38 @@ corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_p57ef"]
-size = Vector2(65, 65)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(158, 158)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1j6l"]
-bg_color = Color(0.8402181, 0.6610207, 0.13931748, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.41957775, 0.3316852, 0.10606686, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
+bg_color = Color(0.6343545, 0.20984882, 0.5197683, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
+bg_color = Color(0.6998317, 0.9605103, 0.32149225, 1)
+skew = Vector2(0.25, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.4075613, 0.58082193, 0.14163226, 1)
+corner_radius_bottom_left = 11
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca42v"]
+bg_color = Color(1, 0.85400003, 0.26999998, 1)
+skew = Vector2(0.25, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.41957775, 0.3316852, 0.10606686, 1)
+corner_radius_bottom_left = 11
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_u5sy4"]
-size = Vector2(65, 65)
+size = Vector2(158, 158)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_suyxu"]
 bg_color = Color(1, 0.8321667, 0.81, 1)
@@ -150,25 +155,20 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca42v"]
-bg_color = Color(1, 0.85400003, 0.26999998, 1)
-skew = Vector2(0.25, 0)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p57ef"]
+size = Vector2(156, 156)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e1j6l"]
+bg_color = Color(0.8402181, 0.6610207, 0.13931748, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.41957775, 0.3316852, 0.10606686, 1)
-corner_radius_bottom_left = 11
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
-bg_color = Color(0.6998317, 0.9605103, 0.32149225, 1)
-skew = Vector2(0.25, 0)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0.4075613, 0.58082193, 0.14163226, 1)
-corner_radius_bottom_left = 11
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvuet"]
 bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
@@ -349,11 +349,43 @@ corner_radius_top_right = 8
 corner_radius_bottom_right = 6
 corner_radius_bottom_left = 6
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gxtfn"]
+bg_color = Color(0.6, 0.186, 0.186, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_twgab"]
+bg_color = Color(0.43060744, 0.120106004, 0.12068192, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_02fa5"]
+bg_color = Color(0.75977594, 0.2569224, 0.25361028, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nepv3"]
+bg_color = Color(0.6, 0.186, 0.186, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bekt7"]
 bg_color = Color(0, 0, 0, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8jhjc"]
-bg_color = Color(0.5673, 0.839325, 0.93, 1)
+bg_color = Color(0.5592133, 0.38855425, 0.11360032, 0.40392157)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
 
 [node name="game" type="Node2D" unique_id=1513445094]
 script = ExtResource("1_uwrxv")
@@ -627,89 +659,173 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="Node2D" type="Node2D" parent="map/table" unique_id=43583069]
 
-[node name="meat_container" type="Node2D" parent="map/table/Node2D" unique_id=32707585]
-position = Vector2(0, -16)
+[node name="HBoxContainer" type="HBoxContainer" parent="map/table/Node2D" unique_id=298338026]
+offset_left = -631.0
+offset_top = 168.0
+offset_right = 529.0
+offset_bottom = 328.0
+theme_override_constants/separation = 7
 
-[node name="Panel" type="Panel" parent="map/table/Node2D/meat_container" unique_id=364807887]
-offset_left = -600.0
-offset_top = 194.0
-offset_right = -461.0
-offset_bottom = 334.0
+[node name="bread" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=364807887]
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 
-[node name="meat_container_area" type="Area2D" parent="map/table/Node2D/meat_container/Panel" unique_id=2090102954]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/meat_container/Panel/meat_container_area" unique_id=508309987]
-position = Vector2(33.5, 104)
-shape = SubResource("RectangleShape2D_lbhrr")
-
-[node name="Panel4" type="Panel" parent="map/table/Node2D/meat_container/Panel" unique_id=1314689091]
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/bread" unique_id=102953060]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 91.0
-offset_right = 52.0
-offset_bottom = 123.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Bread"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="bread_container" type="Node2D" parent="map/table/Node2D" unique_id=151562958]
-position = Vector2(0, -16)
+[node name="bread_container" type="Node2D" parent="map/table/Node2D/HBoxContainer/bread" unique_id=151562958]
+position = Vector2(645, -141)
 
-[node name="bread_container_area" type="Area2D" parent="map/table/Node2D/bread_container" unique_id=1018163618]
+[node name="bread_container_area" type="Area2D" parent="map/table/Node2D/HBoxContainer/bread/bread_container" unique_id=1018163618]
 position = Vector2(-412, 194)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/bread_container/bread_container_area" unique_id=280478258]
-position = Vector2(-154, 33)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/bread/bread_container/bread_container_area" unique_id=280478258]
+position = Vector2(-154, 28.5)
 shape = SubResource("RectangleShape2D_iywne")
 
-[node name="Panel4" type="Panel" parent="map/table/Node2D/bread_container/bread_container_area" unique_id=1543270669]
-offset_left = -177.0
+[node name="Panel4" type="Panel" parent="map/table/Node2D/HBoxContainer/bread/bread_container/bread_container_area" unique_id=1543270669]
+offset_left = -185.0
 offset_top = 21.0
-offset_right = -137.0
-offset_bottom = 49.0
+offset_right = -125.0
+offset_bottom = 63.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
 
-[node name="potatoes_container" type="Node2D" parent="map/table/Node2D" unique_id=5020837]
-position = Vector2(789, -16)
-
-[node name="Panel" type="Panel" parent="map/table/Node2D/potatoes_container" unique_id=1010334106]
-offset_left = -412.0
-offset_top = 194.0
-offset_right = -274.0
-offset_bottom = 334.0
+[node name="meat" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=219716523]
+layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 
-[node name="potatoes_container" type="Area2D" parent="map/table/Node2D/potatoes_container/Panel" unique_id=965723528]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/potatoes_container/Panel/potatoes_container" unique_id=1889373162]
-position = Vector2(30, 107.5)
-shape = SubResource("RectangleShape2D_p57ef")
-
-[node name="Panel4" type="Panel" parent="map/table/Node2D/potatoes_container/Panel" unique_id=1468634329]
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/meat" unique_id=72384927]
 layout_mode = 0
-offset_left = 12.0
-offset_top = 97.0
-offset_right = 52.0
-offset_bottom = 135.0
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Meat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="meat_container_area" type="Area2D" parent="map/table/Node2D/HBoxContainer/meat" unique_id=2090102954]
+position = Vector2(50, 10)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/meat/meat_container_area" unique_id=508309987]
+position = Vector2(28, 70)
+shape = SubResource("RectangleShape2D_lbhrr")
+
+[node name="Panel4" type="Panel" parent="map/table/Node2D/HBoxContainer/meat" unique_id=1314689091]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 73.0
+offset_right = 109.25
+offset_bottom = 122.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
 
-[node name="packets_container" type="Node2D" parent="map/table/Node2D" unique_id=721624789]
-position = Vector2(789, -82)
+[node name="lettuce" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=1255631351]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 
-[node name="packets_container" type="Area2D" parent="map/table/Node2D/packets_container" unique_id=1854861890]
+[node name="lettuce_container2" type="Node2D" parent="map/table/Node2D/HBoxContainer/lettuce" unique_id=1723422790]
+position = Vector2(666, -184)
+
+[node name="lettuce_container" type="Area2D" parent="map/table/Node2D/HBoxContainer/lettuce/lettuce_container2" unique_id=1113135019]
+position = Vector2(-132, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/lettuce/lettuce_container2/lettuce_container" unique_id=339468706]
+position = Vector2(-454, 104)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="lettuce" type="Panel" parent="map/table/Node2D/HBoxContainer/lettuce/lettuce_container2" unique_id=1337157942]
+offset_left = -611.0
+offset_top = 255.0
+offset_right = -553.8571
+offset_bottom = 295.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
+
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/lettuce/lettuce_container2" unique_id=332555452]
+offset_left = -666.0
+offset_top = 184.0
+offset_right = -508.0
+offset_bottom = 221.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Lettuce"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="cheese" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=44474222]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="cheese_container" type="Node2D" parent="map/table/Node2D/HBoxContainer/cheese" unique_id=451533873]
+position = Vector2(759, -146)
+
+[node name="cheese_container" type="Area2D" parent="map/table/Node2D/HBoxContainer/cheese/cheese_container" unique_id=947438151]
 position = Vector2(-412, 194)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/packets_container/packets_container" unique_id=1775883299]
-position = Vector2(29.5, 104)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/cheese/cheese_container/cheese_container" unique_id=866941646]
+position = Vector2(-267, 32)
+shape = SubResource("RectangleShape2D_iywne")
+
+[node name="cheese" type="Panel" parent="map/table/Node2D/HBoxContainer/cheese/cheese_container" unique_id=1871961362]
+offset_left = -706.8571
+offset_top = 217.0
+offset_right = -649.7143
+offset_bottom = 257.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ca42v")
+
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/cheese" unique_id=2015570952]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Cheese"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="packets" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=508486484]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="packets_container" type="Node2D" parent="map/table/Node2D/HBoxContainer/packets" unique_id=721624789]
+position = Vector2(461, -208)
+
+[node name="packets_container" type="Area2D" parent="map/table/Node2D/HBoxContainer/packets/packets_container" unique_id=1854861890]
+position = Vector2(-412, 194)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/packets/packets_container/packets_container" unique_id=1775883299]
+position = Vector2(33, 95)
 shape = SubResource("RectangleShape2D_u5sy4")
 
-[node name="packet" type="Node2D" parent="map/table/Node2D/packets_container" unique_id=1851483029]
+[node name="packet" type="Node2D" parent="map/table/Node2D/HBoxContainer/packets/packets_container" unique_id=1851483029]
+position = Vector2(142.99998, -118.99999)
+scale = Vector2(1.3693651, 1.3693651)
 
-[node name="Panel4" type="Panel" parent="map/table/Node2D/packets_container/packet" unique_id=784683870]
+[node name="Panel4" type="Panel" parent="map/table/Node2D/HBoxContainer/packets/packets_container/packet" unique_id=784683870]
 offset_left = -400.0
 offset_top = 287.0
 offset_right = -365.0
@@ -717,7 +833,7 @@ offset_bottom = 329.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_suyxu")
 
-[node name="Panel5" type="Panel" parent="map/table/Node2D/packets_container/packet" unique_id=2015901332]
+[node name="Panel5" type="Panel" parent="map/table/Node2D/HBoxContainer/packets/packets_container/packet" unique_id=2015901332]
 offset_left = -400.0
 offset_top = 297.0
 offset_right = -365.0
@@ -725,20 +841,49 @@ offset_bottom = 329.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_sgl2t")
 
-[node name="chicken_container" type="Node2D" parent="map/table/Node2D" unique_id=999413485]
-position = Vector2(614, -82)
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/packets" unique_id=1717286400]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Packets"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="chicken_container" type="Area2D" parent="map/table/Node2D/chicken_container" unique_id=1572831519]
+[node name="chicken" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=471077760]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/chicken" unique_id=2014124014]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Chicken"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="chicken_container" type="Node2D" parent="map/table/Node2D/HBoxContainer/chicken" unique_id=999413485]
+position = Vector2(218, -218)
+
+[node name="chicken_container" type="Area2D" parent="map/table/Node2D/HBoxContainer/chicken/chicken_container" unique_id=1572831519]
 position = Vector2(-412, 194)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/chicken_container/chicken_container" unique_id=1850910635]
-position = Vector2(273, 104)
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/chicken/chicken_container/chicken_container" unique_id=1850910635]
+position = Vector2(275, 105)
 shape = SubResource("RectangleShape2D_u5sy4")
 
-[node name="chicken1" type="Node2D" parent="map/table/Node2D/chicken_container" unique_id=746431658]
-position = Vector2(253, 5)
+[node name="chicken1" type="Node2D" parent="map/table/Node2D/HBoxContainer/chicken/chicken_container" unique_id=746431658]
+position = Vector2(396, -98.99999)
+scale = Vector2(1.3590798, 1.3590798)
 
-[node name="Panel6" type="Panel" parent="map/table/Node2D/chicken_container/chicken1" unique_id=815333787]
+[node name="Panel6" type="Panel" parent="map/table/Node2D/HBoxContainer/chicken/chicken_container/chicken1" unique_id=815333787]
 offset_left = -387.06165
 offset_top = 316.9141
 offset_right = -374.44693
@@ -748,7 +893,7 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wljb1")
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel5" type="Panel" parent="map/table/Node2D/chicken_container/chicken1" unique_id=1510078943]
+[node name="Panel5" type="Panel" parent="map/table/Node2D/HBoxContainer/chicken/chicken_container/chicken1" unique_id=1510078943]
 offset_left = -383.2846
 offset_top = 304.66296
 offset_right = -362.85376
@@ -758,41 +903,40 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_wljb1")
 metadata/_edit_use_anchors_ = true
 
-[node name="cheese_container" type="Node2D" parent="map/table/Node2D" unique_id=451533873]
-position = Vector2(182, -16)
+[node name="potato" type="Panel" parent="map/table/Node2D/HBoxContainer" unique_id=1733152271]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
 
-[node name="cheese_container" type="Area2D" parent="map/table/Node2D/cheese_container" unique_id=947438151]
+[node name="Label" type="Label" parent="map/table/Node2D/HBoxContainer/potato" unique_id=347412467]
+layout_mode = 0
+offset_right = 158.0
+offset_bottom = 37.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "Potato"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="potatoes_container" type="Node2D" parent="map/table/Node2D/HBoxContainer/potato" unique_id=5020837]
+position = Vector2(466, -158)
+
+[node name="potatoes_container" type="Area2D" parent="map/table/Node2D/HBoxContainer/potato/potatoes_container" unique_id=965723528]
 position = Vector2(-412, 194)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/cheese_container/cheese_container" unique_id=866941646]
-position = Vector2(-267, 32)
-shape = SubResource("RectangleShape2D_iywne")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/HBoxContainer/potato/potatoes_container/potatoes_container" unique_id=1889373162]
+position = Vector2(26, 44)
+shape = SubResource("RectangleShape2D_p57ef")
 
-[node name="cheese" type="Panel" parent="map/table/Node2D/cheese_container" unique_id=1871961362]
-offset_left = -700.0
-offset_top = 215.0
-offset_right = -660.0
-offset_bottom = 243.0
+[node name="Panel4" type="Panel" parent="map/table/Node2D/HBoxContainer/potato/potatoes_container" unique_id=1468634329]
+offset_left = -411.0
+offset_top = 222.0
+offset_right = -353.10526
+offset_bottom = 277.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ca42v")
-
-[node name="lettuce_container" type="Node2D" parent="map/table/Node2D" unique_id=1723422790]
-position = Vector2(368, -16)
-
-[node name="lettuce_container" type="Area2D" parent="map/table/Node2D/lettuce_container" unique_id=1113135019]
-position = Vector2(-412, 194)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/lettuce_container/lettuce_container" unique_id=339468706]
-position = Vector2(-454, 104)
-shape = SubResource("RectangleShape2D_iywne")
-
-[node name="lettuce" type="Panel" parent="map/table/Node2D/lettuce_container" unique_id=1337157942]
-offset_left = -887.0
-offset_top = 289.0
-offset_right = -847.0
-offset_bottom = 317.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
+theme_override_styles/panel = SubResource("StyleBoxFlat_e1j6l")
 
 [node name="preparing" type="Node2D" parent="map/table/Node2D" unique_id=228319763]
 position = Vector2(293, -129)
@@ -1603,15 +1747,6 @@ offset_bottom = 268.0
 theme_override_font_sizes/font_size = 45
 text = "Sell"
 
-[node name="upgrade" type="Button" parent="CanvasLayer" unique_id=1726267774]
-offset_left = 1117.0
-offset_top = 22.0
-offset_right = 1253.0
-offset_bottom = 66.0
-theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 29
-text = "Upgrade"
-
 [node name="hand" type="Sprite2D" parent="CanvasLayer" unique_id=1784474100]
 position = Vector2(845.00006, 675)
 scale = Vector2(0.36935383, 0.5710783)
@@ -1621,10 +1756,23 @@ texture = ExtResource("5_iywne")
 position = Vector2(745.00024, 357)
 scale = Vector2(2.3599987, 2.3599987)
 
+[node name="upgrade" type="Button" parent="CanvasLayer" unique_id=2116632813]
+offset_left = 1073.0
+offset_top = 28.0
+offset_right = 1234.0
+offset_bottom = 77.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Upgrades"
+
 [node name="upgrade_menu" type="Node2D" parent="CanvasLayer" unique_id=356988702]
+visible = false
 
 [node name="block" type="Panel" parent="CanvasLayer/upgrade_menu" unique_id=1564175177]
-visible = false
 offset_right = 1289.0
 offset_bottom = 739.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bekt7")
@@ -1637,134 +1785,215 @@ offset_bottom = 528.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_8jhjc")
 
-[node name="back" type="Button" parent="CanvasLayer/upgrade_menu" unique_id=381201400]
-offset_left = 850.0
-offset_top = 218.0
-offset_right = 916.0
-offset_bottom = 261.0
+[node name="close" type="Button" parent="CanvasLayer/upgrade_menu" unique_id=537358084]
+offset_left = 859.0
+offset_top = 227.0
+offset_right = 904.0
+offset_bottom = 271.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "X"
 
 [node name="menu1" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1746041866]
 
 [node name="ingredients" type="Button" parent="CanvasLayer/upgrade_menu/menu1" unique_id=693787915]
-offset_left = 399.0
-offset_top = 249.0
-offset_right = 544.0
-offset_bottom = 292.0
+offset_left = 559.0
+offset_top = 278.0
+offset_right = 720.0
+offset_bottom = 327.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Ingredients"
 
-[node name="utilities" type="Button" parent="CanvasLayer/upgrade_menu/menu1" unique_id=1070087717]
-offset_left = 399.0
-offset_top = 302.0
-offset_right = 543.0
-offset_bottom = 345.0
+[node name="utilities" type="Button" parent="CanvasLayer/upgrade_menu/menu1" unique_id=1721033423]
+offset_left = 559.0
+offset_top = 346.0
+offset_right = 720.0
+offset_bottom = 395.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Utilities"
 
 [node name="menu2" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1695805736]
+visible = false
 
-[node name="lettuce" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=1015847899]
-offset_left = 399.0
-offset_top = 249.0
-offset_right = 581.0
-offset_bottom = 292.0
-theme_override_font_sizes/font_size = 25
-text = "Lettuce"
+[node name="buttons" type="VBoxContainer" parent="CanvasLayer/upgrade_menu/menu2" unique_id=1287793566]
+custom_minimum_size = Vector2(210, 0)
+offset_left = 538.0
+offset_top = 234.0
+offset_right = 748.0
+offset_bottom = 500.0
 
-[node name="cheese" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=1870948866]
-offset_left = 399.0
-offset_top = 302.0
-offset_right = 581.0
-offset_bottom = 345.0
+[node name="lettuce" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=2068151592]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
-text = "Cheese"
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Lettuce 1$"
 
-[node name="double" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=947467326]
-offset_left = 399.0
-offset_top = 352.0
-offset_right = 582.0
-offset_bottom = 395.0
+[node name="cheese" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1829220000]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
-text = "Double Burger"
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Lettuce 1$"
 
-[node name="triple" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=29266372]
-offset_left = 399.0
-offset_top = 408.0
-offset_right = 583.0
-offset_bottom = 451.0
+[node name="double_burger" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1189669540]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Double Burger 1$"
+
+[node name="triple_burger" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1047340956]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Triple Burger"
 
-[node name="potato" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=266277032]
-offset_left = 658.0
-offset_top = 246.0
-offset_right = 842.0
-offset_bottom = 289.0
+[node name="potato" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=612560705]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Potato"
 
-[node name="back" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=510883951]
-offset_left = 701.0
-offset_top = 422.0
-offset_right = 885.0
-offset_bottom = 465.0
+[node name="back" type="Button" parent="CanvasLayer/upgrade_menu/menu2" unique_id=138266799]
+custom_minimum_size = Vector2(0, 50)
+offset_left = 812.0
+offset_top = 463.0
+offset_right = 903.0
+offset_bottom = 513.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Back"
 
 [node name="menu3" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=152312119]
+visible = false
 
-[node name="grill" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=179224555]
-offset_left = 399.0
-offset_top = 249.0
-offset_right = 581.0
-offset_bottom = 292.0
+[node name="buttons" type="VBoxContainer" parent="CanvasLayer/upgrade_menu/menu3" unique_id=1725194020]
+custom_minimum_size = Vector2(210, 0)
+offset_left = 538.0
+offset_top = 234.0
+offset_right = 748.0
+offset_bottom = 500.0
+
+[node name="grill" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=996550698]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "+1 Grill"
 
-[node name="fryer" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=1190512497]
-offset_left = 399.0
-offset_top = 305.0
-offset_right = 581.0
-offset_bottom = 348.0
+[node name="fryer" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=1914963194]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "+1 Fryer"
 
-[node name="plate" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=1801778587]
-offset_left = 399.0
-offset_top = 363.0
-offset_right = 581.0
-offset_bottom = 406.0
+[node name="plate" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=2053089231]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "+1 Plate"
 
-[node name="packing_board" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=554129700]
-offset_left = 399.0
-offset_top = 421.0
-offset_right = 581.0
-offset_bottom = 464.0
+[node name="cutting_board" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=480833779]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Cutting Board"
+
+[node name="packing_board" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=22671285]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Packing Board"
 
-[node name="back" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=759407921]
-offset_left = 701.0
-offset_top = 422.0
-offset_right = 885.0
-offset_bottom = 465.0
+[node name="back" type="Button" parent="CanvasLayer/upgrade_menu/menu3" unique_id=974009452]
+custom_minimum_size = Vector2(0, 50)
+offset_left = 812.0
+offset_top = 463.0
+offset_right = 903.0
+offset_bottom = 513.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Back"
 
 [connection signal="input_event" from="map/customers/customer0/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
 [connection signal="input_event" from="map/customers/customer1/cusomter2_area" to="." method="_on_cusomter_2_area_input_event"]
 [connection signal="input_event" from="map/customers/customer2/cusomter3_area" to="." method="_on_cusomter_3_area_input_event"]
-[connection signal="input_event" from="map/table/Node2D/meat_container/Panel/meat_container_area" to="." method="_on_meat_container_area_input_event"]
-[connection signal="input_event" from="map/table/Node2D/bread_container/bread_container_area" to="." method="_on_bread_container_area_input_event"]
-[connection signal="input_event" from="map/table/Node2D/potatoes_container/Panel/potatoes_container" to="." method="_on_potatoes_container_input_event"]
-[connection signal="input_event" from="map/table/Node2D/packets_container/packets_container" to="." method="_on_packets_container_input_event"]
-[connection signal="input_event" from="map/table/Node2D/chicken_container/chicken_container" to="." method="_on_chicken_container_input_event"]
-[connection signal="input_event" from="map/table/Node2D/cheese_container/cheese_container" to="." method="_on_cheese_container_input_event"]
-[connection signal="input_event" from="map/table/Node2D/lettuce_container/lettuce_container" to="." method="_on_lettuce_container_area_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/bread/bread_container/bread_container_area" to="." method="_on_bread_container_area_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/meat/meat_container_area" to="." method="_on_meat_container_area_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/lettuce/lettuce_container2/lettuce_container" to="." method="_on_lettuce_container_area_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/cheese/cheese_container/cheese_container" to="." method="_on_cheese_container_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/packets/packets_container/packets_container" to="." method="_on_packets_container_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/chicken/chicken_container/chicken_container" to="." method="_on_chicken_container_input_event"]
+[connection signal="input_event" from="map/table/Node2D/HBoxContainer/potato/potatoes_container/potatoes_container" to="." method="_on_potatoes_container_input_event"]
 [connection signal="input_event" from="map/table/Node2D/preparing/preparing_area" to="." method="_on_preparing_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/0/grill0" to="." method="_on_grill_0_input_event"]
 [connection signal="input_event" from="map/table/Node2D/grill/1/grill1" to="." method="_on_grill_1_input_event"]
@@ -1781,3 +2010,9 @@ text = "Back"
 [connection signal="input_event" from="map/plates/plate2/plate0" to="." method="_on_plate_2_input_event"]
 [connection signal="input_event" from="map/plates/plate3/plate0" to="." method="_on_plate_3_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade" to="." method="_on_upgrade_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade_menu/close" to="." method="_on_close_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade_menu/menu1/ingredients" to="." method="_on_ingredients_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade_menu/menu1/utilities" to="." method="_on_utilities_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/back" to="." method="_on_back_pressed"]

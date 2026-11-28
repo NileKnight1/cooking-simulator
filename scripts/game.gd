@@ -157,7 +157,7 @@ func _on_sell_pressed() -> void:
 		"bad_burger": sell(5)
 		
 
-var money = 100
+var money = 0
 
 func sell(amount):
 	money += amount
@@ -197,7 +197,7 @@ func customer_appear():
 		i.queue_free()
 	
 	
-	print($map/customers.get_child(temp).get_node("items").get_child_count())
+	#print($map/customers.get_child(temp).get_node("items").get_child_count())
 	
 	var temp3 = randi_range(o1, o2)
 	if temp3 == 0:
@@ -217,8 +217,8 @@ func customer_appear():
 		_put_item("bread", $map/customers.get_child(temp))
 		customer_order[temp] = 2
 		
-	print($map/customers.get_child(temp).get_node("items").get_child_count())
-	print("xxxx")
+	#print($map/customers.get_child(temp).get_node("items").get_child_count())
+	#print("xxxx")
 		
 	
 	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
@@ -306,19 +306,27 @@ func _customer_interact(n):
 					mistakes += 1
 				match customer_order[n]:
 					0: if hand.get_child(1).name != "potato_cut2": mistakes += 1
-					1: if hand.get_child(1).name != "chicken_cut2": mistakes += 1
+					1: if hand.get_child(1).name != "chicken2": mistakes += 1
 			else:
 				for i in range(min(hand.get_child_count(),order.get_child_count())):
-					print(order.get_child(i).get_theme_stylebox("panel").bg_color)
-					print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
-					if order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
+					#print("it's here")
+					#print(order.get_child(i).get_theme_stylebox("panel").bg_color)
+					#print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
+					if hand.get_child(0) is Panel && order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
 						mistakes += 1
+					elif hand.get_child(0) is not Panel:
+						print("Not my order")
+						mistakes += 5
+						break 
+						
+					#print(hand.get_child(i))
+					#print(typeof(hand.get_child(i)))
 				
 			#print(order.get_children())
 			#print(hand.get_children())
 			
 			
-			_print(str(mistakes))
+			#_print(str(mistakes))
 			print("mistakes "+str(mistakes))
 			
 			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
@@ -327,8 +335,11 @@ func _customer_interact(n):
 			$map/customers.get_child(n).visible = 0
 			current_customers -= 1
 			var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
-			_print(str(bar_value))
-			sell(1.3*bar_value)
+			
+			var sell_price = 100 * (bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.5)
+			
+			_print(str(sell_price))
+			sell(sell_price)
 			customer_ids[n] += 1
 			#customer_appear()
 			

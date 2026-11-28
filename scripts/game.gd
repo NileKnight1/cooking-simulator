@@ -512,8 +512,72 @@ func _on_cutting_board_input_event(viewport: Node, event: InputEvent, shape_idx:
 
 func _on_potatoes_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
+		#print("x")
 		_equip_item("potato", 1)
 
 
 func _on_fryer_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if 
+	if check_event(event):
+		match_fryer(0)
+
+
+var fryers_case = [0]
+var fryers_ids = [0]
+
+func match_fryer(n):
+	match fryers_case[n]:
+		0: fryer_cook(n)
+		1: _print("still raw")
+		2: 
+			if _equip_item("potato_cut2"):
+				_print("good potato_cut")
+				fryers_case[n] = 0
+				remove_item($map/table/Node2D/fryer/items)
+				fryers_ids[n] += 1
+				print($map/table/Node2D/fryer/items)
+		3: 
+			if _equip_item("potato_cut3"):
+				_print("bad potato_cut")
+				fryers_case[n] = 0
+				remove_item($map/table/Node2D/fryer/items)
+				fryers_ids[n] += 1
+
+
+func fryer_cook(n):
+	if equipped == "potato_cut":
+		var temp = fryers_ids[n]
+		_print("cooking")
+		_equip_item("none")
+		put_item("potato_cut", $map/table/Node2D/fryer/items)
+		fryers_case[n] = 1
+		await get_tree().create_timer(3).timeout
+		put_item("potato_cut2", $map/table/Node2D/fryer/items, 1)
+		fryers_case[n] = 2
+		_print("potato_cut ready")
+		await get_tree().create_timer(3).timeout
+		if fryers_case[n] == 0: return
+		if temp != fryers_ids[n]: return
+		_print("potato_cut damage")
+		put_item("potato_cut3", $map/table/Node2D/fryer/items, 1)
+		fryers_case[n] = 3
+		
+	else:
+		_print("no potato_cut")
+
+func _on_packets_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("packet", 1)
+		
+func _on_packing_board_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		if equipped == "packet" && $map/table/Node2D/packing_board/items.get_child_count() == 0:
+			_equip_item("none")
+			_put_item("packet", $map/table/Node2D/packing_board)
+		elif equipped == "potato_cut":
+			_equip_item("none")
+			_put_item("potato_cut", $map/table/Node2D/packing_board)
+		elif equipped == "none":
+			_equip_item($map/table/Node2D/packing_board/items.get_child(0))
+			remove_item($map/table/Node2D/packing_board/items)
+			
+		

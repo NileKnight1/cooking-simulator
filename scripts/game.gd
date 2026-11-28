@@ -157,7 +157,7 @@ func _on_sell_pressed() -> void:
 		"bad_burger": sell(5)
 		
 
-var money = 0
+var money = 100
 
 func sell(amount):
 	money += amount
@@ -357,15 +357,15 @@ var plate_case = ["none", "none", "none", "none"]
 
 func put_plate(n):
 	#print(plate_case)
-	#$map/plates.get_child(n)
+	#$map/table/Node2D/plates.get_child(n)
 	
 	if plate_case[n] == "none" && equipped == "complex":
-		_put_item(equipped, $map/plates.get_child(n))
+		_put_item(equipped, $map/table/Node2D/plates.get_child(n))
 		plate_case[n] = "complex"
 		_equip_item("none")
 	elif plate_case[n] == "complex" && equipped == "none":
-		_equip_item($map/plates.get_child(n).get_node("items"))
-		remove_item($map/plates.get_child(n).get_node("items"))
+		_equip_item($map/table/Node2D/plates.get_child(n).get_node("items"))
+		remove_item($map/table/Node2D/plates.get_child(n).get_node("items"))
 		plate_case[n] = "none"
 		
 	elif plate_case[n] == "none" && equipped == "none":
@@ -373,29 +373,29 @@ func put_plate(n):
 	elif plate_case[n] != "none" && equipped == "none":
 		_equip_item(plate_case[n])
 		plate_case[n] = "none"
-		remove_item($map/plates.get_child(n))
+		remove_item($map/table/Node2D/plates.get_child(n))
 	elif plate_case[n] != "none" && equipped != "none":
 		_print("here")
 		var temp = plate_case[n]
-		remove_item($map/plates.get_child(n))
+		remove_item($map/table/Node2D/plates.get_child(n))
 		plate_case[n] = equipped
-		put_item(plate_case[n], $map/plates.get_child(n))
+		put_item(plate_case[n], $map/table/Node2D/plates.get_child(n))
 		_equip_item("none")
 		_equip_item(temp)
 	else:
 		
 		plate_case[n] = equipped
-		put_item(equipped, $map/plates.get_child(n))
+		put_item(equipped, $map/table/Node2D/plates.get_child(n))
 		_equip_item("none")
 
 func _put_plate(n):
 	if plate_case[n] == "none" && equipped != "none":
 		var temp = $CanvasLayer/items.get_child(0)
-		temp.reparent($map/plates/plate0/items, 0)
+		temp.reparent($map/table/Node2D/plates/plate0/items, 0)
 		plate_case[n] = equipped
 		equipped = "none"
 	elif plate_case[n] != "none" && equipped == "none":
-		var temp = $map/plates/plate0/items.get_child(0)
+		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
 		temp.reparent($CanvasLayer/items, 0)
 		plate_case[n] = "none"
 		if type_string(typeof(temp)) == "Object":
@@ -403,7 +403,7 @@ func _put_plate(n):
 		else: equipped = str(temp.name)
 		_print(str(temp.name))
 	elif plate_case[n] != "none" && equipped != "none":
-		var temp = $map/plates/plate0/items.get_child(0)
+		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
 		temp.reparent($CanvasLayer/items, 0)
 		plate_case[n] = "none"
 		if type_string(typeof(temp)) == "Object":
@@ -698,4 +698,89 @@ func _on_back_pressed() -> void:
 	$CanvasLayer/upgrade_menu/menu1.visible = 1
 	$CanvasLayer/upgrade_menu/menu2.visible = 0
 	$CanvasLayer/upgrade_menu/menu3.visible = 0
-	
+
+
+func check_price(id, case = 0):
+	var temp = 0
+	for i in prices:
+		if i[0] == id:
+			temp = i[1]
+			break
+	if temp <= money:
+		sell(-temp)
+		for i in $CanvasLayer/upgrade_menu/menu2/buttons.get_children():
+			if i.name == id:
+				i.disabled = 1
+		for i in $CanvasLayer/upgrade_menu/menu3/buttons.get_children():
+			if i.name == id:
+				i.disabled = 1
+		if case == 1:
+			$map/table/Node2D/containers_covers.get_node(id).visible = 0
+		elif case == 2:
+			for i in $map/table/Node2D.get_node(id).get_children():
+				if !i.visible:
+					i.visible = 1
+					if i.get_index() != $map/table/Node2D.get_node(id).get_child_count()-1:
+						for j in $CanvasLayer/upgrade_menu/menu3/buttons.get_children():
+							if j.name == id:
+								j.disabled = 0
+					break
+		elif case == 3:
+			$map/table/Node2D.get_node(id).visible = 1
+			
+		return 1
+	else:
+		_print("no money") 
+		return 0
+
+func _on_lettuce_pressed() -> void:
+	if check_price("lettuce", 1):
+		menu.append("lettuce")
+func _on_cheese_pressed() -> void:
+	if check_price("cheese", 1):
+		menu.append("cheese")
+func _on_potato_pressed() -> void:
+	if check_price("potato", 1):
+		o1 = 0
+
+
+func _on_double_burger_pressed() -> void:
+	if check_price("double_burger"):
+		$CanvasLayer/upgrade_menu/menu2/buttons/triple_burger.disabled = 0
+		max_burger_layers = 2
+func _on_triple_burger_pressed() -> void:
+	if check_price("triple_burger"):
+		max_burger_layers = 3
+
+
+var prices = [
+	["lettuce", 10],
+	["cheese", 10],
+	["potato", 10],
+	["double_burger", 10],
+	["triple_burger", 10],
+	["grill", 10],
+	["fryers", 10],
+	["plates", 10],
+	["cutting_board", 10],
+	["packing_board", 10],
+]
+
+
+func _on_grill_pressed() -> void:
+	check_price("grill", 2)
+func _on_fryer_pressed() -> void:
+	if check_price("fryers", 2):
+		o1 = min(o1, 1)
+		$map/table/Node2D/containers_covers/packets.visible = 0
+		$map/table/Node2D/containers_covers/chicken.visible = 0
+		$CanvasLayer/upgrade_menu/menu2/buttons/potato.disabled = 0
+		$CanvasLayer/upgrade_menu/menu3/buttons/cutting_board.disabled = 0
+		$CanvasLayer/upgrade_menu/menu3/buttons/packing_board.disabled = 0
+func _on_plate_pressed() -> void:
+	check_price("plates", 2)
+
+func _on_cutting_board_pressed() -> void:
+	check_price("cutting_board", 3)
+func _on_packing_board_pressed() -> void:
+	check_price("packing_board", 3)

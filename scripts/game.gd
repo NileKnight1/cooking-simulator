@@ -182,8 +182,8 @@ var customer_order = [
 
 func customer_appear():
 	var temp = randi_range(0,2)
-	#while $map/customers.get_child(temp).visible == true:
-		#temp = randi_range(0,2)
+	while $map/customers.get_child(temp).visible == true:
+		temp = randi_range(0,2)
 	
 	var id = customer_ids[temp]
 	
@@ -193,17 +193,20 @@ func customer_appear():
 	
 	#$map/customers.get_child(temp).get_node("order").text = menu[temp2]
 	
-	if $map/customers.get_child(temp).get_node("items").get_child_count():
-		$map/customers.get_child(temp).get_node("items").get_child(0).queue_free()
+	for i in $map/customers.get_child(temp).get_node("items").get_children():
+		i.queue_free()
+	
+	
+	print($map/customers.get_child(temp).get_node("items").get_child_count())
 	
 	var temp3 = randi_range(o1, o2)
 	if temp3 == 0:
 		_put_item("packet", $map/customers.get_child(temp))
-		_put_item("chicken2", $map/customers.get_child(temp))
+		_put_item("potato_cut2", $map/customers.get_child(temp))
 		customer_order[temp] = 0
 	elif temp3 == 1:
 		_put_item("packet", $map/customers.get_child(temp))
-		_put_item("potato_cut2", $map/customers.get_child(temp))
+		_put_item("chicken2", $map/customers.get_child(temp))
 		customer_order[temp] = 1
 	else:
 		_put_item("bread", $map/customers.get_child(temp))
@@ -214,7 +217,8 @@ func customer_appear():
 		_put_item("bread", $map/customers.get_child(temp))
 		customer_order[temp] = 2
 		
-		
+	print($map/customers.get_child(temp).get_node("items").get_child_count())
+	print("xxxx")
 		
 	
 	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
@@ -230,6 +234,9 @@ func customer_appear():
 		if id != customer_ids[temp]:
 			return
 		#if bar.value == 0: break
+	
+	for i in $map/customers.get_child(temp).get_node("items").get_children():
+		i.queue_free()
 	
 	_print("bye")
 	customer_case[0] = 0
@@ -298,8 +305,8 @@ func _customer_interact(n):
 					_print("Not my order")
 					mistakes += 1
 				match customer_order[n]:
-					0: if hand.get_child(1).name != "chicken_cut2": mistakes += 1
-					1: if hand.get_child(1).name != "potato_cut2": mistakes += 1
+					0: if hand.get_child(1).name != "potato_cut2": mistakes += 1
+					1: if hand.get_child(1).name != "chicken_cut2": mistakes += 1
 			else:
 				for i in range(min(hand.get_child_count(),order.get_child_count())):
 					print(order.get_child(i).get_theme_stylebox("panel").bg_color)

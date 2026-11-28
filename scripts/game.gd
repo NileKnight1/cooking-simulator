@@ -333,7 +333,7 @@ var menu_colors = [
 
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		put_plate(0)
+		_put_plate(0)
 func _on_plate_1_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		put_plate(1)
@@ -381,8 +381,25 @@ func put_plate(n):
 		plate_case[n] = equipped
 		put_item(equipped, $map/plates.get_child(n))
 		_equip_item("none")
+
+func _put_plate(n):
+	if plate_case[n] == "none" && equipped != "none":
+		var temp = $CanvasLayer/items.get_child(0)
+		temp.reparent($map/plates/plate0/items, 0)
+		plate_case[n] = equipped
+		equipped = "none"
+	elif plate_case[n] != "none" && equipped == "none":
+		var temp = $map/plates/plate0/items.get_child(0)
+		temp.reparent($CanvasLayer/items, 0)
+		plate_case[n] = "none"
+		if type_string(typeof(temp)) == "Object":
+			equipped = "complex"
+		else: equipped = str(temp.name)
+		_print(str(temp.name))
 		
 		
+		
+
 func _on_lettuce_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("lettuce", 1)

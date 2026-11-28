@@ -165,11 +165,16 @@ func sell(amount):
 
 var menu = [
 	"meat2",
-	"lettuce",
-	"cheese",
+	#"lettuce",
+	#"cheese",
 ]
 
+
 var sat_val_dec = 2
+var o1 = 3
+var o2 = 3
+var max_burger_layers = 1
+
 
 var customer_order = [
 	0, 0, 0,
@@ -191,7 +196,7 @@ func customer_appear():
 	if $map/customers.get_child(temp).get_node("items").get_child_count():
 		$map/customers.get_child(temp).get_node("items").get_child(0).queue_free()
 	
-	var temp3 = randi_range(0,3)
+	var temp3 = randi_range(o1, o2)
 	if temp3 == 0:
 		_put_item("packet", $map/customers.get_child(temp))
 		_put_item("chicken2", $map/customers.get_child(temp))
@@ -202,7 +207,8 @@ func customer_appear():
 		customer_order[temp] = 1
 	else:
 		_put_item("bread", $map/customers.get_child(temp))
-		for i in range(2):
+		temp3 = randi_range(1, max_burger_layers)
+		for i in range(temp3):
 			var temp2 = randi_range(0, menu.size()-1)
 			_put_item(menu[temp2],  $map/customers.get_child(temp))
 		_put_item("bread", $map/customers.get_child(temp))
@@ -396,9 +402,16 @@ func _put_plate(n):
 			equipped = "complex"
 		else: equipped = str(temp.name)
 		_print(str(temp.name))
-		
-		
-		
+	elif plate_case[n] != "none" && equipped != "none":
+		var temp = $map/plates/plate0/items.get_child(0)
+		temp.reparent($CanvasLayer/items, 0)
+		plate_case[n] = "none"
+		if type_string(typeof(temp)) == "Object":
+			equipped = "complex"
+		else: equipped = str(temp.name)
+	
+
+
 
 func _on_lettuce_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -573,28 +586,31 @@ func _on_potatoes_container_input_event(viewport: Node, event: InputEvent, shape
 func _on_fryer_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		match_fryer(0)
+func _on_fryer2_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_fryer(1)
 
 
-var fryers_case = [0]
-var fryers_ids = [0]
+var fryers_case = [0, 0, 0, 0]
+var fryers_ids = [0, 0, 0, 0]
 
 func match_fryer(n):
 	match fryers_case[n]:
 		0: fryer_cook(n)
 		1: _print("still raw")
 		2: 
-			if _equip_item(str($map/table/Node2D/fryer/items.get_child(0).name)):
+			if _equip_item(str($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)):
 				_print("good potato_cut")
 				fryers_case[n] = 0
-				remove_item($map/table/Node2D/fryer/items)
+				remove_item($map/table/Node2D/fryers.get_child(n).get_node("items"))
 				fryers_ids[n] += 1
 				print("ghj")
-				print($map/table/Node2D/fryer/items.get_child(0).name)
+				print($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)
 		3: 
-			if _equip_item(str($map/table/Node2D/fryer/items.get_child(0).name)):
+			if _equip_item(str($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)):
 				_print("bad potato_cut")
 				fryers_case[n] = 0
-				remove_item($map/table/Node2D/fryer/items)
+				remove_item($map/table/Node2D/fryers.get_child(n).get_node("items"))
 				fryers_ids[n] += 1
 
 
@@ -603,34 +619,34 @@ func fryer_cook(n):
 		var temp = fryers_ids[n]
 		_print("cooking")
 		_equip_item("none")
-		put_item("potato_cut", $map/table/Node2D/fryer/items)
+		put_item("potato_cut", $map/table/Node2D/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
 		await get_tree().create_timer(3).timeout
-		put_item("potato_cut2", $map/table/Node2D/fryer/items, 1)
+		put_item("potato_cut2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("potato_cut ready")
 		await get_tree().create_timer(3).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("potato_cut damage")
-		put_item("potato_cut3", $map/table/Node2D/fryer/items, 1)
+		put_item("potato_cut3", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 3
 	
 	if equipped == "chicken1":
 		var temp = fryers_ids[n]
 		_print("cooking")
 		_equip_item("none")
-		put_item("chicken1", $map/table/Node2D/fryer/items)
+		put_item("chicken1", $map/table/Node2D/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
 		await get_tree().create_timer(3).timeout
-		put_item("chicken2", $map/table/Node2D/fryer/items, 1)
+		put_item("chicken2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("chicken ready")
 		await get_tree().create_timer(3).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("chicken damage")
-		put_item("chicken3", $map/table/Node2D/fryer/items, 1)
+		put_item("chicken3", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 3
 	
 	

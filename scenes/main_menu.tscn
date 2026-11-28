@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bh2eahl757bie"]
+
+[ext_resource type="Script" uid="uid://dyeqywldxm0dk" path="res://scripts/main_menu.gd" id="1_l6cm7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l6cm7"]
+bg_color = Color(0.30934027, 0.6257838, 0.8900545, 1)
+
+[node name="main_menu" type="Node2D" unique_id=98042176]
+script = ExtResource("1_l6cm7")
+
+[node name="bg" type="Panel" parent="." unique_id=819328468]
+offset_right = 1294.0
+offset_bottom = 736.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l6cm7")
+
+[node name="Button" type="Button" parent="." unique_id=925705020]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Play"

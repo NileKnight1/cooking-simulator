@@ -166,10 +166,14 @@ func sell(amount):
 var menu = [
 	"meat2",
 	"lettuce",
-	"cheese"
+	"cheese",
 ]
 
 var sat_val_dec = 2
+
+var customer_order = [
+	0, 0, 0,
+]
 
 func customer_appear():
 	var temp = randi_range(0,2)
@@ -182,17 +186,30 @@ func customer_appear():
 	$map/customers.get_child(temp).visible = 1
 	customer_case[temp] = 1
 	
-	
 	#$map/customers.get_child(temp).get_node("order").text = menu[temp2]
 	
-	_put_item("bread", $map/customers.get_child(temp))
-	for i in range(2):
-		var temp2 = randi_range(0, menu.size()-1)
-		_put_item(menu[temp2],  $map/customers.get_child(temp))
+	if $map/customers.get_child(temp).get_node("items").get_child_count():
+		$map/customers.get_child(temp).get_node("items").get_child(0).queue_free()
 	
-	_put_item("bread", $map/customers.get_child(temp))
-	
-	
+	var temp3 = randi_range(0,3)
+	if temp3 == 0:
+		_put_item("packet", $map/customers.get_child(temp))
+		_put_item("chicken2", $map/customers.get_child(temp))
+		customer_order[temp] = 0
+	elif temp3 == 1:
+		_put_item("packet", $map/customers.get_child(temp))
+		_put_item("potato_cut2", $map/customers.get_child(temp))
+		customer_order[temp] = 1
+	else:
+		_put_item("bread", $map/customers.get_child(temp))
+		for i in range(2):
+			var temp2 = randi_range(0, menu.size()-1)
+			_put_item(menu[temp2],  $map/customers.get_child(temp))
+		_put_item("bread", $map/customers.get_child(temp))
+		customer_order[temp] = 2
+		
+		
+		
 	
 	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
 	bar.value = 100
@@ -213,7 +230,6 @@ func customer_appear():
 	$map/customers.get_child(temp).visible = 0
 	current_customers -= 1
 	customer_ids[temp] += 1
-
 
 
 var customer_ids = [0, 0, 0]
@@ -270,12 +286,28 @@ func _customer_interact(n):
 			var hand = $CanvasLayer/items.get_child(0)
 			var order = $map/customers.get_child(n).get_node("items").get_child(0)
 			var mistakes = 0
-			for i in range(min(hand.get_child_count(),order.get_child_count())):
-				#print(order.get_child(i).get_theme_stylebox("panel").bg_color)
-				#print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
-				if order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
+			
+			if customer_order[n] < 2:
+				if (hand.get_child(0).name) != "packet":
+					_print("Not my order")
 					mistakes += 1
+				match customer_order[n]:
+					0: if hand.get_child(1).name != "chicken_cut2": mistakes += 1
+					1: if hand.get_child(1).name != "potato_cut2": mistakes += 1
+			else:
+				for i in range(min(hand.get_child_count(),order.get_child_count())):
+					print(order.get_child(i).get_theme_stylebox("panel").bg_color)
+					print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
+					if order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
+						mistakes += 1
+				
+			#print(order.get_children())
+			#print(hand.get_children())
+			
+			
 			_print(str(mistakes))
+			print("mistakes "+str(mistakes))
+			
 			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
 			
 			_equip_item("none")
@@ -369,9 +401,13 @@ func _equip_item(item, src = 0):
 		#_print("complex")
 		put_item(item, $CanvasLayer/items)
 		
-	elif (src && item == equipped) || item == "none":
+	elif (src && item == equipped):
 		equipped = "none"
 		$CanvasLayer/items.get_child(0).queue_free()
+	elif item == "none":
+		equipped = "none"
+		if $CanvasLayer/items.get_child_count():
+			$CanvasLayer/items.get_child(0).queue_free()
 	elif equipped == "none":
 		put_item(item, $CanvasLayer/items)
 		equipped = item
@@ -529,14 +565,15 @@ func match_fryer(n):
 		0: fryer_cook(n)
 		1: _print("still raw")
 		2: 
-			if _equip_item("potato_cut2"):
+			if _equip_item(str($map/table/Node2D/fryer/items.get_child(0).name)):
 				_print("good potato_cut")
 				fryers_case[n] = 0
 				remove_item($map/table/Node2D/fryer/items)
 				fryers_ids[n] += 1
-				print($map/table/Node2D/fryer/items)
+				print("ghj")
+				print($map/table/Node2D/fryer/items.get_child(0).name)
 		3: 
-			if _equip_item("potato_cut3"):
+			if _equip_item(str($map/table/Node2D/fryer/items.get_child(0).name)):
 				_print("bad potato_cut")
 				fryers_case[n] = 0
 				remove_item($map/table/Node2D/fryer/items)
@@ -560,7 +597,25 @@ func fryer_cook(n):
 		_print("potato_cut damage")
 		put_item("potato_cut3", $map/table/Node2D/fryer/items, 1)
 		fryers_case[n] = 3
-		
+	
+	if equipped == "chicken1":
+		var temp = fryers_ids[n]
+		_print("cooking")
+		_equip_item("none")
+		put_item("chicken1", $map/table/Node2D/fryer/items)
+		fryers_case[n] = 1
+		await get_tree().create_timer(3).timeout
+		put_item("chicken2", $map/table/Node2D/fryer/items, 1)
+		fryers_case[n] = 2
+		_print("chicken ready")
+		await get_tree().create_timer(3).timeout
+		if fryers_case[n] == 0: return
+		if temp != fryers_ids[n]: return
+		_print("chicken damage")
+		put_item("chicken3", $map/table/Node2D/fryer/items, 1)
+		fryers_case[n] = 3
+	
+	
 	else:
 		_print("no potato_cut")
 
@@ -573,11 +628,23 @@ func _on_packing_board_input_event(viewport: Node, event: InputEvent, shape_idx:
 		if equipped == "packet" && $map/table/Node2D/packing_board/items.get_child_count() == 0:
 			_equip_item("none")
 			_put_item("packet", $map/table/Node2D/packing_board)
-		elif equipped == "potato_cut":
-			_equip_item("none")
-			_put_item("potato_cut", $map/table/Node2D/packing_board)
 		elif equipped == "none":
 			_equip_item($map/table/Node2D/packing_board/items.get_child(0))
 			remove_item($map/table/Node2D/packing_board/items)
+		elif $map/table/Node2D/packing_board/items.get_child_count() && $map/table/Node2D/packing_board/items.get_child(0).get_child_count() == 1:
+			var packing_items = [
+				"potato_cut", "potato_cut2", "potato_cut3",
+				"chicken1", "chicken2", "chicken3",
+			]
+			var temp = null
+			for i in packing_items:
+				if i == equipped:
+					temp = equipped
 			
-		
+			if temp != null:
+				_put_item(temp, $map/table/Node2D/packing_board)
+				_equip_item("none")
+
+func _on_chicken_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("chicken1", 1)

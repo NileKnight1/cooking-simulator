@@ -3,6 +3,8 @@ extends Node2D
 func _ready() -> void:
 	print("game ready")
 	_on_plate_pressed()
+	get_tree().call_group("init_show", "show")
+	get_tree().call_group("init_hide", "hide")
 	
 	
 	start_game()
@@ -379,8 +381,10 @@ func _customer_interact(n):
 						#print(menu_colors[j])
 						#print("----")
 							
+				var clr = ""
 				
-				var clr = hand.get_child(0).get_theme_stylebox("panel").bg_color
+				if hand.get_child(0) is Panel:
+					clr = hand.get_child(0).get_theme_stylebox("panel").bg_color
 				
 				for i in range(4):
 					if order_comps[i] != hand_comps[i]:
@@ -742,13 +746,16 @@ func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int
 	if check_event(event):
 		print(equipped)
 		
-		if equipped == "complex":
+		if equipped == "complex" && !$map/table/Node2D/preparing.get_node("items").get_child_count():
+			print("sa1")
 			_put_item(equipped, $map/table/Node2D/preparing)
 			_equip_item("none")
-		elif equipped != "none":
+		elif equipped != "none" && equipped != "complex":
+			print("sa2")
 			_put_item(equipped, $map/table/Node2D/preparing)
 			_equip_item("none")
 		elif equipped == "none" && $map/table/Node2D/preparing.get_node("items").get_child_count():
+			print("sa3")
 			_equip_item($map/table/Node2D/preparing.get_node("items").get_child(0))
 			remove_item($map/table/Node2D/preparing.get_node("items"))
 		#else:
@@ -956,9 +963,9 @@ func _on_triple_burger_pressed() -> void:
 var prices = [
 	["lettuce", 250, "Lettuce"],
 	["cheese", 450, "Cheese"],
-	["potato", 400, "Fries"],
 	["double_burger", 800, "Double Burger"],
 	["triple_burger", 2000, "Triple Burger"],
+	["potato", 400, "Fries"],
 	["grill", 500, "+1 Grill"],
 	["fryers", 1500, "+1 Fryer"],
 	["plates", 100, "+1 Plate"],
@@ -1008,3 +1015,47 @@ func _on_cutting_board_pressed() -> void:
 	check_price("cutting_board", 3)
 func _on_packing_board_pressed() -> void:
 	check_price("packing_board", 3)
+
+
+func _on_lettuce_mouse_entered() -> void:
+	print("X")
+	$CanvasLayer/upgrade_menu/menu2/explains/lettuce.visible = 1
+func _on_lettuce_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/lettuce.visible = 0
+func _on_cheese_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/cheese.visible = 1
+func _on_cheese_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/cheese.visible = 0
+func _on_double_burger_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/double_burger.visible = 1
+func _on_double_burger_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/double_burger.visible = 0
+func _on_triple_burger_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/triple_burger.visible = 1
+func _on_triple_burger_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/triple_burger.visible = 0
+func _on_potato_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/potato.visible = 1
+func _on_potato_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu2/explains/potato.visible = 0
+
+func _on_grill_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/grill.visible = 1
+func _on_grill_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/grill.visible = 0
+func _on_fryers_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/fryers.visible = 1
+func _on_fryers_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/fryers.visible = 0
+func _on_plates_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/plates.visible = 1
+func _on_plates_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/plates.visible = 0
+func _on_cutting_board_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/cutting_board.visible = 1
+func _on_cutting_board_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/cutting_board.visible = 0
+func _on_packing_board_mouse_entered() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/packing_board.visible = 1
+func _on_packing_board_mouse_exited() -> void:
+	$CanvasLayer/upgrade_menu/menu3/explains/packing_board.visible = 0

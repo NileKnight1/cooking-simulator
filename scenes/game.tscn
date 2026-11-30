@@ -388,6 +388,13 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7025r"]
+bg_color = Color(0.44250283, 0.62210846, 0.77182394, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4url"]
 bg_color = Color(0.6, 0.18431373, 0.18431373, 1)
 corner_radius_top_left = 15
@@ -1800,8 +1807,7 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Upgrades"
 
-[node name="upgrade_menu" type="Node2D" parent="CanvasLayer" unique_id=356988702]
-visible = false
+[node name="upgrade_menu" type="Node2D" parent="CanvasLayer" unique_id=356988702 groups=["init_hide"]]
 
 [node name="block" type="Panel" parent="CanvasLayer/upgrade_menu" unique_id=1564175177]
 offset_right = 1289.0
@@ -1829,7 +1835,8 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "X"
 
-[node name="menu1" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1746041866]
+[node name="menu1" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1746041866 groups=["init_show"]]
+visible = false
 
 [node name="ingredients" type="Button" parent="CanvasLayer/upgrade_menu/menu1" unique_id=693787915]
 offset_left = 559.0
@@ -1857,14 +1864,14 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Utilities"
 
-[node name="menu2" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1695805736]
+[node name="menu2" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=1695805736 groups=["init_hide"]]
 visible = false
 
 [node name="buttons" type="VBoxContainer" parent="CanvasLayer/upgrade_menu/menu2" unique_id=1287793566]
-custom_minimum_size = Vector2(210, 0)
-offset_left = 538.0
+custom_minimum_size = Vector2(230, 0)
+offset_left = 536.0
 offset_top = 234.0
-offset_right = 748.0
+offset_right = 768.0
 offset_bottom = 500.0
 
 [node name="lettuce" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=2068151592]
@@ -1938,14 +1945,105 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Back"
 
-[node name="menu3" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=152312119]
-visible = false
+[node name="explains" type="Node2D" parent="CanvasLayer/upgrade_menu/menu2" unique_id=2060646648]
 
-[node name="buttons" type="VBoxContainer" parent="CanvasLayer/upgrade_menu/menu3" unique_id=1725194020]
-custom_minimum_size = Vector2(210, 0)
-offset_left = 538.0
+[node name="lettuce" type="Panel" parent="CanvasLayer/upgrade_menu/menu2/explains" unique_id=1947667160 groups=["init_hide"]]
+offset_left = 747.0
+offset_top = 253.0
+offset_right = 934.0
+offset_bottom = 305.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu2/explains/lettuce" unique_id=381668033]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy lettuce for burgers (1 time purchase)"
+autowrap_mode = 2
+
+[node name="cheese" type="Panel" parent="CanvasLayer/upgrade_menu/menu2/explains" unique_id=1602848426 groups=["init_hide"]]
+offset_left = 747.0
+offset_top = 306.0
+offset_right = 934.0
+offset_bottom = 358.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu2/explains/cheese" unique_id=402476566]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy cheese for burgers (1 time purchase)"
+autowrap_mode = 2
+
+[node name="double_burger" type="Panel" parent="CanvasLayer/upgrade_menu/menu2/explains" unique_id=1746127876 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 359.0
+offset_right = 933.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu2/explains/double_burger" unique_id=1759207570]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Sell burgers with two layers instead of one."
+autowrap_mode = 2
+
+[node name="triple_burger" type="Panel" parent="CanvasLayer/upgrade_menu/menu2/explains" unique_id=477953648 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 413.0
+offset_right = 933.0
+offset_bottom = 465.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu2/explains/triple_burger" unique_id=771685187]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Sell burgers with three layers instead of one."
+autowrap_mode = 2
+
+[node name="potato" type="Panel" parent="CanvasLayer/upgrade_menu/menu2/explains" unique_id=340557018 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 467.0
+offset_right = 933.0
+offset_bottom = 519.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu2/explains/potato" unique_id=1414039197]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Sell fries (requires fryer)"
+autowrap_mode = 2
+
+[node name="menu3" type="Node2D" parent="CanvasLayer/upgrade_menu" unique_id=152312119 groups=["init_hide"]]
+
+[node name="buttons" type="VBoxContainer" parent="CanvasLayer/upgrade_menu/menu3" unique_id=483208603]
+custom_minimum_size = Vector2(230, 0)
+offset_left = 536.0
 offset_top = 234.0
-offset_right = 748.0
+offset_right = 768.0
 offset_bottom = 500.0
 
 [node name="grill" type="Button" parent="CanvasLayer/upgrade_menu/menu3/buttons" unique_id=996550698]
@@ -2019,11 +2117,104 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Back"
 
+[node name="explains" type="Node2D" parent="CanvasLayer/upgrade_menu/menu3" unique_id=1260778022]
+
+[node name="grill" type="Panel" parent="CanvasLayer/upgrade_menu/menu3/explains" unique_id=554200185 groups=["init_hide"]]
+offset_left = 747.0
+offset_top = 253.0
+offset_right = 934.0
+offset_bottom = 305.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu3/explains/grill" unique_id=1741674947]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy 1 more grill. (Up to 4 total)"
+autowrap_mode = 2
+
+[node name="fryers" type="Panel" parent="CanvasLayer/upgrade_menu/menu3/explains" unique_id=114580953 groups=["init_hide"]]
+offset_left = 747.0
+offset_top = 306.0
+offset_right = 934.0
+offset_bottom = 358.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu3/explains/fryers" unique_id=1969700965]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy 1 fryer for chicken and fries. (Up to 3 total)"
+autowrap_mode = 2
+
+[node name="plates" type="Panel" parent="CanvasLayer/upgrade_menu/menu3/explains" unique_id=807490571 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 359.0
+offset_right = 933.0
+offset_bottom = 411.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu3/explains/plates" unique_id=302410096]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy 1 plate for storing anything (Up to 4 total)"
+autowrap_mode = 2
+
+[node name="cutting_board" type="Panel" parent="CanvasLayer/upgrade_menu/menu3/explains" unique_id=48678621 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 413.0
+offset_right = 933.0
+offset_bottom = 465.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu3/explains/cutting_board" unique_id=2015668396]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy a board for cutting potatoes."
+autowrap_mode = 2
+
+[node name="packing_board" type="Panel" parent="CanvasLayer/upgrade_menu/menu3/explains" unique_id=1814918622 groups=["init_hide"]]
+offset_left = 746.0
+offset_top = 467.0
+offset_right = 933.0
+offset_bottom = 519.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7025r")
+
+[node name="Label" type="Label" parent="CanvasLayer/upgrade_menu/menu3/explains/packing_board" unique_id=201976400]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 2.0
+offset_right = 191.0
+offset_bottom = 49.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+text = "Buy a board for packing chickens and potatoes."
+autowrap_mode = 2
+
 [node name="Panel" type="Panel" parent="CanvasLayer" unique_id=520764964]
 offset_left = 45.0
 offset_top = 23.0
 offset_right = 260.0
 offset_bottom = 82.0
+mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_m4url")
 
 [node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
@@ -2082,15 +2273,35 @@ autowrap_mode = 2
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu1/ingredients" to="." method="_on_ingredients_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu1/utilities" to="." method="_on_utilities_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu2/buttons/lettuce" to="." method="_on_lettuce_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu2/buttons/lettuce" to="." method="_on_lettuce_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/buttons/lettuce" to="." method="_on_lettuce_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu2/buttons/cheese" to="." method="_on_cheese_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu2/buttons/cheese" to="." method="_on_cheese_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/buttons/cheese" to="." method="_on_cheese_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu2/buttons/double_burger" to="." method="_on_double_burger_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu2/buttons/double_burger" to="." method="_on_double_burger_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/buttons/double_burger" to="." method="_on_double_burger_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu2/buttons/triple_burger" to="." method="_on_triple_burger_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu2/buttons/triple_burger" to="." method="_on_triple_burger_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/buttons/triple_burger" to="." method="_on_triple_burger_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu2/buttons/potato" to="." method="_on_potato_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu2/buttons/potato" to="." method="_on_potato_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/buttons/potato" to="." method="_on_potato_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu2/back" to="." method="_on_back_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu3/buttons/grill" to="." method="_on_grill_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/grill" to="." method="_on_grill_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/grill" to="." method="_on_grill_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu3/buttons/fryers" to="." method="_on_fryers_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/fryers" to="." method="_on_fryers_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/fryers" to="." method="_on_fryer_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu3/buttons/plates" to="." method="_on_plates_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/plates" to="." method="_on_plates_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/plates" to="." method="_on_plate_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu3/buttons/cutting_board" to="." method="_on_cutting_board_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/cutting_board" to="." method="_on_cutting_board_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/cutting_board" to="." method="_on_cutting_board_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_mouse_entered"]
+[connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/back" to="." method="_on_back_pressed"]

@@ -42,12 +42,18 @@ func hover_area_group():
 		)
 
 func _ready() -> void:
+	
+	
 	#print(get_tree().get_nodes_in_group("hover_area").size())
 	print("game ready")
 	#_on_plate_pressed()
 	get_tree().call_group("init_show", "show")
 	get_tree().call_group("init_hide", "hide")
 	hover_area_group()
+	
+
+
+	#tween_down($CanvasLayer/money)
 	
 	#await get_tree().create_timer(2.0).timeout
 	#open_container($map/table/utilities/containers_covers/lettuce)
@@ -93,23 +99,54 @@ func _process(delta: float) -> void:
 
 var game_on = 0
 
-var money = 10000
+var money = 0
 
 func start_game():
-	close_container($map/table/main_menu/containers_covers/play)
-	close_container($map/table/main_menu/containers_covers/settings)
 	
+	$CanvasLayer/msg.text = ""
+	close_container($map/table/main_menu/containers_covers/play)
+	await get_tree().create_timer(0.3).timeout
+	close_container($map/table/main_menu/containers_covers/settings)
+
 	await get_tree().create_timer(2.0).timeout
 	$map/table/main_menu.visible = 0
 	open_container($map/table/utilities/containers_covers/bread)
+	await get_tree().create_timer(0.3).timeout
+	
+	var tween = create_tween().set_parallel()
+	tween.tween_property($CanvasLayer/closed, "rotation", deg_to_rad(90), 1)
+	tween.tween_property($CanvasLayer/money, "rotation", deg_to_rad(0), 1)
+	
 	open_container($map/table/utilities/containers_covers/meat)
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.5).timeout
+	tween_left($CanvasLayer/settings)
+	await get_tree().create_timer(0.2).timeout
+	tween_left($CanvasLayer/upgrade)
+	
+	
 	
 	sell(0)
+	
+	
 	print("game start")
 	game_on = 1
-	customers_start()
-	$CanvasLayer/msg.text = ""
+	#customers_start()
+
+func tween_down(node):
+	print(node.visible)
+	node.visible = 1
+	node.position.y -= 200
+	var tween = create_tween()
+	tween.tween_property(node,"position:y", node.position.y+200, 1.0)
+
+func tween_left(node):
+	print(node.visible)
+	print("x")
+	node.visible = 1
+	node.position.x += 200
+	var tween = create_tween()
+	tween.tween_property(node,"position:x", node.position.x-200, 0.5)
+
 
 
 var current_customers = 0
@@ -200,7 +237,7 @@ func _on_sell_pressed() -> void:
 
 func sell(amount):
 	money += amount
-	$CanvasLayer/money.text = str(money) + "$"
+	$CanvasLayer/money/money.text = str(money) + "$"
 	
 	for i in range(5):
 		$CanvasLayer/upgrade_menu/menu2/buttons.get_child(i).text = str(prices[i][2]) + " " + str(prices[i][1]) + "$"

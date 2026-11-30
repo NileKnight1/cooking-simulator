@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cf4vbjcbrx4di" path="res://assets/istockphoto-524626093-612x612-removebg-preview.png" id="5_iywne"]
 [ext_resource type="Texture2D" uid="uid://dp7ihny3jyq70" path="res://assets/player/standing/standing_002.png" id="5_kvpfn"]
 [ext_resource type="Texture2D" uid="uid://b3kifufx7gfyr" path="res://assets/purepng.com-gold-coinsflatcoinsroundmetalgold-1421526479302uo2qp.png" id="6_p57ef"]
+[ext_resource type="Texture2D" uid="uid://cgbd63da1ahax" path="res://assets/pngtree-burger-3d-icons-and-objects-png-image_13467649.png" id="9_0tnpc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
 bg_color = Color(0.30819124, 0.6011039, 0.73943883, 1)
@@ -30,6 +31,11 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 3.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
 }]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vlew8"]
@@ -546,9 +552,9 @@ script = ExtResource("1_uwrxv")
 
 [node name="Panel4" type="Panel" parent="map/bg" unique_id=462938746]
 offset_left = -640.0
-offset_top = -349.0
+offset_top = -363.0
 offset_right = 641.0
-offset_bottom = 375.0
+offset_bottom = 361.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_lbhrr")
 
@@ -712,13 +718,13 @@ texture_progress = SubResource("GradientTexture2D_8jhjc")
 position = Vector2(-271, -299)
 
 [node name="customer3" type="Node2D" parent="map/customers" unique_id=2107316040]
-visible = false
 position = Vector2(215, 0)
 
 [node name="sprite" type="AnimatedSprite2D" parent="map/customers/customer3" unique_id=215014769]
 position = Vector2(-398, -23.542583)
 scale = Vector2(0.19554098, 0.19554096)
 sprite_frames = SubResource("SpriteFrames_p57ef")
+animation = &"walk"
 autoplay = "default"
 
 [node name="Panel" type="Panel" parent="map/customers/customer3" unique_id=1261888623]
@@ -3663,11 +3669,24 @@ texture = ExtResource("5_iywne")
 position = Vector2(-262.62097, -457.3856)
 scale = Vector2(6.389534, 3.5861442)
 
-[node name="upgrade" type="Button" parent="CanvasLayer" unique_id=2116632813 groups=["init_hide"]]
+[node name="settings" type="Button" parent="CanvasLayer" unique_id=2091223642 groups=["init_hide"]]
 offset_left = 1073.0
 offset_top = 28.0
 offset_right = 1234.0
 offset_bottom = 77.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Settings"
+
+[node name="upgrade" type="Button" parent="CanvasLayer" unique_id=2116632813 groups=["init_hide"]]
+offset_left = 1073.0
+offset_top = 86.0
+offset_right = 1234.0
+offset_bottom = 135.0
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
@@ -4079,29 +4098,6 @@ theme_override_fonts/font = ExtResource("4_lbhrr")
 text = "Buy a board for packing chickens and potatoes."
 autowrap_mode = 2
 
-[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=520764964 groups=["init_hide"]]
-offset_left = 45.0
-offset_top = 23.0
-offset_right = 260.0
-offset_bottom = 82.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_m4url")
-
-[node name="money" type="Label" parent="CanvasLayer" unique_id=354863960 groups=["init_hide"]]
-offset_left = 89.0
-offset_top = 17.0
-offset_right = 336.0
-offset_bottom = 95.0
-theme_override_colors/font_color = Color(0.9779369, 0.97793704, 0.9779369, 1)
-theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 55
-text = "100$"
-
-[node name="coin" type="Sprite2D" parent="CanvasLayer" unique_id=41142291 groups=["init_hide"]]
-position = Vector2(44.125004, 56.875004)
-scale = Vector2(0.13720705, 0.13720705)
-texture = ExtResource("6_p57ef")
-
 [node name="msg" type="Label" parent="CanvasLayer" unique_id=1156576289 groups=["init_hide"]]
 offset_left = 285.0
 offset_top = 22.0
@@ -4112,6 +4108,76 @@ theme_override_font_sizes/font_size = 29
 text = "THis is the message iwe say THis is the message iwe say"
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="money" type="Control" parent="CanvasLayer" unique_id=1155208566]
+layout_mode = 3
+anchors_preset = 0
+rotation = -1.5707964
+pivot_offset = Vector2(128, -117)
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/money" unique_id=520764964]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 260.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4url")
+
+[node name="money" type="Label" parent="CanvasLayer/money" unique_id=354863960]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 17.0
+offset_right = 336.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.9779369, 0.97793704, 0.9779369, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 55
+text = "2000$"
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer/money" unique_id=41142291]
+position = Vector2(46.125004, 54.875004)
+scale = Vector2(0.13720705, 0.13720705)
+texture = ExtResource("6_p57ef")
+
+[node name="closed" type="Control" parent="CanvasLayer" unique_id=894665426]
+layout_mode = 3
+anchors_preset = 0
+pivot_offset = Vector2(128, -117)
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="CanvasLayer/closed" unique_id=167881364]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 260.0
+offset_bottom = 82.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4url")
+
+[node name="money" type="Label" parent="CanvasLayer/closed" unique_id=1434998336]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 17.0
+offset_right = 328.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.9779369, 0.97793704, 0.9779369, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 55
+text = "Closed"
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer/closed" unique_id=475674718]
+visible = false
+position = Vector2(44.125004, 56.875004)
+scale = Vector2(0.13720705, 0.13720705)
+texture = ExtResource("6_p57ef")
+
+[node name="PngtreeBurger3dIconsAndObjectsPngImage13467649" type="Sprite2D" parent="CanvasLayer/closed" unique_id=1781211826]
+position = Vector2(42.000004, 55.000008)
+rotation = -0.4300428
+scale = Vector2(0.23461343, 0.23461343)
+texture = ExtResource("9_0tnpc")
 
 [connection signal="input_event" from="map/customers/customer1/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
 [connection signal="input_event" from="map/customers/customer2/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
@@ -4145,6 +4211,7 @@ autowrap_mode = 2
 [connection signal="input_event" from="map/table/main_menu/containers/settings/settings_area" to="." method="_on_settings_area_input_event"]
 [connection signal="input_event" from="map/table/main_menu/containers/play/play_area" to="." method="_on_play_area_input_event"]
 [connection signal="pressed" from="CanvasLayer/sell" to="." method="_on_sell_pressed"]
+[connection signal="pressed" from="CanvasLayer/settings" to="." method="_on_upgrade_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade" to="." method="_on_upgrade_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/close" to="." method="_on_close_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu1/ingredients" to="." method="_on_ingredients_pressed"]

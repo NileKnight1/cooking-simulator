@@ -953,7 +953,6 @@ offset_left = -301.0
 offset_top = 167.0
 offset_right = -137.0
 offset_bottom = 333.0
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="cheese" type="Panel" parent="map/table/Node2D/containers_covers" unique_id=2096954708]
@@ -961,7 +960,6 @@ offset_left = -133.0
 offset_top = 167.0
 offset_right = 31.0
 offset_bottom = 333.0
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="packets" type="Panel" parent="map/table/Node2D/containers_covers" unique_id=389308310]
@@ -969,7 +967,6 @@ offset_left = 35.0
 offset_top = 167.0
 offset_right = 199.0
 offset_bottom = 333.0
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="chicken" type="Panel" parent="map/table/Node2D/containers_covers" unique_id=709040230]
@@ -977,7 +974,6 @@ offset_left = 200.0
 offset_top = 167.0
 offset_right = 364.0
 offset_bottom = 333.0
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="potato" type="Panel" parent="map/table/Node2D/containers_covers" unique_id=367386476]
@@ -985,7 +981,6 @@ offset_left = 367.0
 offset_top = 167.0
 offset_right = 531.0
 offset_bottom = 333.0
-mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_uwrxv")
 
 [node name="preparing" type="Node2D" parent="map/table/Node2D" unique_id=228319763]
@@ -1013,7 +1008,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_kvuet")
 position = Vector2(-368, 182)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/preparing/preparing_area" unique_id=600403664]
-visible = false
 position = Vector2(73, 42)
 shape = SubResource("RectangleShape2D_vlew8")
 
@@ -1037,7 +1031,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 position = Vector2(620, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/0/grill0" unique_id=1187134393]
-visible = false
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
@@ -1058,7 +1051,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 position = Vector2(620, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/1/grill1" unique_id=949353284]
-visible = false
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
@@ -1079,7 +1071,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 position = Vector2(620, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/2/grill2" unique_id=1251694977]
-visible = false
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
@@ -1100,7 +1091,6 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 position = Vector2(620, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/Node2D/grill/3/grill3" unique_id=1578385070]
-visible = false
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
@@ -1789,13 +1779,13 @@ theme_override_font_sizes/font_size = 45
 text = "Sell"
 
 [node name="hand" type="Sprite2D" parent="CanvasLayer" unique_id=1784474100]
-position = Vector2(845.00006, 675)
-scale = Vector2(0.36935383, 0.5710783)
+position = Vector2(964.00006, 672)
+scale = Vector2(0.36935383, 0.6580881)
 texture = ExtResource("5_iywne")
 
-[node name="items" type="Node2D" parent="CanvasLayer" unique_id=396160125]
-position = Vector2(745.00024, 357)
-scale = Vector2(2.3599987, 2.3599987)
+[node name="items" type="Node2D" parent="CanvasLayer/hand" unique_id=396160125]
+position = Vector2(-262.62097, -457.3856)
+scale = Vector2(6.389534, 3.5861442)
 
 [node name="upgrade" type="Button" parent="CanvasLayer" unique_id=2116632813]
 offset_left = 1073.0
@@ -1886,7 +1876,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Lettuce 1$"
+text = "Lettuce"
 
 [node name="cheese" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1829220000]
 custom_minimum_size = Vector2(0, 50)
@@ -1897,7 +1887,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Lettuce 1$"
+text = "Cheese"
 
 [node name="double_burger" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1189669540]
 custom_minimum_size = Vector2(0, 50)
@@ -1908,7 +1898,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Double Burger 1$"
+text = "Double Burger"
 
 [node name="triple_burger" type="Button" parent="CanvasLayer/upgrade_menu/menu2/buttons" unique_id=1047340956]
 custom_minimum_size = Vector2(0, 50)
@@ -2079,7 +2069,7 @@ autowrap_mode = 2
 [connection signal="input_event" from="map/table/Node2D/grill/3/grill3" to="." method="_on_grill_3_input_event"]
 [connection signal="input_event" from="map/table/Node2D/fryers/fryer/fryer" to="." method="_on_fryer_input_event"]
 [connection signal="input_event" from="map/table/Node2D/fryers/fryer2/fryer" to="." method="_on_fryer2_input_event"]
-[connection signal="input_event" from="map/table/Node2D/fryers/fryer3/fryer" to="." method="_on_fryer2_input_event"]
+[connection signal="input_event" from="map/table/Node2D/fryers/fryer3/fryer" to="." method="_on_fryer3_input_event"]
 [connection signal="input_event" from="map/table/Node2D/cutting_board/cutting_board" to="." method="_on_cutting_board_input_event"]
 [connection signal="input_event" from="map/table/Node2D/packing_board/packing_board" to="." method="_on_packing_board_input_event"]
 [connection signal="input_event" from="map/table/Node2D/plates/plate0/plate0" to="." method="_on_plate_0_input_event"]

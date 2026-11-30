@@ -2,22 +2,36 @@ extends Node2D
 
 func _ready() -> void:
 	print("game ready")
+	
+	
 	start_game()
 
+@onready var hand_sprite = $CanvasLayer/hand
+
 func _process(delta: float) -> void:
-	pass
+	var mouse_x = get_global_mouse_position().x
+	var mouse_y = get_global_mouse_position().y
+	# /610 70/1250
+	# 590 / 700  120/320
+	#print(mouse_x)
+	
+	hand_sprite.position.y = remap(mouse_y, -360, 360, 0, 720)
+	hand_sprite.position.x = remap(mouse_x, -640, 640, 0, 1280)
+	 
 
 var game_on = 0
 
-var money = 100
+var money = 10000
 
 func start_game():
+	
+	
 	sell(0)
 	print("game start")
 	game_on = 1
 	customers_start()
 	$CanvasLayer/msg.text = ""
-	
+
 
 var current_customers = 0
 
@@ -107,6 +121,12 @@ func _on_sell_pressed() -> void:
 func sell(amount):
 	money += amount
 	$CanvasLayer/money.text = str(money) + "$"
+	
+	for i in range(5):
+		$CanvasLayer/upgrade_menu/menu2/buttons.get_child(i).text = str(prices[i][2]) + " " + str(prices[i][1]) + "$"
+	for i in range(5):
+		$CanvasLayer/upgrade_menu/menu3/buttons.get_child(i).text = str(prices[i+5][2]) + " " + str(prices[i+5][1]) + "$"
+
 
 var menu = [
 	"meat2",
@@ -115,7 +135,7 @@ var menu = [
 ]
 
 
-var sat_val_dec = 2
+
 var o1 = 3
 var o2 = 3
 var max_burger_layers = 1
@@ -131,6 +151,7 @@ func customer_appear():
 		temp = randi_range(0,2)
 	
 	var id = customer_ids[temp]
+	var sat_val_dec = 2
 	
 	current_customers += 1
 	$map/customers.get_child(temp).visible = 1
@@ -149,6 +170,7 @@ func customer_appear():
 		_put_item("packet", $map/customers.get_child(temp))
 		_put_item("potato_cut2", $map/customers.get_child(temp))
 		customer_order[temp] = 0
+		sat_val_dec = 2
 	elif temp3 == 1:
 		_put_item("packet", $map/customers.get_child(temp))
 		_put_item("chicken2", $map/customers.get_child(temp))
@@ -303,9 +325,10 @@ func _customer_interact(n):
 				0, 0, 0, 0
 			]
 			message = 0 
-			var hand = $CanvasLayer/items.get_child(0)
+			var hand = $CanvasLayer/hand/items.get_child(0)
 			var order = $map/customers.get_child(n).get_node("items").get_child(0)
 			var mistakes = 0
+			var base_price = 0
 			
 			if customer_order[n] < 2:
 				if (hand.get_child(0).name) != "packet":
@@ -315,10 +338,13 @@ func _customer_interact(n):
 				if hand.get_child_count() > 1:
 					match customer_order[n]:
 						0: 
+							base_price += 80
 							if hand.get_child(1).name != "potato_cut2":
 								mistakes += 1
 								mistakes += not_cut_potato(hand.get_child(1).name)
-						1: if hand.get_child(1).name != "chicken2":
+						1: 
+							base_price += 120
+							if hand.get_child(1).name != "chicken2":
 								mistakes += 1
 								mistakes += not_chickens(hand.get_child(1).name)
 				else:
@@ -353,10 +379,24 @@ func _customer_interact(n):
 						#print("----")
 							
 				
+				var clr = hand.get_child(0).get_theme_stylebox("panel").bg_color
+				
 				for i in range(4):
 					if order_comps[i] != hand_comps[i]:
 						mistakes += abs(order_comps[i]-hand_comps[i])
-				print( hand_comps)
+					#print(order_comps[i])
+					#print(hand_comps[i])
+					#print("xxx")
+				
+				print("xx")
+				print(mistakes)
+				mistakes += abs(order.get_child_count() - hand.get_child_count())
+				print(mistakes)
+				print("xx")
+				
+				 
+				
+				#print( hand_comps)
 				if hand_comps[0] > 2: rand_msg(much_bread)
 				elif hand_comps[0] < 2: rand_msg(low_bread)
 				elif hand_comps[1] < order_comps[1]: rand_msg(low_meat)
@@ -365,9 +405,14 @@ func _customer_interact(n):
 				elif hand_comps[2] > order_comps[2]: rand_msg(much_lettuce)
 				elif hand_comps[3] < order_comps[3]: rand_msg(low_cheese)
 				elif hand_comps[3] > order_comps[3]: rand_msg(much_cheese)
-				elif hand.get_child(0).get_theme_stylebox("panel").bg_color != "(0.7608, 0.5961, 0.1176, 1.0)": rand_msg(bread)
-				elif hand.get_child(hand.get_child_count()-1).get_theme_stylebox("panel").bg_color != "(0.7608, 0.5961, 0.1176, 1.0)": rand_msg(bread)
+				elif str(clr) != "(0.7608, 0.5961, 0.1176, 1.0)":
+					rand_msg(bread)
+					#print("HOWOSOIJSOIAJ")
+				elif str(hand.get_child(hand.get_child_count()-1).get_theme_stylebox("panel").bg_color) != "(0.7608, 0.5961, 0.1176, 1.0)": rand_msg(bread)
 				
+				#print("(0.7608, 0.5961, 0.1176, 1.0)")
+				#print(str(hand.get_child(0).get_theme_stylebox("panel").bg_color))
+				#print(hand.get_child(hand.get_child_count()-1).get_theme_stylebox("panel").bg_color)
 			if mistakes == 0:
 				rand_msg(no_mistakes)
 			mistakes /= 2
@@ -378,8 +423,22 @@ func _customer_interact(n):
 			current_customers -= 1
 			var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
 			
-			var sell_price = roundi(100* lerp(0.5, 1.0, bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.3))
-			 
+			
+			print(order_comps)
+			print(hand_comps)
+			
+			base_price += order_comps[0]*10
+			base_price += order_comps[1]*80
+			base_price += order_comps[2]*15
+			base_price += order_comps[3]*20
+			
+			
+			
+			
+			
+			var sell_price = roundi(base_price* lerp(0.5, 1.0, bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.3))
+			
+			print(base_price) 
 			_print(str(sell_price))
 			sell(sell_price)
 			customer_ids[n] += 1
@@ -497,13 +556,13 @@ func put_plate(n):
 
 func _put_plate(n):
 	if plate_case[n] == "none" && equipped != "none":
-		var temp = $CanvasLayer/items.get_child(0)
+		var temp = $CanvasLayer/hand/items.get_child(0)
 		temp.reparent($map/table/Node2D/plates/plate0/items, 0)
 		plate_case[n] = equipped
 		equipped = "none"
 	elif plate_case[n] != "none" && equipped == "none":
 		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
-		temp.reparent($CanvasLayer/items, 0)
+		temp.reparent($CanvasLayer/hand/items, 0)
 		plate_case[n] = "none"
 		if type_string(typeof(temp)) == "Object":
 			equipped = "complex"
@@ -511,7 +570,7 @@ func _put_plate(n):
 		_print(str(temp.name))
 	elif plate_case[n] != "none" && equipped != "none":
 		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
-		temp.reparent($CanvasLayer/items, 0)
+		temp.reparent($CanvasLayer/hand/items, 0)
 		plate_case[n] = "none"
 		if type_string(typeof(temp)) == "Object":
 			equipped = "complex"
@@ -536,18 +595,18 @@ func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shap
 func _equip_item(item, src = 0):
 	if equipped == "none" && type_string(typeof(item)) == "Object":
 		#_print("complex")
-		put_item(item, $CanvasLayer/items)
+		put_item(item, $CanvasLayer/hand/items)
 		
 	elif (src && item == equipped):
 		equipped = "none"
-		$CanvasLayer/items.get_child(0).queue_free()
+		$CanvasLayer/hand/items.get_child(0).queue_free()
 	elif item == "none":
 		equipped = "none"
-		if $CanvasLayer/items.get_child_count():
-			$CanvasLayer/items.get_child(0).queue_free()
+		if $CanvasLayer/hand/items.get_child_count():
+			$CanvasLayer/hand/items.get_child(0).queue_free()
 			
 	elif equipped == "none":
-		put_item(item, $CanvasLayer/items)
+		put_item(item, $CanvasLayer/hand/items)
 		equipped = item
 	
 	
@@ -592,7 +651,7 @@ func _put_item(item, loc, ):
 	if item == "complex":
 		#temp = item.duplicate()
 		#equipped = "complex"
-		var temp = $CanvasLayer/items.get_child(0).duplicate()
+		var temp = $CanvasLayer/hand/items.get_child(0).duplicate()
 		loc.get_node("items").add_child(temp)
 		
 		
@@ -633,11 +692,11 @@ func grill_cook(n):
 		
 		put_item("meat1", $map/table/Node2D/grill.get_child(n))
 		grills_case[n] = 1
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(8).timeout
 		put_item("meat2", $map/table/Node2D/grill.get_child(n), 1)
 		grills_case[n] = 2
 		_print("meat ready")
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(8).timeout
 		if grills_case[n] == 0: return
 		if temp != grills_ids[n]: return
 		_print("meat damage")
@@ -696,7 +755,9 @@ func _on_fryer_input_event(viewport: Node, event: InputEvent, shape_idx: int) ->
 func _on_fryer2_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		match_fryer(1)
-
+func _on_fryer3_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_fryer(2)
 
 var fryers_case = [0, 0, 0, 0]
 var fryers_ids = [0, 0, 0, 0]
@@ -728,11 +789,11 @@ func fryer_cook(n):
 		_equip_item("none")
 		put_item("potato_cut", $map/table/Node2D/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(10).timeout
 		put_item("potato_cut2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("potato_cut ready")
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(7).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("potato_cut damage")
@@ -745,11 +806,11 @@ func fryer_cook(n):
 		_equip_item("none")
 		put_item("chicken1", $map/table/Node2D/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(14).timeout
 		put_item("chicken2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("chicken ready")
-		await get_tree().create_timer(3).timeout
+		await get_tree().create_timer(6).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("chicken damage")
@@ -861,32 +922,56 @@ func _on_triple_burger_pressed() -> void:
 
 
 var prices = [
-	["lettuce", 10],
-	["cheese", 10],
-	["potato", 10],
-	["double_burger", 10],
-	["triple_burger", 10],
-	["grill", 10],
-	["fryers", 10],
-	["plates", 10],
-	["cutting_board", 10],
-	["packing_board", 10],
+	["lettuce", 250, "Lettuce"],
+	["cheese", 450, "Cheese"],
+	["potato", 400, "Fries"],
+	["double_burger", 800, "Double Burger"],
+	["triple_burger", 2000, "Triple Burger"],
+	["grill", 500, "+1 Grill"],
+	["fryers", 1500, "+1 Fryer"],
+	["plates", 100, "+1 Plate"],
+	["cutting_board", 500, "Cutting Board"],
+	["packing_board", 500, "Packing Board"],
 ]
+
+func refresh_prices():
+	for i in range(5):
+		$CanvasLayer/upgrade_menu/menu2/buttons.get_child(i).text = str(prices[i][2]) + " " + str(prices[i][1]) + "$"
+	for i in range(5):
+		$CanvasLayer/upgrade_menu/menu3/buttons.get_child(i).text = str(prices[i+5][2]) + " " + str(prices[i+5][1]) + "$"
 
 
 func _on_grill_pressed() -> void:
-	check_price("grill", 2)
+	if check_price("grill", 2):
+		match prices[5][1]:
+			500: prices[5][1] = 1100
+			1100: prices[5][1] = 2000
+			2000: prices[5][1] = 0
+	refresh_prices()
+
 func _on_fryer_pressed() -> void:
 	if check_price("fryers", 2):
-		o1 = min(o1, 1)
-		$map/table/Node2D/containers_covers/packets.visible = 0
-		$map/table/Node2D/containers_covers/chicken.visible = 0
-		$CanvasLayer/upgrade_menu/menu2/buttons/potato.disabled = 0
-		$CanvasLayer/upgrade_menu/menu3/buttons/cutting_board.disabled = 0
-		$CanvasLayer/upgrade_menu/menu3/buttons/packing_board.disabled = 0
+		if o1 == 3:
+			o1 = min(o1, 1)
+			$map/table/Node2D/containers_covers/packets.visible = 0
+			$map/table/Node2D/containers_covers/chicken.visible = 0
+			$CanvasLayer/upgrade_menu/menu2/buttons/potato.disabled = 0
+			$CanvasLayer/upgrade_menu/menu3/buttons/cutting_board.disabled = 0
+			$CanvasLayer/upgrade_menu/menu3/buttons/packing_board.disabled = 0
+		match prices[6][1]:
+			1500: prices[6][1] = 2200
+			2200: prices[6][1] = 3200
+			3200: prices[6][1] = 0
+	refresh_prices()
 func _on_plate_pressed() -> void:
-	check_price("plates", 2)
-
+	if check_price("plates", 2):
+		match prices[7][1]:
+			100: prices[7][1] = 350
+			350: prices[7][1] = 700
+			700: prices[7][1] = 1200
+			1200: prices[7][1] = 0
+			
+	refresh_prices()
 func _on_cutting_board_pressed() -> void:
 	check_price("cutting_board", 3)
 func _on_packing_board_pressed() -> void:

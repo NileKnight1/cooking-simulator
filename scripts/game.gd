@@ -43,7 +43,13 @@ func hover_area_group():
 
 func _ready() -> void:
 	
+	for i in range(5):
+		#print(i)
+		customer_positions[i] = $map/customers.get_child(i).position.x
+		#print($map/customers.get_child(i))
 	
+	#customer_appear()
+	#print(customer_positions)
 	#print(get_tree().get_nodes_in_group("hover_area").size())
 	print("game ready")
 	#_on_plate_pressed()
@@ -103,6 +109,7 @@ var money = 0
 
 func start_game():
 	
+	sell(0)
 	$CanvasLayer/msg.text = ""
 	close_container($map/table/main_menu/containers_covers/play)
 	await get_tree().create_timer(0.3).timeout
@@ -125,12 +132,11 @@ func start_game():
 	
 	
 	
-	sell(0)
 	
 	
 	print("game start")
 	game_on = 1
-	#customers_start()
+	customers_start()
 
 func tween_down(node):
 	print(node.visible)
@@ -152,7 +158,7 @@ func tween_left(node):
 var current_customers = 0
 
 func customers_start():
-	if current_customers < 6:
+	if current_customers < 5:
 		customer_appear()
 	else:
 		pass
@@ -259,54 +265,91 @@ var max_burger_layers = 1
 
 
 var customer_order = [
-	0, 0, 0, 0, 0, 0
+	0, 0, 0, 0, 0,
+]
+
+var customer_positions = [
+	0, 0, 0, 0, 0,
 ]
 
 func customer_appear():
-	var temp = randi_range(0,5)
+	var temp = randi_range(0,4)
 	while $map/customers.get_child(temp).visible == true:
-		temp = randi_range(0,5)
-	
+		temp = randi_range(0,4)
+	#temp = 2
+	var customer = $map/customers.get_child(temp)
 	var id = customer_ids[temp]
 	var sat_val_dec = 2
 	
-	current_customers += 1
-	$map/customers.get_child(temp).visible = 1
-	customer_case[temp] = 1
 	
-	#$map/customers.get_child(temp).get_node("order").text = menu[temp2]
-	
-	for i in $map/customers.get_child(temp).get_node("items").get_children():
+	for i in customer.get_node("items").get_children():
 		i.queue_free()
 	
+	customer.get_node("Panel2").visible = 0
+	#customer.get_node("Panel3").visible = 0
+	customer.get_node("Panel4").visible = 0
+	customer.get_node("Panel").visible = 0
+	customer.get_node("sat").visible = 0
 	
-	#print($map/customers.get_child(temp).get_node("items").get_child_count())
+	
+	current_customers += 1
+	customer.visible = 1
+	customer_case[temp] = 1
+	customer.position.x = -316
+	
+	customer.get_node("sprite").play("walk")
+	var tween = create_tween()
+	tween.tween_property(customer, "position:x", customer_positions[temp], 1.0*temp)
+	
+	await get_tree().create_timer(1.0*temp+0.1).timeout
+	customer.get_node("sprite").play("idle")
+	
+	
+	
+	customer.get_node("Panel4").visible = 1
+	await get_tree().create_timer(0.1).timeout
+	customer.get_node("Panel2").visible = 1
+	await get_tree().create_timer(0.1).timeout
+	customer.get_node("Panel").visible = 1
+	await get_tree().create_timer(0.5).timeout
+	
+	#customer.get_node("order").text = menu[temp2]
+	
+	#print(customer.get_node("items").get_child_count())
 	
 	var temp3 = randi_range(o1, o2)
 	if temp3 == 0:
-		_put_item("packet", $map/customers.get_child(temp))
-		_put_item("potato_cut2", $map/customers.get_child(temp))
+		_put_item("packet", customer)
+		_put_item("potato_cut2", customer)
 		customer_order[temp] = 0
 		sat_val_dec = 2
 	elif temp3 == 1:
-		_put_item("packet", $map/customers.get_child(temp))
-		_put_item("chicken2", $map/customers.get_child(temp))
+		_put_item("packet", customer)
+		_put_item("chicken2", customer)
 		customer_order[temp] = 1
 	else:
-		_put_item("bread", $map/customers.get_child(temp))
+		_put_item("bread", customer)
 		temp3 = randi_range(1, max_burger_layers)
 		for i in range(temp3):
 			var temp2 = randi_range(0, menu.size()-1)
-			_put_item(menu[temp2],  $map/customers.get_child(temp))
-		_put_item("bread", $map/customers.get_child(temp))
+			_put_item(menu[temp2],  customer)
+		_put_item("bread", customer)
 		customer_order[temp] = 2
 		
-	#print($map/customers.get_child(temp).get_node("items").get_child_count())
+	#print(customer.get_node("items").get_child_count())
 	#print("xxxx")
-		
 	
-	var bar = $map/customers.get_child(temp).get_node("sat").get_node("bar")
+	var bar = customer.get_node("sat").get_node("bar")
 	bar.value = 100
+	
+	await get_tree().create_timer(0.4).timeout
+	customer.get_node("sat").visible = 1
+	await get_tree().create_timer(0.4).timeout
+	customer.get_node("sat").visible = 0
+	await get_tree().create_timer(0.4).timeout
+	customer.get_node("sat").visible = 1
+	await get_tree().create_timer(0.4).timeout
+	
 	
 	while bar.value != 0:
 		await get_tree().create_timer(1).timeout
@@ -319,7 +362,7 @@ func customer_appear():
 			return
 		#if bar.value == 0: break
 	
-	for i in $map/customers.get_child(temp).get_node("items").get_children():
+	for i in customer.get_node("items").get_children():
 		i.queue_free()
 	
 	var msgs = [
@@ -333,18 +376,34 @@ func customer_appear():
 	var temp_msg = randi_range(0,msgs.size()-1)
 	msg(msgs[temp_msg])
 	
-	customer_case[0] = 0
-	$map/customers.get_child(temp).visible = 0
+	customer_leave(temp)
+
+func customer_leave(n):
+	var customer = $map/customers.get_child(n)
+	customer.get_node("sat").visible = 0
+	customer.get_node("Panel").visible = 0
+	await get_tree().create_timer(0.1).timeout
+	customer.get_node("Panel2").visible = 0
+	await get_tree().create_timer(0.1).timeout
+	customer.get_node("Panel4").visible = 0
+	await get_tree().create_timer(0.5).timeout
+	
+	var tween = create_tween()
+	tween.tween_property(customer, "position:x", 1115, n*0.5)
+	await get_tree().create_timer(n*0.5).timeout
+	
+	customer_case[n] = 0
+	customer.visible = 0
 	current_customers -= 1
-	customer_ids[temp] += 1
+	customer_ids[n] += 1
 
 
 var customer_ids = [
-	0, 0, 0, 0, 0, 0
+	0, 0, 0, 0, 0,
 ]
 
 var customer_case = [
-	0, 0, 0, 0, 0, 0
+	0, 0, 0, 0, 0,
 ]
 
 func _on_cusomter_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -357,6 +416,12 @@ func _on_cusomter_2_area_input_event(viewport: Node, event: InputEvent, shape_id
 func _on_cusomter_3_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_customer_interact(2)
+func _on_cusomter_4_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_customer_interact(3)
+func _on_cusomter_5_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_customer_interact(4)
 
 func rand_msg(list):
 	if message: return
@@ -469,7 +534,6 @@ func _customer_interact(n):
 				else:
 					mistakes += 1
 			else:
-				
 				for i in range(order.get_child_count()):
 					for j in range(4):
 						var clr = order.get_child(i).get_theme_stylebox("panel").bg_color
@@ -540,30 +604,25 @@ func _customer_interact(n):
 			print("mistakes "+str(mistakes))
 			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
 			_equip_item("none")
-			$map/customers.get_child(n).visible = 0
-			current_customers -= 1
 			var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
-			
 			
 			print(order_comps)
 			print(hand_comps)
 			
-			base_price += order_comps[0]*10
-			base_price += order_comps[1]*80
-			base_price += order_comps[2]*15
-			base_price += order_comps[3]*20
-			
-			
-			
-			
+			base_price += order_comps[0]*20
+			base_price += order_comps[1]*60
+			base_price += order_comps[2]*40
+			base_price += order_comps[3]*30
 			
 			var sell_price = roundi(base_price* lerp(0.5, 1.0, bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.3))
 			
 			print(base_price) 
 			_print(str(sell_price))
 			sell(sell_price)
-			customer_ids[n] += 1
-			#customer_appear()
+			
+			customer_leave(n)
+			if current_customers > 2:
+				customer_appear()
 
 var menu_colors = [
 	#"(0.6344, 0.2098, 0.5198, 1.0)", #meat1

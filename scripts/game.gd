@@ -1,16 +1,59 @@
 extends Node2D
 
+@export var hover_color := Color(0.855, 0.806, 0.107, 1.0)
+@export var hover_scale := Vector2(1.35, 1.35)
+
+func hover_area_group():
+	for parent in get_tree().get_nodes_in_group("hover_area"):
+		var area: Area2D = null
+		var visual: Control = null
+		var panel: Control = null
+
+		for child in parent.get_children():
+			if child is Area2D:
+				area = child
+			elif child is Panel or child is PanelContainer:
+				panel = child
+			elif child is Control and child.name != "Label":
+				visual = child
+
+		var label: Label = parent.get_node_or_null("Label")
+		if area == null or label == null:
+			continue
+
+		var targets: Array[Control] = []
+		if panel != null: targets.append(panel)
+		if visual != null: targets.append(visual)
+
+		var normal_color := label.modulate
+		var normal_scales := targets.map(func(c): return c.scale)
+
+		area.mouse_entered.connect(func():
+			label.modulate = hover_color
+			for i in targets.size():
+				targets[i].pivot_offset = targets[i].size * 0.5
+				targets[i].scale = normal_scales[i] * hover_scale
+		)
+
+		area.mouse_exited.connect(func():
+			label.modulate = normal_color
+			for i in targets.size():
+				targets[i].scale = normal_scales[i]
+		)
+
 func _ready() -> void:
+	#print(get_tree().get_nodes_in_group("hover_area").size())
 	print("game ready")
-	_on_plate_pressed()
+	#_on_plate_pressed()
 	get_tree().call_group("init_show", "show")
 	get_tree().call_group("init_hide", "hide")
+	hover_area_group()
 	
-	await get_tree().create_timer(2.0).timeout
-	open_container($map/table/Node2D/containers_covers/lettuce)
-	await get_tree().create_timer(2.0).timeout
-	close_container($map/table/Node2D/containers_covers/lettuce)
-	
+	#await get_tree().create_timer(2.0).timeout
+	#open_container($map/table/utilities/containers_covers/lettuce)
+	#await get_tree().create_timer(2.0).timeout
+	#close_container($map/table/utilities/containers_covers/lettuce)
+	#
 	#start_game()
 
 func open_container(loc):
@@ -53,7 +96,14 @@ var game_on = 0
 var money = 10000
 
 func start_game():
+	close_container($map/table/main_menu/containers_covers/play)
+	close_container($map/table/main_menu/containers_covers/settings)
 	
+	await get_tree().create_timer(2.0).timeout
+	$map/table/main_menu.visible = 0
+	open_container($map/table/utilities/containers_covers/bread)
+	open_container($map/table/utilities/containers_covers/meat)
+	await get_tree().create_timer(2.0).timeout
 	
 	sell(0)
 	print("game start")
@@ -557,15 +607,15 @@ var plate_case = ["none", "none", "none", "none"]
 
 func put_plate(n):
 	#print(plate_case)
-	#$map/table/Node2D/plates.get_child(n)
+	#$map/table/utilities/plates.get_child(n)
 	
 	if plate_case[n] == "none" && equipped == "complex":
-		_put_item(equipped, $map/table/Node2D/plates.get_child(n))
+		_put_item(equipped, $map/table/utilities/plates.get_child(n))
 		plate_case[n] = "complex"
 		_equip_item("none")
 	elif plate_case[n] == "complex" && equipped == "none":
-		_equip_item($map/table/Node2D/plates.get_child(n).get_node("items"))
-		remove_item($map/table/Node2D/plates.get_child(n).get_node("items"))
+		_equip_item($map/table/utilities/plates.get_child(n).get_node("items"))
+		remove_item($map/table/utilities/plates.get_child(n).get_node("items"))
 		plate_case[n] = "none"
 		
 	elif plate_case[n] == "none" && equipped == "none":
@@ -573,33 +623,33 @@ func put_plate(n):
 	elif plate_case[n] != "none" && equipped == "none":
 		_equip_item(plate_case[n])
 		plate_case[n] = "none"
-		remove_item($map/table/Node2D/plates.get_child(n))
+		remove_item($map/table/utilities/plates.get_child(n))
 	elif plate_case[n] != "none" && equipped != "none":
 		_print("here")
 		var temp = plate_case[n]
-		remove_item($map/table/Node2D/plates.get_child(n))
+		remove_item($map/table/utilities/plates.get_child(n))
 		plate_case[n] = equipped
-		put_item(plate_case[n], $map/table/Node2D/plates.get_child(n))
+		put_item(plate_case[n], $map/table/utilities/plates.get_child(n))
 		_equip_item("none")
 		_equip_item(temp)
 	else:
 		
 		plate_case[n] = equipped
-		put_item(equipped, $map/table/Node2D/plates.get_child(n))
+		put_item(equipped, $map/table/utilities/plates.get_child(n))
 		_equip_item("none")
 
 func _put_plate(n):
-	#print($map/table/Node2D/plates.get_child(n.get_node("items").get_children())
+	#print($map/table/utilities/plates.get_child(n.get_node("items").get_children())
 	#print($CanvasLayer/hand/items.get_children())
 	
 	if plate_case[n] == "none" && equipped != "none":
 		var temp = $CanvasLayer/hand/items.get_child(0)
-		temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
+		temp.reparent($map/table/utilities/plates.get_child(n).get_node("items"), 0)
 		plate_case[n] = equipped
 		print(plate_case[n])
 		equipped = "none"
 	elif plate_case[n] != "none" && equipped == "none":
-		var temp = $map/table/Node2D/plates.get_child(n).get_node("items").get_child(0)
+		var temp = $map/table/utilities/plates.get_child(n).get_node("items").get_child(0)
 		temp.reparent($CanvasLayer/hand/items, 0)
 		print("X"+str(temp))
 		print(type_string(typeof(temp)))
@@ -612,32 +662,32 @@ func _put_plate(n):
 		var temp
 		#plate_case[n] = "none"
 		if plate_case[n] == "complex":
-			temp = $map/table/Node2D/plates.get_child(n).get_node("items").get_child(0)
+			temp = $map/table/utilities/plates.get_child(n).get_node("items").get_child(0)
 			plate_case[n] = equipped
 			equipped = "complex"
 			temp.reparent($CanvasLayer/hand/items, 0)
 			temp = $CanvasLayer/hand/items.get_child(0)
-			temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
+			temp.reparent($map/table/utilities/plates.get_child(n).get_node("items"), 0)
 		else: 
 			var x = equipped 
 			print(temp)
 			print("SS"+plate_case[n])
-			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
-			$map/table/Node2D/plates.get_child(n).get_node("items").remove_child($map/table/Node2D/plates.get_child(n).get_node("items").get_child(0))
-			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
+			print($map/table/utilities/plates.get_child(n).get_node("items").get_children())
+			$map/table/utilities/plates.get_child(n).get_node("items").remove_child($map/table/utilities/plates.get_child(n).get_node("items").get_child(0))
+			print($map/table/utilities/plates.get_child(n).get_node("items").get_children())
 			temp = $CanvasLayer/hand/items.get_child(0)
-			temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
+			temp.reparent($map/table/utilities/plates.get_child(n).get_node("items"), 0)
 			_equip_item("none")
 			_equip_item(plate_case[n])
 			plate_case[n] = x
 			print("XX"+plate_case[n])
 			print(equipped)
 			print($CanvasLayer/hand/items.get_children())
-			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
+			print($map/table/utilities/plates.get_child(n).get_node("items").get_children())
 			
 			
 			
-	#print($map/table/Node2D/plates.get_child(n.get_node("items").get_children())
+	#print($map/table/utilities/plates.get_child(n.get_node("items").get_children())
 	#print($CanvasLayer/hand/items.get_children())
 	#
 
@@ -656,6 +706,8 @@ func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shap
 		_equip_item("meat1", 1)
 
 func _equip_item(item, src = 0):
+	if !game_on: return
+		
 	if equipped == "none" && type_string(typeof(item)) == "Object":
 		#_print("complex")
 		put_item(item, $CanvasLayer/hand/items)
@@ -683,14 +735,14 @@ func match_grill(n):
 			if _equip_item("meat2"):
 				_print("good meat")
 				grills_case[n] = 0
-				remove_item($map/table/Node2D/grill.get_child(n))
+				remove_item($map/table/utilities/grill.get_child(n))
 				grills_ids[n] += 1
-				print($map/table/Node2D/grill)
+				print($map/table/utilities/grill)
 		3: 
 			if _equip_item("meat3"):
 				_print("bad meat")
 				grills_case[n] = 0
-				remove_item($map/table/Node2D/grill.get_child(n))
+				remove_item($map/table/utilities/grill.get_child(n))
 				grills_ids[n] += 1
 
 func put_item(item, loc, remove = 0):
@@ -750,21 +802,21 @@ func grill_cook(n):
 		var temp = grills_ids[n]
 		_print("cooking")
 		_equip_item("none")
-		#$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 1
-		#$map/table/Node2D/grill.get_child(n).get_node("meat1").visible = 1
+		#$map/table/utilities/grill.get_child(n).get_node("meat1").visible = 1
+		#$map/table/utilities/grill.get_child(n).get_node("meat1").visible = 1
 		
-		put_item("meat1", $map/table/Node2D/grill.get_child(n))
+		put_item("meat1", $map/table/utilities/grill.get_child(n))
 		grills_case[n] = 1
 		await get_tree().create_timer(8).timeout
-		put_item("meat2", $map/table/Node2D/grill.get_child(n), 1)
+		put_item("meat2", $map/table/utilities/grill.get_child(n), 1)
 		grills_case[n] = 2
 		_print("meat ready")
 		await get_tree().create_timer(8).timeout
 		if grills_case[n] == 0: return
 		if temp != grills_ids[n]: return
 		_print("meat damage")
-		put_item("meat3", $map/table/Node2D/grill.get_child(n), 1)
-		#$map/table/Node2D/grill.get_child(n).get_node("meat3").visible = 1
+		put_item("meat3", $map/table/utilities/grill.get_child(n), 1)
+		#$map/table/utilities/grill.get_child(n).get_node("meat3").visible = 1
 		grills_case[n] = 3
 		
 	else:
@@ -775,18 +827,18 @@ func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int
 	if check_event(event):
 		print(equipped)
 		
-		if equipped == "complex" && !$map/table/Node2D/preparing.get_node("items").get_child_count():
+		if equipped == "complex" && !$map/table/utilities/preparing.get_node("items").get_child_count():
 			print("sa1")
-			_put_item(equipped, $map/table/Node2D/preparing)
+			_put_item(equipped, $map/table/utilities/preparing)
 			_equip_item("none")
 		elif equipped != "none" && equipped != "complex":
 			print("sa2")
-			_put_item(equipped, $map/table/Node2D/preparing)
+			_put_item(equipped, $map/table/utilities/preparing)
 			_equip_item("none")
-		elif equipped == "none" && $map/table/Node2D/preparing.get_node("items").get_child_count():
+		elif equipped == "none" && $map/table/utilities/preparing.get_node("items").get_child_count():
 			print("sa3")
-			_equip_item($map/table/Node2D/preparing.get_node("items").get_child(0))
-			remove_item($map/table/Node2D/preparing.get_node("items"))
+			_equip_item($map/table/utilities/preparing.get_node("items").get_child(0))
+			remove_item($map/table/utilities/preparing.get_node("items"))
 		#else:
 			#
 		print(equipped)
@@ -797,18 +849,18 @@ func _on_cutting_board_input_event(viewport: Node, event: InputEvent, shape_idx:
 		_print("left")
 		if equipped == "potato":
 			_equip_item("none")
-			put_item("potato", $map/table/Node2D/cutting_board/items)
+			put_item("potato", $map/table/utilities/cutting_board/items)
 		elif equipped == "none":
-			if $map/table/Node2D/cutting_board/items.get_children():
-				var temp = $map/table/Node2D/cutting_board/items.get_child(0).name
+			if $map/table/utilities/cutting_board/items.get_children():
+				var temp = $map/table/utilities/cutting_board/items.get_child(0).name
 				print(temp)
 				_equip_item(str(temp))
-				remove_item($map/table/Node2D/cutting_board/items)
+				remove_item($map/table/utilities/cutting_board/items)
 	if check_event(event, 1):
 		_print("right")
-		if $map/table/Node2D/cutting_board/items.get_children():
-			remove_item($map/table/Node2D/cutting_board/items)
-			put_item("potato_cut", $map/table/Node2D/cutting_board/items)
+		if $map/table/utilities/cutting_board/items.get_children():
+			remove_item($map/table/utilities/cutting_board/items)
+			put_item("potato_cut", $map/table/utilities/cutting_board/items)
 			
 
 func _on_potatoes_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -835,18 +887,18 @@ func match_fryer(n):
 		0: fryer_cook(n)
 		1: _print("still raw")
 		2: 
-			if _equip_item(str($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)):
+			if _equip_item(str($map/table/utilities/fryers.get_child(n).get_node("items").get_child(0).name)):
 				_print("good potato_cut")
 				fryers_case[n] = 0
-				remove_item($map/table/Node2D/fryers.get_child(n).get_node("items"))
+				remove_item($map/table/utilities/fryers.get_child(n).get_node("items"))
 				fryers_ids[n] += 1
 				print("ghj")
-				print($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)
+				print($map/table/utilities/fryers.get_child(n).get_node("items").get_child(0).name)
 		3: 
-			if _equip_item(str($map/table/Node2D/fryers.get_child(n).get_node("items").get_child(0).name)):
+			if _equip_item(str($map/table/utilities/fryers.get_child(n).get_node("items").get_child(0).name)):
 				_print("bad potato_cut")
 				fryers_case[n] = 0
-				remove_item($map/table/Node2D/fryers.get_child(n).get_node("items"))
+				remove_item($map/table/utilities/fryers.get_child(n).get_node("items"))
 				fryers_ids[n] += 1
 
 
@@ -855,34 +907,34 @@ func fryer_cook(n):
 		var temp = fryers_ids[n]
 		_print("cooking")
 		_equip_item("none")
-		put_item("potato_cut", $map/table/Node2D/fryers.get_child(n).get_node("items"))
+		put_item("potato_cut", $map/table/utilities/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
 		await get_tree().create_timer(10).timeout
-		put_item("potato_cut2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
+		put_item("potato_cut2", $map/table/utilities/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("potato_cut ready")
 		await get_tree().create_timer(7).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("potato_cut damage")
-		put_item("potato_cut3", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
+		put_item("potato_cut3", $map/table/utilities/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 3
 	
 	if equipped == "chicken1":
 		var temp = fryers_ids[n]
 		_print("cooking")
 		_equip_item("none")
-		put_item("chicken1", $map/table/Node2D/fryers.get_child(n).get_node("items"))
+		put_item("chicken1", $map/table/utilities/fryers.get_child(n).get_node("items"))
 		fryers_case[n] = 1
 		await get_tree().create_timer(14).timeout
-		put_item("chicken2", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
+		put_item("chicken2", $map/table/utilities/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 2
 		_print("chicken ready")
 		await get_tree().create_timer(6).timeout
 		if fryers_case[n] == 0: return
 		if temp != fryers_ids[n]: return
 		_print("chicken damage")
-		put_item("chicken3", $map/table/Node2D/fryers.get_child(n).get_node("items"), 1)
+		put_item("chicken3", $map/table/utilities/fryers.get_child(n).get_node("items"), 1)
 		fryers_case[n] = 3
 	
 	
@@ -895,13 +947,13 @@ func _on_packets_container_input_event(viewport: Node, event: InputEvent, shape_
 		
 func _on_packing_board_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		if equipped == "packet" && $map/table/Node2D/packing_board/items.get_child_count() == 0:
+		if equipped == "packet" && $map/table/utilities/packing_board/items.get_child_count() == 0:
 			_equip_item("none")
-			_put_item("packet", $map/table/Node2D/packing_board)
+			_put_item("packet", $map/table/utilities/packing_board)
 		elif equipped == "none":
-			_equip_item($map/table/Node2D/packing_board/items.get_child(0))
-			remove_item($map/table/Node2D/packing_board/items)
-		elif $map/table/Node2D/packing_board/items.get_child_count() && $map/table/Node2D/packing_board/items.get_child(0).get_child_count() == 1:
+			_equip_item($map/table/utilities/packing_board/items.get_child(0))
+			remove_item($map/table/utilities/packing_board/items)
+		elif $map/table/utilities/packing_board/items.get_child_count() && $map/table/utilities/packing_board/items.get_child(0).get_child_count() == 1:
 			var packing_items = [
 				"potato_cut", "potato_cut2", "potato_cut3",
 				"chicken1", "chicken2", "chicken3",
@@ -912,7 +964,7 @@ func _on_packing_board_input_event(viewport: Node, event: InputEvent, shape_idx:
 					temp = equipped
 			
 			if temp != null:
-				_put_item(temp, $map/table/Node2D/packing_board)
+				_put_item(temp, $map/table/utilities/packing_board)
 				_equip_item("none")
 
 func _on_chicken_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -950,18 +1002,18 @@ func check_price(id, case = 0):
 			if i.name == id:
 				i.disabled = 1
 		if case == 1:
-			$map/table/Node2D/containers_covers.get_node(id).visible = 0
+			$map/table/utilities/containers_covers.get_node(id).visible = 0
 		elif case == 2:
-			for i in $map/table/Node2D.get_node(id).get_children():
+			for i in $map/table/utilities.get_node(id).get_children():
 				if !i.visible:
 					i.visible = 1
-					if i.get_index() != $map/table/Node2D.get_node(id).get_child_count()-1:
+					if i.get_index() != $map/table/utilities.get_node(id).get_child_count()-1:
 						for j in $CanvasLayer/upgrade_menu/menu3/buttons.get_children():
 							if j.name == id:
 								j.disabled = 0
 					break
 		elif case == 3:
-			$map/table/Node2D.get_node(id).visible = 1
+			$map/table/utilities.get_node(id).visible = 1
 			
 		return 1
 	else:
@@ -1020,8 +1072,8 @@ func _on_fryer_pressed() -> void:
 	if check_price("fryers", 2):
 		if o1 == 3:
 			o1 = min(o1, 1)
-			$map/table/Node2D/containers_covers/packets.visible = 0
-			$map/table/Node2D/containers_covers/chicken.visible = 0
+			$map/table/utilities/containers_covers/packets.visible = 0
+			$map/table/utilities/containers_covers/chicken.visible = 0
 			$CanvasLayer/upgrade_menu/menu2/buttons/potato.disabled = 0
 			$CanvasLayer/upgrade_menu/menu3/buttons/cutting_board.disabled = 0
 			$CanvasLayer/upgrade_menu/menu3/buttons/packing_board.disabled = 0
@@ -1043,7 +1095,6 @@ func _on_cutting_board_pressed() -> void:
 	check_price("cutting_board", 3)
 func _on_packing_board_pressed() -> void:
 	check_price("packing_board", 3)
-
 
 func _on_lettuce_mouse_entered() -> void:
 	print("X")
@@ -1087,3 +1138,17 @@ func _on_packing_board_mouse_entered() -> void:
 	$CanvasLayer/upgrade_menu/menu3/explains/packing_board.visible = 1
 func _on_packing_board_mouse_exited() -> void:
 	$CanvasLayer/upgrade_menu/menu3/explains/packing_board.visible = 0
+
+
+func _on_play_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		print("playing")
+		start_game()
+
+func _on_settings_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		print("X")
+
+
+func _on_bread_container_area_mouse_entered() -> void:
+	print("dsad")

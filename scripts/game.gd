@@ -39,7 +39,7 @@ func check_event(event, right = 0):
 var equipped = "none"
 
 func _print(msg):
-	#pass
+	return
 	var temp = $CanvasLayer/Label.duplicate()
 	temp.text = msg
 	$CanvasLayer.add_child(temp)
@@ -321,8 +321,10 @@ func customer_interact(n):
 				_print("im still waiting") 
 
 func rand_msg(list):
+	if message: return
 	var temp_msg = randi_range(0,list.size()-1)
 	msg(list[temp_msg])
+	message = 1
 
 var not_fries = [
 	"I ordered fries.",
@@ -355,8 +357,41 @@ var burnt = [
 ]
 
 var uneatable = [
-	"This is not for humans!!!"
+	"This is not for humans!!!",
 ]
+
+var bread = [
+	"Is this a burger?",
+]
+var much_bread = [
+	"Too much bread.",
+]
+var low_bread = [
+	"Low bread."
+] 
+var much_meat = [
+	"Much meat.",
+]
+var low_meat = [
+	"Low meat."
+]
+var much_lettuce = [
+	"Much lettuce.",
+]
+var low_lettuce = [
+	"Low lettuce."
+]
+var much_cheese = [
+	"Much cheese.",
+]
+var low_cheese = [
+	"Low cheese."
+]
+var no_mistakes = [
+	"5 stars!",
+]
+
+var message = 1
 
 func _customer_interact(n):
 	if customer_case[n]:
@@ -364,6 +399,13 @@ func _customer_interact(n):
 		if equipped != "complex":
 			_print("im still waiting") 
 		else:
+			hand_comps = [
+				0, 0, 0, 0
+			]
+			order_comps = [
+				0, 0, 0, 0
+			]
+			message = 0 
 			var hand = $CanvasLayer/items.get_child(0)
 			var order = $map/customers.get_child(n).get_node("items").get_child(0)
 			var mistakes = 0
@@ -381,41 +423,58 @@ func _customer_interact(n):
 								mistakes += not_cut_potato(hand.get_child(1).name)
 						1: if hand.get_child(1).name != "chicken2":
 								mistakes += 1
-								rand_msg(not_chicken)
+								mistakes += not_chickens(hand.get_child(1).name)
 				else:
 					mistakes += 1
 			else:
-				for i in range(min(hand.get_child_count(),order.get_child_count())):
-					#print("it's here")
-					#print(order.get_child(i).get_theme_stylebox("panel").bg_color)
-					#print(hand.get_child(i).get_theme_stylebox("panel").bg_color)
-					if hand.get_child(0) is Panel && order.get_child(i).get_theme_stylebox("panel").bg_color != hand.get_child(i).get_theme_stylebox("panel").bg_color:
-						mistakes += 1
-					elif hand.get_child(0) is not Panel:
-						print("Not my order")
+				
+				for i in range(order.get_child_count()):
+					for j in range(4):
+						var clr = order.get_child(i).get_theme_stylebox("panel").bg_color
+						if str(clr) == menu_colors[j]:
+							order_comps[j] += 1
+				
+				for i in range(hand.get_child_count()):
+					if hand.get_child(0) is not Panel:
 						rand_msg(not_my_order)
 						mistakes += 5
 						break 
 					var clr = hand.get_child(i).get_theme_stylebox("panel").bg_color
-					if  str(clr) == "(0.6344, 0.2098, 0.5198, 1.0)":
+					if str(clr) == "(0.6344, 0.2098, 0.5198, 1.0)":
 						rand_msg(raw)
 						mistakes += 5
 						break
-					
-						#"(0.6995, 0.5618, 0.2125, 1.0)", #breaed
-						#"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
-						#"(0.3949, 0.1784, 0.1453, 1.0)", #meat2
-						#"(0.1567, 0.0529, 0.0381, 1.0)", #meat3
-						#"(1.0, 0.854, 0.27, 1.0)", #lettuce
-						#"(0.6998, 0.9605, 0.3215, 1.0)", #cheese
-					#print(hand.get_child(i))
-					#print(typeof(hand.get_child(i)))
-					mistakes += abs(order.get_child_count() - hand.get_child_count()) 
-			#print(order.get_children())
-			#print(hand.get_children())
-			#_print(str(mistakes))
+					if str(clr) == "(0.1567, 0.0529, 0.0381, 1.0)":
+						rand_msg(burnt)
+						mistakes += 5
+						break
+					for j in range(4):
+						if str(clr) == menu_colors[j]:
+							hand_comps[j] += 1
+						#print(str(clr))
+						#print(menu_colors[j])
+						#print("----")
+							
+				
+				for i in range(4):
+					if order_comps[i] != hand_comps[i]:
+						mistakes += abs(order_comps[i]-hand_comps[i])
+				print( hand_comps)
+				if hand_comps[0] > 2: rand_msg(much_bread)
+				elif hand_comps[0] < 2: rand_msg(low_bread)
+				elif hand_comps[1] < order_comps[1]: rand_msg(low_meat)
+				elif hand_comps[1] > order_comps[1]: rand_msg(much_meat)
+				elif hand_comps[2] < order_comps[2]: rand_msg(low_lettuce)
+				elif hand_comps[2] > order_comps[2]: rand_msg(much_lettuce)
+				elif hand_comps[3] < order_comps[3]: rand_msg(low_cheese)
+				elif hand_comps[3] > order_comps[3]: rand_msg(much_cheese)
+				elif hand.get_child(0).get_theme_stylebox("panel").bg_color != "(0.7608, 0.5961, 0.1176, 1.0)": rand_msg(bread)
+				elif hand.get_child(hand.get_child_count()-1).get_theme_stylebox("panel").bg_color != "(0.7608, 0.5961, 0.1176, 1.0)": rand_msg(bread)
+				
+			if mistakes == 0:
+				rand_msg(no_mistakes)
+			mistakes /= 2
 			print("mistakes "+str(mistakes))
-			
 			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
 			_equip_item("none")
 			$map/customers.get_child(n).visible = 0
@@ -430,17 +489,24 @@ func _customer_interact(n):
 			#customer_appear()
 
 var menu_colors = [
-	"(0.6995, 0.5618, 0.2125, 1.0)", #breaed
-	"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
+	#"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
+	#"(0.1567, 0.0529, 0.0381, 1.0)", #meat3
+	"(0.7608, 0.5961, 0.1176, 1.0)", #breaed
 	"(0.3949, 0.1784, 0.1453, 1.0)", #meat2
-	"(0.1567, 0.0529, 0.0381, 1.0)", #meat3
-	"(1.0, 0.854, 0.27, 1.0)", #lettuce
-	"(0.6998, 0.9605, 0.3215, 1.0)", #cheese
+	"(0.6998, 0.9605, 0.3215, 1.0)", #lettuce
+	"(1.0, 0.854, 0.27, 1.0)", #cheese
+]
+
+var hand_comps = [
+	0, 0, 0, 0
+]
+var order_comps = [
+	0, 0, 0, 0
 ]
 
 func not_cut_potato(temp):
 	match temp:
-		"potato_cut1":
+		"potato_cut":
 			rand_msg(raw)
 			return 5
 		"chicken1":
@@ -455,9 +521,31 @@ func not_cut_potato(temp):
 		"packet":
 			rand_msg(uneatable)
 			return 5
-	
+	print(temp)
 	rand_msg(not_fries)
 	return 0
+	
+func not_chickens(temp):
+	match temp:
+		"potato_cut":
+			rand_msg(raw)
+			return 5
+		"chicken1":
+			rand_msg(raw)
+			return 5
+		"chicken3":
+			rand_msg(burnt)
+			return 5
+		"potato_cut3":
+			rand_msg(burnt)
+			return 5
+		"packet":
+			rand_msg(uneatable)
+			return 5
+	print(temp)
+	rand_msg(not_chicken)
+	return 0
+
 
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -672,7 +760,7 @@ func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int
 		elif equipped != "none":
 			_put_item(equipped, $map/table/Node2D/preparing)
 			_equip_item("none")
-		else:
+		elif equipped == "none" && $map/table/Node2D/preparing.get_node("items").get_child_count():
 			_equip_item($map/table/Node2D/preparing.get_node("items").get_child(0))
 			remove_item($map/table/Node2D/preparing.get_node("items"))
 		#else:

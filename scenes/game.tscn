@@ -77,7 +77,7 @@ bg_color = Color(0.20371777, 0.09972445, 0.012431764, 1)
 size = Vector2(154, 159)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dinhu"]
-bg_color = Color(0.76156545, 0.5974676, 0.116562314, 1)
+bg_color = Color(0.7607843, 0.59607846, 0.11764706, 1)
 border_width_left = 1
 border_width_top = 1
 border_width_right = 1
@@ -99,7 +99,7 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
-bg_color = Color(0.6998317, 0.9605103, 0.32149225, 1)
+bg_color = Color(0.69803923, 0.9607843, 0.32156864, 1)
 skew = Vector2(0.25, 0)
 border_width_left = 1
 border_width_top = 1

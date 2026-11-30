@@ -2,6 +2,7 @@ extends Node2D
 
 func _ready() -> void:
 	print("game ready")
+	_on_plate_pressed()
 	
 	
 	start_game()
@@ -508,13 +509,13 @@ func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) 
 		_put_plate(0)
 func _on_plate_1_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		put_plate(1)
+		_put_plate(1)
 func _on_plate_2_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		put_plate(2)
+		_put_plate(2)
 func _on_plate_3_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		put_plate(3)
+		_put_plate(3)
 
 
 
@@ -555,28 +556,57 @@ func put_plate(n):
 		_equip_item("none")
 
 func _put_plate(n):
+	#print($map/table/Node2D/plates.get_child(n.get_node("items").get_children())
+	#print($CanvasLayer/hand/items.get_children())
+	
 	if plate_case[n] == "none" && equipped != "none":
 		var temp = $CanvasLayer/hand/items.get_child(0)
-		temp.reparent($map/table/Node2D/plates/plate0/items, 0)
+		temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
 		plate_case[n] = equipped
+		print(plate_case[n])
 		equipped = "none"
 	elif plate_case[n] != "none" && equipped == "none":
-		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
+		var temp = $map/table/Node2D/plates.get_child(n).get_node("items").get_child(0)
 		temp.reparent($CanvasLayer/hand/items, 0)
+		print("X"+str(temp))
+		print(type_string(typeof(temp)))
 		plate_case[n] = "none"
-		if type_string(typeof(temp)) == "Object":
+		if temp is Node2D:
 			equipped = "complex"
 		else: equipped = str(temp.name)
 		_print(str(temp.name))
 	elif plate_case[n] != "none" && equipped != "none":
-		var temp = $map/table/Node2D/plates/plate0/items.get_child(0)
-		temp.reparent($CanvasLayer/hand/items, 0)
-		plate_case[n] = "none"
-		if type_string(typeof(temp)) == "Object":
+		var temp
+		#plate_case[n] = "none"
+		if plate_case[n] == "complex":
+			temp = $map/table/Node2D/plates.get_child(n).get_node("items").get_child(0)
+			plate_case[n] = equipped
 			equipped = "complex"
-		else: equipped = str(temp.name)
-	
-
+			temp.reparent($CanvasLayer/hand/items, 0)
+			temp = $CanvasLayer/hand/items.get_child(0)
+			temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
+		else: 
+			var x = equipped 
+			print(temp)
+			print("SS"+plate_case[n])
+			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
+			$map/table/Node2D/plates.get_child(n).get_node("items").remove_child($map/table/Node2D/plates.get_child(n).get_node("items").get_child(0))
+			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
+			temp = $CanvasLayer/hand/items.get_child(0)
+			temp.reparent($map/table/Node2D/plates.get_child(n).get_node("items"), 0)
+			_equip_item("none")
+			_equip_item(plate_case[n])
+			plate_case[n] = x
+			print("XX"+plate_case[n])
+			print(equipped)
+			print($CanvasLayer/hand/items.get_children())
+			print($map/table/Node2D/plates.get_child(n).get_node("items").get_children())
+			
+			
+			
+	#print($map/table/Node2D/plates.get_child(n.get_node("items").get_children())
+	#print($CanvasLayer/hand/items.get_children())
+	#
 
 
 func _on_lettuce_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -710,6 +740,8 @@ func grill_cook(n):
 
 func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
+		print(equipped)
+		
 		if equipped == "complex":
 			_put_item(equipped, $map/table/Node2D/preparing)
 			_equip_item("none")
@@ -721,7 +753,7 @@ func _on_preparing_input_event(viewport: Node, event: InputEvent, shape_idx: int
 			remove_item($map/table/Node2D/preparing.get_node("items"))
 		#else:
 			#
-	
+		print(equipped)
 
 
 func _on_cutting_board_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

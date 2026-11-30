@@ -9,10 +9,15 @@ func _process(delta: float) -> void:
 
 var game_on = 0
 
+var money = 100
+
 func start_game():
+	sell(0)
 	print("game start")
 	game_on = 1
 	customers_start()
+	$CanvasLayer/msg.text = ""
+	
 
 var current_customers = 0
 
@@ -43,6 +48,20 @@ func _print(msg):
 	tween.tween_property(temp, "position:y", 120, 1)
 	await get_tree().create_timer(3.0).timeout
 	temp.queue_free()
+
+
+func msg(msg):
+	#pass
+	var temp = $CanvasLayer/msg.duplicate()
+	temp.text = msg
+	$CanvasLayer.add_child(temp)
+	temp.visible = 1
+	var t = randi_range(40, 70)
+	var tween = create_tween()
+	tween.tween_property(temp, "position:y", t, 1)
+	await get_tree().create_timer(3.0).timeout
+	temp.queue_free()
+
 
 func equip_item(item):
 	if equipped == "none" && item != "none":
@@ -157,11 +176,10 @@ func _on_sell_pressed() -> void:
 		"bad_burger": sell(5)
 		
 
-var money = 0
 
 func sell(amount):
 	money += amount
-	$CanvasLayer/money.text = "Money: " + str(money) + "$"
+	$CanvasLayer/money.text = str(money) + "$"
 
 var menu = [
 	"meat2",
@@ -238,7 +256,17 @@ func customer_appear():
 	for i in $map/customers.get_child(temp).get_node("items").get_children():
 		i.queue_free()
 	
-	_print("bye")
+	var msgs = [
+		"Slow service.",
+		"I'm leaving",
+		"1 Star.",
+		"I'm not standing anymore.",
+		"First time, last one",
+	]
+	
+	var temp_msg = randi_range(0,msgs.size()-1)
+	msg(msgs[temp_msg])
+	
 	customer_case[0] = 0
 	$map/customers.get_child(temp).visible = 0
 	current_customers -= 1
@@ -253,6 +281,7 @@ var customer_case = [
 
 func _on_cusomter_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
+		#print("x")
 		_customer_interact(0)
 func _on_cusomter_2_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -291,8 +320,47 @@ func customer_interact(n):
 			else:
 				_print("im still waiting") 
 
+func rand_msg(list):
+	var temp_msg = randi_range(0,list.size()-1)
+	msg(list[temp_msg])
+
+var not_fries = [
+	"I ordered fries.",
+	"This ain't fries.",
+	"Chicken? 1 Star!",
+]
+var not_chicken = [
+	"I ordered chicken.",
+	"This ain't chicken.",
+	"Fries? 1 Star!",
+]
+var not_my_order = [
+	"That's not my order.",
+	"Worst service!",
+	"1 star.",
+]
+
+var raw = [
+	"Eww ...",
+	"RAW?!",
+	"HAVE YOU COOKED IT?",
+	"-1 STAR!",
+	"IM CALLING COPS.",
+]
+
+var burnt = [
+	"This is SO disgusting.",
+	"I CANT eat this!",
+	"0 star!",
+]
+
+var uneatable = [
+	"This is not for humans!!!"
+]
+
 func _customer_interact(n):
 	if customer_case[n]:
+		print("equipped: " + str(equipped))
 		if equipped != "complex":
 			_print("im still waiting") 
 		else:
@@ -303,10 +371,19 @@ func _customer_interact(n):
 			if customer_order[n] < 2:
 				if (hand.get_child(0).name) != "packet":
 					_print("Not my order")
+					rand_msg(not_my_order)
+					mistakes += 5
+				if hand.get_child_count() > 1:
+					match customer_order[n]:
+						0: 
+							if hand.get_child(1).name != "potato_cut2":
+								mistakes += 1
+								mistakes += not_cut_potato(hand.get_child(1).name)
+						1: if hand.get_child(1).name != "chicken2":
+								mistakes += 1
+								rand_msg(not_chicken)
+				else:
 					mistakes += 1
-				match customer_order[n]:
-					0: if hand.get_child(1).name != "potato_cut2": mistakes += 1
-					1: if hand.get_child(1).name != "chicken2": mistakes += 1
 			else:
 				for i in range(min(hand.get_child_count(),order.get_child_count())):
 					#print("it's here")
@@ -316,35 +393,42 @@ func _customer_interact(n):
 						mistakes += 1
 					elif hand.get_child(0) is not Panel:
 						print("Not my order")
+						rand_msg(not_my_order)
 						mistakes += 5
 						break 
-						
+					var clr = hand.get_child(i).get_theme_stylebox("panel").bg_color
+					if  str(clr) == "(0.6344, 0.2098, 0.5198, 1.0)":
+						rand_msg(raw)
+						mistakes += 5
+						break
+					
+						#"(0.6995, 0.5618, 0.2125, 1.0)", #breaed
+						#"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
+						#"(0.3949, 0.1784, 0.1453, 1.0)", #meat2
+						#"(0.1567, 0.0529, 0.0381, 1.0)", #meat3
+						#"(1.0, 0.854, 0.27, 1.0)", #lettuce
+						#"(0.6998, 0.9605, 0.3215, 1.0)", #cheese
 					#print(hand.get_child(i))
 					#print(typeof(hand.get_child(i)))
-				
+					mistakes += abs(order.get_child_count() - hand.get_child_count()) 
 			#print(order.get_children())
 			#print(hand.get_children())
-			
-			
 			#_print(str(mistakes))
 			print("mistakes "+str(mistakes))
 			
 			$map/customers.get_child(n).get_node("items").get_child(0).queue_free()
-			
 			_equip_item("none")
 			$map/customers.get_child(n).visible = 0
 			current_customers -= 1
 			var bar_value = $map/customers.get_child(n).get_node("sat").get_node("bar").value
 			
-			var sell_price = 100 * (bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.5)
-			
+			var sell_price = roundi(100* lerp(0.5, 1.0, bar_value / 100.0) * max(0.0, 1.0 - mistakes * 0.3))
+			 
 			_print(str(sell_price))
 			sell(sell_price)
 			customer_ids[n] += 1
 			#customer_appear()
-			
-				
-			
+
 var menu_colors = [
 	"(0.6995, 0.5618, 0.2125, 1.0)", #breaed
 	"(0.6344, 0.2098, 0.5198, 1.0)", #meat1
@@ -354,6 +438,26 @@ var menu_colors = [
 	"(0.6998, 0.9605, 0.3215, 1.0)", #cheese
 ]
 
+func not_cut_potato(temp):
+	match temp:
+		"potato_cut1":
+			rand_msg(raw)
+			return 5
+		"chicken1":
+			rand_msg(raw)
+			return 5
+		"chicken3":
+			rand_msg(burnt)
+			return 5
+		"potato_cut3":
+			rand_msg(burnt)
+			return 5
+		"packet":
+			rand_msg(uneatable)
+			return 5
+	
+	rand_msg(not_fries)
+	return 0
 
 func _on_plate_0_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):

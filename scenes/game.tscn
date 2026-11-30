@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://c77ra0gl8ofq4" path="res://assets/frame_00001.png" id="3_lnu2h"]
 [ext_resource type="FontFile" uid="uid://babqk7aj6snro" path="res://assets/Fredoka-Bold.ttf" id="4_lbhrr"]
 [ext_resource type="Texture2D" uid="uid://cf4vbjcbrx4di" path="res://assets/istockphoto-524626093-612x612-removebg-preview.png" id="5_iywne"]
+[ext_resource type="Texture2D" uid="uid://b3kifufx7gfyr" path="res://assets/purepng.com-gold-coinsflatcoinsroundmetalgold-1421526479302uo2qp.png" id="6_p57ef"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
 bg_color = Color(0.30819124, 0.6011039, 0.73943883, 1)
@@ -387,6 +388,13 @@ corner_radius_top_right = 30
 corner_radius_bottom_right = 30
 corner_radius_bottom_left = 30
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_m4url"]
+bg_color = Color(0.6, 0.18431373, 0.18431373, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
 [node name="game" type="Node2D" unique_id=1513445094]
 script = ExtResource("1_uwrxv")
 
@@ -454,15 +462,15 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_vlew8")
 
 [node name="cusomter1_area" type="Area2D" parent="map/customers/customer0" unique_id=2041680624]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=416098434]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=2128136806]
 position = Vector2(-395, -121)
 shape = SubResource("CapsuleShape2D_8jhjc")
 
-[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=901938281]
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=984573936]
 position = Vector2(-427, -12)
 shape = SubResource("CapsuleShape2D_lbhrr")
 
-[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=277559564]
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/customers/customer0/cusomter1_area" unique_id=283518531]
 position = Vector2(-375, -12)
 shape = SubResource("CapsuleShape2D_iywne")
 
@@ -1750,6 +1758,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_js0lu")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1027529985]
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1336107196]
+visible = false
 offset_left = 912.0
 offset_top = 20.0
 offset_right = 1054.0
@@ -1769,16 +1778,6 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 39
 text = "none"
-
-[node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
-offset_left = 30.0
-offset_top = 11.0
-offset_right = 186.0
-offset_bottom = 89.0
-theme_override_colors/font_color = Color(0.67, 0, 0.26800007, 1)
-theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 55
-text = "Money: 0$"
 
 [node name="sell" type="Button" parent="CanvasLayer" unique_id=1219581967]
 visible = false
@@ -2029,6 +2028,39 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Back"
+
+[node name="Panel" type="Panel" parent="CanvasLayer" unique_id=520764964]
+offset_left = 45.0
+offset_top = 23.0
+offset_right = 260.0
+offset_bottom = 82.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_m4url")
+
+[node name="money" type="Label" parent="CanvasLayer" unique_id=354863960]
+offset_left = 89.0
+offset_top = 17.0
+offset_right = 336.0
+offset_bottom = 95.0
+theme_override_colors/font_color = Color(0.9779369, 0.97793704, 0.9779369, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 55
+text = "100$"
+
+[node name="coin" type="Sprite2D" parent="CanvasLayer" unique_id=41142291]
+position = Vector2(44.125004, 56.875004)
+scale = Vector2(0.13720705, 0.13720705)
+texture = ExtResource("6_p57ef")
+
+[node name="msg" type="Label" parent="CanvasLayer" unique_id=1156576289]
+offset_left = 285.0
+offset_top = 22.0
+offset_right = 1005.0
+offset_bottom = 125.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 29
+text = "THis is the message iwe say THis is the message iwe say"
+horizontal_alignment = 1
+autowrap_mode = 2
 
 [connection signal="input_event" from="map/customers/customer0/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
 [connection signal="input_event" from="map/customers/customer1/cusomter2_area" to="." method="_on_cusomter_2_area_input_event"]

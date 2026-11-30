@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://cpvd56nvwgvxt" path="res://assets/player/walk/walk_003.png" id="9_ssvqc"]
 [ext_resource type="Texture2D" uid="uid://he7t1v2eeqhb" path="res://assets/player/walk/walk_004.png" id="10_264po"]
 [ext_resource type="Texture2D" uid="uid://cflhakgl6mn5f" path="res://assets/player/walk/walk_005.png" id="11_1kice"]
+[ext_resource type="AudioStream" uid="uid://cwwloyh1qs3kv" path="res://audio/freesound_community-grilling-meat-67737.mp3" id="16_ca42v"]
+[ext_resource type="AudioStream" uid="uid://b5n0uedb55li0" path="res://audio/abrarhussain73-cooking-and-frying-in-oil-on-griddle-129349.mp3" id="17_rysoc"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lbhrr"]
 bg_color = Color(0.30819124, 0.6011039, 0.73943883, 1)
@@ -4287,6 +4289,16 @@ position = Vector2(42.000004, 55.000008)
 rotation = -0.4300428
 scale = Vector2(0.23461343, 0.23461343)
 texture = ExtResource("9_0tnpc")
+
+[node name="audio" type="Node2D" parent="." unique_id=603641648]
+
+[node name="grilling" type="AudioStreamPlayer" parent="audio" unique_id=607603024]
+stream = ExtResource("16_ca42v")
+parameters/looping = true
+
+[node name="frying" type="AudioStreamPlayer" parent="audio" unique_id=1723729230]
+stream = ExtResource("17_rysoc")
+parameters/looping = true
 
 [connection signal="input_event" from="map/customers/customer1/cusomter1_area" to="." method="_on_cusomter_1_area_input_event"]
 [connection signal="input_event" from="map/customers/customer2/cusomter1_area" to="." method="_on_cusomter_2_area_input_event"]

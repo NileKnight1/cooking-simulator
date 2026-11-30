@@ -3,6 +3,28 @@ extends Node2D
 @export var hover_color := Color(0.855, 0.806, 0.107, 1.0)
 @export var hover_scale := Vector2(1.35, 1.35)
 
+var sound_click = preload("uid://dd0e7va5fdfrb")
+var sound_close_container = preload("res://audio/dragon-studio-close-door-382723.mp3")
+var sound_open_container = preload("res://audio/universfield-opening-metal-door-199581.mp3")
+var sound_whoosh = preload("res://audio/whoosh (2).mp3")
+var sound_moving = preload("res://audio/freesound_community-moving-with-table-105076.mp3")
+var sound_bell = preload("res://audio/designerschoice-bellhand-cu_desk-ring-05_nicholas-judy_tdc-488756.mp3")
+var sound_equip = preload("res://audio/freesound_community-take-it-90781.mp3")
+var sound_cash = preload("res://audio/cash.mp3")
+var sound_basket = preload("res://audio/freesound_community-trash-can-falling-41919.mp3")
+	
+
+
+func play_sound(stream: AudioStream, bus: StringName = &"Master") -> void:
+	if stream == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.bus = bus
+	add_child(player)
+	player.play()
+	player.finished.connect(player.queue_free)
+
 func hover_area_group():
 	for parent in get_tree().get_nodes_in_group("hover_area"):
 		var area: Area2D = null
@@ -69,6 +91,7 @@ func _ready() -> void:
 	#start_game()
 
 func open_container(loc):
+	play_sound(sound_open_container)
 	for i in range(loc.get_child_count()): #0, 1, 2, 3
 		if loc.get_child(loc.get_child_count()-i-1).name == "hand":
 			loc.get_child(loc.get_child_count()-i-1).visible = 1
@@ -79,6 +102,7 @@ func open_container(loc):
 		await get_tree().create_timer(0.03).timeout
 
 func close_container(loc):
+	play_sound(sound_close_container)
 	for i in range(2, loc.get_child_count()):
 		if loc.get_child(i).name == "hand":
 			loc.get_child(i).visible = 0
@@ -104,27 +128,35 @@ func _process(delta: float) -> void:
 	 
 
 var game_on = 0
+var game_onning = 0
 
-var money = 0
+var money = 10000
 
 func start_game():
+	if game_onning: return 	
+	game_onning = 1
 	
 	sell(0)
 	$CanvasLayer/msg.text = ""
+	
+	await get_tree().create_timer(0.3).timeout
 	close_container($map/table/main_menu/containers_covers/play)
 	await get_tree().create_timer(0.3).timeout
 	close_container($map/table/main_menu/containers_covers/settings)
 
-	await get_tree().create_timer(2.0).timeout
+	await get_tree().create_timer(0.5).timeout
 	$map/table/main_menu.visible = 0
 	open_container($map/table/utilities/containers_covers/bread)
 	await get_tree().create_timer(0.3).timeout
+	open_container($map/table/utilities/containers_covers/meat)
+	await get_tree().create_timer(0.5).timeout
 	
+	play_sound(sound_moving)
 	var tween = create_tween().set_parallel()
 	tween.tween_property($CanvasLayer/closed, "rotation", deg_to_rad(90), 1)
 	tween.tween_property($CanvasLayer/money, "rotation", deg_to_rad(0), 1)
+	await get_tree().create_timer(0.3).timeout
 	
-	open_container($map/table/utilities/containers_covers/meat)
 	await get_tree().create_timer(0.5).timeout
 	tween_left($CanvasLayer/settings)
 	await get_tree().create_timer(0.2).timeout
@@ -146,6 +178,7 @@ func tween_down(node):
 	tween.tween_property(node,"position:y", node.position.y+200, 1.0)
 
 func tween_left(node):
+	play_sound(sound_whoosh)
 	print(node.visible)
 	print("x")
 	node.visible = 1
@@ -244,6 +277,7 @@ func _on_sell_pressed() -> void:
 func sell(amount):
 	money += amount
 	$CanvasLayer/money/money.text = str(money) + "$"
+	if money > 0: play_sound(sound_cash)
 	
 	for i in range(5):
 		$CanvasLayer/upgrade_menu/menu2/buttons.get_child(i).text = str(prices[i][2]) + " " + str(prices[i][1]) + "$"
@@ -294,7 +328,6 @@ func customer_appear():
 	
 	current_customers += 1
 	customer.visible = 1
-	customer_case[temp] = 1
 	customer.position.x = -316
 	
 	customer.get_node("sprite").play("walk")
@@ -303,8 +336,6 @@ func customer_appear():
 	
 	await get_tree().create_timer(1.0*temp+0.1).timeout
 	customer.get_node("sprite").play("idle")
-	
-	
 	
 	customer.get_node("Panel4").visible = 1
 	await get_tree().create_timer(0.1).timeout
@@ -316,6 +347,8 @@ func customer_appear():
 	#customer.get_node("order").text = menu[temp2]
 	
 	#print(customer.get_node("items").get_child_count())
+	
+	customer_case[temp] = 1
 	
 	var temp3 = randi_range(o1, o2)
 	if temp3 == 0:
@@ -335,7 +368,8 @@ func customer_appear():
 			_put_item(menu[temp2],  customer)
 		_put_item("bread", customer)
 		customer_order[temp] = 2
-		
+	
+	play_sound(sound_bell)
 	#print(customer.get_node("items").get_child_count())
 	#print("xxxx")
 	
@@ -621,7 +655,7 @@ func _customer_interact(n):
 			sell(sell_price)
 			
 			customer_leave(n)
-			if current_customers > 2:
+			if current_customers < 2:
 				customer_appear()
 
 var menu_colors = [
@@ -807,6 +841,7 @@ func _equip_item(item, src = 0):
 	if equipped == "none" && type_string(typeof(item)) == "Object":
 		#_print("complex")
 		put_item(item, $CanvasLayer/hand/items)
+		play_sound(sound_equip)
 		
 	elif (src && item == equipped):
 		equipped = "none"
@@ -815,10 +850,12 @@ func _equip_item(item, src = 0):
 		equipped = "none"
 		if $CanvasLayer/hand/items.get_child_count():
 			$CanvasLayer/hand/items.get_child(0).queue_free()
+		play_sound(sound_equip)
 			
 	elif equipped == "none":
 		put_item(item, $CanvasLayer/hand/items)
 		equipped = item
+		play_sound(sound_equip)
 	
 	
 	return 1
@@ -834,6 +871,10 @@ func match_grill(n):
 				remove_item($map/table/utilities/grill.get_child(n))
 				grills_ids[n] += 1
 				print($map/table/utilities/grill)
+				var stop = 1
+				for i in grills_case:
+					if i: stop = 0
+				if stop: sound_grilling.stop()
 		3: 
 			if _equip_item("meat3"):
 				_print("bad meat")
@@ -892,6 +933,8 @@ func remove_item(loc):
 	
 	
 
+@onready var sound_frying = $audio/frying
+@onready var sound_grilling = $audio/grilling
 
 func grill_cook(n):
 	if equipped == "meat1":
@@ -900,7 +943,7 @@ func grill_cook(n):
 		_equip_item("none")
 		#$map/table/utilities/grill.get_child(n).get_node("meat1").visible = 1
 		#$map/table/utilities/grill.get_child(n).get_node("meat1").visible = 1
-		
+		sound_grilling.play()
 		put_item("meat1", $map/table/utilities/grill.get_child(n))
 		grills_case[n] = 1
 		await get_tree().create_timer(8).timeout
@@ -1239,10 +1282,12 @@ func _on_packing_board_mouse_exited() -> void:
 func _on_play_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		print("playing")
+		play_sound(sound_click)
 		start_game()
 
 func _on_settings_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
+		play_sound(sound_click)
 		print("X")
 
 

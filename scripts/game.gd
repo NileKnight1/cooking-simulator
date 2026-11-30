@@ -6,8 +6,34 @@ func _ready() -> void:
 	get_tree().call_group("init_show", "show")
 	get_tree().call_group("init_hide", "hide")
 	
+	await get_tree().create_timer(2.0).timeout
+	open_container($map/table/Node2D/containers_covers/lettuce)
+	await get_tree().create_timer(2.0).timeout
+	close_container($map/table/Node2D/containers_covers/lettuce)
 	
-	start_game()
+	#start_game()
+
+func open_container(loc):
+	for i in range(loc.get_child_count()): #0, 1, 2, 3
+		if loc.get_child(loc.get_child_count()-i-1).name == "hand":
+			loc.get_child(loc.get_child_count()-i-1).visible = 1
+			break
+		else:
+			loc.get_child(loc.get_child_count()-i-1).visible = 0
+		
+		await get_tree().create_timer(0.03).timeout
+
+func close_container(loc):
+	for i in range(2, loc.get_child_count()):
+		if loc.get_child(i).name == "hand":
+			loc.get_child(i).visible = 0
+		else:
+			loc.get_child(i).visible = 1
+		
+		await get_tree().create_timer(0.03).timeout
+
+
+
 
 @onready var hand_sprite = $CanvasLayer/hand
 
@@ -39,11 +65,12 @@ func start_game():
 var current_customers = 0
 
 func customers_start():
-	if current_customers < 3:
+	if current_customers < 6:
 		customer_appear()
 	else:
 		pass
-	await get_tree().create_timer(15).timeout
+	var temp = randi_range(10,30)
+	await get_tree().create_timer(temp).timeout
 	customers_start()
 
 func check_event(event, right = 0):
@@ -145,13 +172,13 @@ var max_burger_layers = 1
 
 
 var customer_order = [
-	0, 0, 0,
+	0, 0, 0, 0, 0, 0
 ]
 
 func customer_appear():
-	var temp = randi_range(0,2)
+	var temp = randi_range(0,5)
 	while $map/customers.get_child(temp).visible == true:
-		temp = randi_range(0,2)
+		temp = randi_range(0,5)
 	
 	var id = customer_ids[temp]
 	var sat_val_dec = 2
@@ -225,10 +252,12 @@ func customer_appear():
 	customer_ids[temp] += 1
 
 
-var customer_ids = [0, 0, 0]
+var customer_ids = [
+	0, 0, 0, 0, 0, 0
+]
 
 var customer_case = [
-	0, 0, 0
+	0, 0, 0, 0, 0, 0
 ]
 
 func _on_cusomter_1_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
@@ -905,7 +934,6 @@ func _on_back_pressed() -> void:
 	$CanvasLayer/upgrade_menu/menu1.visible = 1
 	$CanvasLayer/upgrade_menu/menu2.visible = 0
 	$CanvasLayer/upgrade_menu/menu3.visible = 0
-
 
 func check_price(id, case = 0):
 	var temp = 0

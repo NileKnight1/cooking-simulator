@@ -64,7 +64,7 @@ func hover_area_group():
 		)
 
 func _ready() -> void:
-	
+	_on_go_left_pressed()
 	for i in range(5):
 		#print(i)
 		customer_positions[i] = $map/customers.get_child(i).position.x
@@ -119,9 +119,10 @@ func close_container(loc):
 func _process(delta: float) -> void:
 	var mouse_x = get_global_mouse_position().x
 	var mouse_y = get_global_mouse_position().y
-	# /610 70/1250
+	# /610 70/1250g
 	# 590 / 700  120/320
 	#print(mouse_x)
+	#get_mouse
 	
 	hand_sprite.position.y = remap(mouse_y, -360, 360, 0, 720)
 	hand_sprite.position.x = remap(mouse_x, -640, 640, 0, 1280)
@@ -1293,3 +1294,12 @@ func _on_settings_area_input_event(viewport: Node, event: InputEvent, shape_idx:
 
 func _on_bread_container_area_mouse_entered() -> void:
 	print("dsad")
+
+var active_cam = 1
+func _on_go_left_pressed() -> void:
+	$cams.get_child(active_cam).enabled = 0
+	active_cam -= 1
+	if active_cam == -1:
+		active_cam = $cams.get_child_count()-1
+	
+	$cams.get_child(active_cam).enabled = 1

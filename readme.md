@@ -1,5 +1,6 @@
 # Cooking Simulator
 A game made with godot.
+- <img width="1717" height="972" alt="image" src="https://github.com/user-attachments/assets/3b1fd9f6-f5b1-4553-9e31-67493247e416" />
 
 ### Gameplay
 - Game is simple, you are the chief, you serve the customers.
@@ -7,6 +8,8 @@ A game made with godot.
 - You can use the grill to cook the meat (it will burn if after some time).
 - Preparing board is used for assembling burgers and others
 - Avoid mistakes, each mistake costs money! And serve fast, time costs too!
+<img width="1729" height="969" alt="image" src="https://github.com/user-attachments/assets/df5c830e-ba70-461a-990c-147eef72a76f" />
+
 
 #### Upgrades
 - Through the game, there are some upgrades, you can add more grills (up to 4 total).
@@ -15,6 +18,8 @@ A game made with godot.
 - You can buy packing board, which is used for packing only chickens and fries. (you can also pack them using the main board)
 - You can buy lettuce/cheese/double burger/triple burger to upgrade the ordinary burger.
 - You can buy fries, which are used with packets. And a cutting board for cutting the potatoes.
+<img width="1720" height="965" alt="image" src="https://github.com/user-attachments/assets/bf17b0ff-2c4a-41d2-ac1d-1de99a0b1611" />
+
 
 ### Controls
 - Every action in the game is left click, except in cutting potatoes, it's right click.

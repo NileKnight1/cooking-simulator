@@ -63,6 +63,61 @@ func hover_area_group():
 				targets[i].scale = normal_scales[i]
 		)
 
+
+func hover_area_group_mini() -> void:
+	var areas := get_tree().get_nodes_in_group("hover_area_mini")
+	var labels_parent := find_child("labels", true, false)
+	var container_parent := find_child("container", true, false)
+
+	var label_nodes: Array[Node] = []
+	if labels_parent != null:
+		label_nodes.assign(labels_parent.get_children())
+
+	var visual_nodes: Array[Node] = []
+	if container_parent != null:
+		visual_nodes.assign(container_parent.get_children())
+
+	for i in areas.size():
+		var area := areas[i] as Area2D
+		if area == null:
+			continue
+
+		var label: Label = label_nodes[i] as Label if i < label_nodes.size() else null
+		var panel_or_visual: CanvasItem = visual_nodes[i] as CanvasItem if i < visual_nodes.size() else null
+
+		if label == null and panel_or_visual == null:
+			continue
+
+		var normal_color: Color = label.modulate if label != null else Color.WHITE
+		var normal_scale: Vector2 = Vector2.ONE
+		if panel_or_visual is Control:
+			normal_scale = (panel_or_visual as Control).scale
+		elif panel_or_visual is Node2D:
+			normal_scale = (panel_or_visual as Node2D).scale
+
+		area.mouse_entered.connect(func() -> void:
+			if label != null:
+				label.modulate = hover_color
+			if panel_or_visual is Control:
+				var ctrl := panel_or_visual as Control
+				ctrl.pivot_offset = ctrl.size * 0.5
+				ctrl.scale = normal_scale * hover_scale
+			elif panel_or_visual is Node2D:
+				(panel_or_visual as Node2D).scale = normal_scale * hover_scale
+		)
+
+		area.mouse_exited.connect(func() -> void:
+			if label != null:
+				label.modulate = normal_color
+			if panel_or_visual is Control:
+				(panel_or_visual as Control).scale = normal_scale
+			elif panel_or_visual is Node2D:
+				(panel_or_visual as Node2D).scale = normal_scale
+		)
+
+
+
+
 func _ready() -> void:
 	_on_go_left_pressed()
 	for i in range(5):
@@ -78,6 +133,7 @@ func _ready() -> void:
 	get_tree().call_group("init_show", "show")
 	get_tree().call_group("init_hide", "hide")
 	hover_area_group()
+	hover_area_group_mini()
 	
 	open_container($map2/table/utilities/containers_covers/coffee_cup)
 	open_container($map2/table/utilities/containers_covers/glass)
@@ -1393,6 +1449,48 @@ func match_shake():
 				shake_case = 0
 
 
+var soda_case = 0
+func match_soda():
+	match soda_case:
+		0:
+			if equipped == "glass":
+				put_in_items("glass", $map2/table/utilities/soda_machine,)
+				_equip_item("none")
+				soda_case += 1
+				await get_tree().create_timer(1.0).timeout
+				print($map2/table/utilities/soda_machine/items.get_children())
+				$map2/table/utilities/soda_machine/items.get_child(0).get_node("fill").visible = 1
+				soda_case += 1
+		1:
+			pass
+		2:
+			if equipped == "none":
+				_equip_item($map2/table/utilities/soda_machine/items.get_child(0))
+				print(equipped)
+				remove_item($map2/table/utilities/soda_machine/items)
+				soda_case = 0
+
+var juice_case = 0
+func match_juice():
+	match juice_case:
+		0:
+			if equipped == "glass":
+				put_in_items("glass", $map2/table/utilities/juice_machine,)
+				_equip_item("none")
+				juice_case += 1
+				await get_tree().create_timer(1.0).timeout
+				print($map2/table/utilities/juice_machine/items.get_children())
+				$map2/table/utilities/juice_machine/items.get_child(0).get_node("fill").visible = 1
+				juice_case += 1
+		1:
+			pass
+		2:
+			if equipped == "none":
+				_equip_item($map2/table/utilities/juice_machine/items.get_child(0))
+				print(equipped)
+				remove_item($map2/table/utilities/juice_machine/items)
+				juice_case = 0
+
 func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("glass", 1)
@@ -1400,4 +1498,15 @@ func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_id
 func _on_shake_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		match_shake()
+func _on_soda_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_soda()
+func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_juice()
+
+
+func _on_milk_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("milk", 1)
 		

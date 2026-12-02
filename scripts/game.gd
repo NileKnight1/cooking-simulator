@@ -80,6 +80,8 @@ func _ready() -> void:
 	hover_area_group()
 	
 	open_container($map2/table/utilities/containers_covers/coffee_cup)
+	open_container($map2/table/utilities/containers_covers/glass)
+	
 
 	#tween_down($CanvasLayer/money)
 	
@@ -1343,6 +1345,7 @@ func _on_coffee_cup_container_input_event(viewport: Node, event: InputEvent, sha
 
 var coffee_case = 0
 
+
 func _on_coffee_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		match_coffee()
@@ -1366,3 +1369,35 @@ func match_coffee():
 				_equip_item("coffee_cup2")
 				coffee_case = 0
 				
+
+var shake_case = 0
+
+func match_shake():
+	match shake_case:
+		0:
+			if equipped == "glass":
+				put_in_items("glass", $map2/table/utilities/shake_machine,)
+				_equip_item("none")
+				shake_case += 1
+				await get_tree().create_timer(1.0).timeout
+				print($map2/table/utilities/shake_machine/items.get_children())
+				$map2/table/utilities/shake_machine/items.get_child(0).get_node("fill").visible = 1
+				shake_case += 1
+		1:
+			pass
+		2:
+			if equipped == "none":
+				_equip_item($map2/table/utilities/shake_machine/items.get_child(0))
+				print(equipped)
+				remove_item($map2/table/utilities/shake_machine/items)
+				shake_case = 0
+
+
+func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("glass", 1)
+
+func _on_shake_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_shake()
+		

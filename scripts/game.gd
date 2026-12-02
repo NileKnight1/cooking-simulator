@@ -63,58 +63,93 @@ func hover_area_group():
 				targets[i].scale = normal_scales[i]
 		)
 
-
 func hover_area_group_mini() -> void:
-	var areas := get_tree().get_nodes_in_group("hover_area_mini")
-	var labels_parent := find_child("labels", true, false)
-	var container_parent := find_child("container", true, false)
+	for group_root in _get_outer_containers():
+		var visual_parent := group_root.find_child("container", true, false)
+		var labels_parent := group_root.find_child("labels", true, false)
 
-	var label_nodes: Array[Node] = []
-	if labels_parent != null:
-		label_nodes.assign(labels_parent.get_children())
+		var visual_nodes: Array[Node] = []
+		if visual_parent != null:
+			visual_nodes.assign(visual_parent.get_children())
 
-	var visual_nodes: Array[Node] = []
-	if container_parent != null:
-		visual_nodes.assign(container_parent.get_children())
+		var label_nodes: Array[Node] = []
+		if labels_parent != null:
+			label_nodes.assign(labels_parent.get_children())
 
-	for i in areas.size():
-		var area := areas[i] as Area2D
-		if area == null:
-			continue
+		var group_areas := _get_group_areas_under(group_root, "hover_area_mini")
 
-		var label: Label = label_nodes[i] as Label if i < label_nodes.size() else null
-		var panel_or_visual: CanvasItem = visual_nodes[i] as CanvasItem if i < visual_nodes.size() else null
+		for i in group_areas.size():
+			var area := group_areas[i]
+			var label: Label = label_nodes[i] as Label if i < label_nodes.size() else null
+			var panel_or_visual: CanvasItem = visual_nodes[i] as CanvasItem if i < visual_nodes.size() else null
 
-		if label == null and panel_or_visual == null:
-			continue
+			if label == null and panel_or_visual == null:
+				continue
 
-		var normal_color: Color = label.modulate if label != null else Color.WHITE
-		var normal_scale: Vector2 = Vector2.ONE
-		if panel_or_visual is Control:
-			normal_scale = (panel_or_visual as Control).scale
-		elif panel_or_visual is Node2D:
-			normal_scale = (panel_or_visual as Node2D).scale
-
-		area.mouse_entered.connect(func() -> void:
-			if label != null:
-				label.modulate = hover_color
+			var normal_color: Color = label.modulate if label != null else Color.WHITE
+			var normal_scale: Vector2 = Vector2.ONE
 			if panel_or_visual is Control:
-				var ctrl := panel_or_visual as Control
-				ctrl.pivot_offset = ctrl.size * 0.5
-				ctrl.scale = normal_scale * hover_scale
+				normal_scale = (panel_or_visual as Control).scale
 			elif panel_or_visual is Node2D:
-				(panel_or_visual as Node2D).scale = normal_scale * hover_scale
-		)
+				normal_scale = (panel_or_visual as Node2D).scale
 
-		area.mouse_exited.connect(func() -> void:
-			if label != null:
-				label.modulate = normal_color
-			if panel_or_visual is Control:
-				(panel_or_visual as Control).scale = normal_scale
-			elif panel_or_visual is Node2D:
-				(panel_or_visual as Node2D).scale = normal_scale
-		)
+			var on_enter := func() -> void:
+				if label != null:
+					label.modulate = hover_color
+				if panel_or_visual is Control:
+					var ctrl := panel_or_visual as Control
+					ctrl.pivot_offset = ctrl.size * 0.5
+					ctrl.scale = normal_scale * hover_scale
+				elif panel_or_visual is Node2D:
+					(panel_or_visual as Node2D).scale = normal_scale * hover_scale
 
+			var on_exit := func() -> void:
+				if label != null:
+					label.modulate = normal_color
+				if panel_or_visual is Control:
+					(panel_or_visual as Control).scale = normal_scale
+				elif panel_or_visual is Node2D:
+					(panel_or_visual as Node2D).scale = normal_scale
+
+			if not area.mouse_entered.is_connected(on_enter):
+				area.mouse_entered.connect(on_enter)
+			if not area.mouse_exited.is_connected(on_exit):
+				area.mouse_exited.connect(on_exit)
+
+
+func _get_outer_containers() -> Array[Node]:
+	var result: Array[Node] = []
+	for area_node in get_tree().get_nodes_in_group("hover_area_mini"):
+		var current := area_node.get_parent()
+		while current != null:
+			var lower_name := current.name.to_lower()
+			if lower_name.begins_with("conatiner") or lower_name.begins_with("container"):
+				# Make sure we grab the outer group (e.g. conatiner8), not the inner "container" child
+				if current.name.to_lower() != "container" and not result.has(current):
+					result.append(current)
+				break
+			current = current.get_parent()
+	return result
+
+
+func _get_group_areas_under(root: Node, group_name: String) -> Array[Area2D]:
+	var areas: Array[Area2D] = []
+	for area_node in get_tree().get_nodes_in_group(group_name):
+		var area := area_node as Area2D
+		if area != null and root.is_ancestor_of(area):
+			areas.append(area)
+	return areas
+
+
+
+func _find_enclosing_container(node: Node) -> Node:
+	var current := node.get_parent()
+	while current != null:
+		var lower_name := current.name.to_lower()
+		if lower_name.begins_with("container") or lower_name.begins_with("conatiner"):
+			return current
+		current = current.get_parent()
+	return null
 
 
 
@@ -135,10 +170,11 @@ func _ready() -> void:
 	hover_area_group()
 	hover_area_group_mini()
 	
-	open_container($map2/table/utilities/containers_covers/coffee_cup)
-	open_container($map2/table/utilities/containers_covers/glass)
+	open_container($map2/table/utilities/containers_covers/container5)
+	open_container($map2/table/utilities/containers_covers/container6)
+	open_container($map2/table/utilities/containers_covers/container7)
 	
-
+	
 	#tween_down($CanvasLayer/money)
 	
 	#await get_tree().create_timer(2.0).timeout
@@ -1505,8 +1541,9 @@ func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 	if check_event(event):
 		match_juice()
 
-
 func _on_milk_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("milk", 1)
-		
+func _on_beans_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("bean", 1)

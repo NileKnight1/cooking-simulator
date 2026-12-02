@@ -79,7 +79,7 @@ func _ready() -> void:
 	get_tree().call_group("init_hide", "hide")
 	hover_area_group()
 	
-
+	open_container($map2/table/utilities/containers_covers/coffee_cup)
 
 	#tween_down($CanvasLayer/money)
 	
@@ -117,16 +117,17 @@ func close_container(loc):
 @onready var hand_sprite = $CanvasLayer/hand
 
 func _process(delta: float) -> void:
-	var mouse_x = get_global_mouse_position().x
-	var mouse_y = get_global_mouse_position().y
+	#var mouse_x = get_global_mouse_position().x
+	#var mouse_y = get_global_mouse_position().y
+	var view_pos := get_viewport().get_mouse_position()
+	var view_size := get_viewport_rect().size
 	# /610 70/1250g
 	# 590 / 700  120/320
 	#print(mouse_x)
 	#get_mouse
-	
-	hand_sprite.position.y = remap(mouse_y, -360, 360, 0, 720)
-	hand_sprite.position.x = remap(mouse_x, -640, 640, 0, 1280)
-	 
+	hand_sprite.position.x = remap(view_pos.x, 0.0, view_size.x, 0.0, 1280.0)
+	hand_sprite.position.y = remap(view_pos.y, 0.0, view_size.y, 0.0, 720.0)
+
 
 var game_on = 0
 var game_onning = 0
@@ -134,7 +135,7 @@ var game_onning = 0
 var money = 10000
 
 func start_game():
-	if game_onning: return 	
+	if game_onning: return
 	game_onning = 1
 	
 	sell(0)
@@ -162,14 +163,36 @@ func start_game():
 	tween_left($CanvasLayer/settings)
 	await get_tree().create_timer(0.2).timeout
 	tween_left($CanvasLayer/upgrade)
-	
-	
-	
-	
-	
 	print("game start")
 	game_on = 1
 	customers_start()
+
+
+func force_start_game():
+	if game_onning: return
+	game_onning = 1
+	
+	sell(0)
+	$CanvasLayer/msg.text = ""
+	
+	close_container($map/table/main_menu/containers_covers/play)
+	close_container($map/table/main_menu/containers_covers/settings)
+
+	$map/table/main_menu.visible = 0
+	open_container($map/table/utilities/containers_covers/bread)
+	open_container($map/table/utilities/containers_covers/meat)
+	
+	play_sound(sound_moving)
+	var tween = create_tween().set_parallel()
+	tween.tween_property($CanvasLayer/closed, "rotation", deg_to_rad(90), 1)
+	tween.tween_property($CanvasLayer/money, "rotation", deg_to_rad(0), 1)
+	
+	tween_left($CanvasLayer/settings)
+	tween_left($CanvasLayer/upgrade)
+	print("game start")
+	game_on = 1
+	customers_start()
+
 
 func tween_down(node):
 	print(node.visible)
@@ -278,7 +301,7 @@ func _on_sell_pressed() -> void:
 func sell(amount):
 	money += amount
 	$CanvasLayer/money/money.text = str(money) + "$"
-	if money > 0: play_sound(sound_cash)
+	if amount > 0: play_sound(sound_cash)
 	
 	for i in range(5):
 		$CanvasLayer/upgrade_menu/menu2/buttons.get_child(i).text = str(prices[i][2]) + " " + str(prices[i][1]) + "$"
@@ -900,7 +923,6 @@ func put_item(item, loc, remove = 0):
 
 func _put_item(item, loc, ):
 	#print(loc.get_node("items").get_child_count())
-	
 	if item == "complex":
 		#temp = item.duplicate()
 		#equipped = "complex"
@@ -921,6 +943,15 @@ func _put_item(item, loc, ):
 	#print(temp.position)
 	#print(temp.position)
 	#print(loc.get_node("items").get_child_count())
+	
+
+func put_in_items(item, loc, remove = 0):
+	if remove: loc.get_node("items").remove_child(loc.get_node("items").get_child(0))
+	var temp = $map/items.get_node(item).duplicate()
+	loc.get_node("items").add_child(temp)
+	#print(loc)
+	#print(loc.get_children())
+	#print($map2/table/utilities/coffee_machine/items.get_children())
 	
 
 
@@ -1284,7 +1315,8 @@ func _on_play_area_input_event(viewport: Node, event: InputEvent, shape_idx: int
 	if check_event(event):
 		print("playing")
 		play_sound(sound_click)
-		start_game()
+		#start_game()
+		force_start_game() #edit
 
 func _on_settings_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
@@ -1303,3 +1335,34 @@ func _on_go_left_pressed() -> void:
 		active_cam = $cams.get_child_count()-1
 	
 	$cams.get_child(active_cam).enabled = 1
+
+
+func _on_coffee_cup_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("coffee_cup", 1)
+
+var coffee_case = 0
+
+func _on_coffee_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		match_coffee()
+
+func match_coffee():
+	match coffee_case:
+		0:
+			if equipped == "coffee_cup":
+				put_in_items("coffee_cup", $map2/table/utilities/coffee_machine,)
+				_equip_item("none")
+				coffee_case += 1
+				await get_tree().create_timer(1.0).timeout
+				print($map2/table/utilities/coffee_machine/items.get_children())
+				$map2/table/utilities/coffee_machine/items.get_child(0).get_node("fill").visible = 1
+				coffee_case += 1
+		1:
+			pass
+		2:
+			if equipped == "none":
+				remove_item($map2/table/utilities/coffee_machine/items)
+				_equip_item("coffee_cup2")
+				coffee_case = 0
+				

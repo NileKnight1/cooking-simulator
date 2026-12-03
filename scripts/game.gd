@@ -1553,7 +1553,7 @@ func _on_shake_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 				shake_machine_flavor = temp
 				_equip_item("none")
 				$CanvasLayer/cook_menu/shake/stat4.text = "Flavour: " + str(shake_machine_flavor)
-			elif shake_case == 4:
+			elif shake_case == 3:
 				_equip_item($map2/table/utilities/shake_machine/items.get_child(0))
 				remove_item($map2/table/utilities/shake_machine/items)
 				shake_case = 0
@@ -1615,15 +1615,21 @@ func cook_shake():
 			print("x")
 			
 			if $CanvasLayer/cook_menu/shake/prog.value >= 50:
-				shake_case += 1
-		
-		3:
-			$CanvasLayer/cook_menu/shake.visible = 0
-			$map2/table/utilities/shake_machine/items.get_child(0).get_node("ice_cream").visible = 1
-			$map2/table/utilities/shake_machine/items.get_child(0).get_node(shake_machine_flavor).visible = 1
-			
-			light($map2/table/utilities/shake_machine, "ready")
-			shake_case += 1
+				$CanvasLayer/cook_menu/shake/prog.value = 0
+				$CanvasLayer/cook_menu/shake.visible = 0
+				$map2/table/utilities/shake_machine/items.get_child(0).get_node("ice_cream").visible = 1
+				$map2/table/utilities/shake_machine/items.get_child(0).get_node(shake_machine_flavor).visible = 1
+				
+				light($map2/table/utilities/shake_machine, "ready")
+				shake_case = 3
+
+
+func _on_soda_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		#match_soda()
+		pass
+		#if equipped == ice
+
 
 
 func light(loc, case):
@@ -1679,9 +1685,7 @@ func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_id
 	if check_event(event):
 		_equip_item("glass", 1)
 
-func _on_soda_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if check_event(event):
-		match_soda()
+
 func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		match_juice()

@@ -8446,6 +8446,112 @@ max_value = 50.0
 texture_under = SubResource("GradientTexture2D_rysoc")
 texture_progress = SubResource("GradientTexture2D_264po")
 
+[node name="soda" type="Control" parent="CanvasLayer/cook_menu" unique_id=1141216339 groups=["init_hide"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="bg" type="Panel" parent="CanvasLayer/cook_menu/soda" unique_id=1029654072]
+layout_mode = 0
+offset_left = 778.7439
+offset_top = 158.0
+offset_right = 1056.2317
+offset_bottom = 488.87918
+scale = Vector2(-1, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_eky20")
+
+[node name="checkbox_ice" type="Button" parent="CanvasLayer/cook_menu/soda" unique_id=2082008393]
+layout_mode = 0
+offset_left = 658.0
+offset_top = 294.0
+offset_right = 688.0
+offset_bottom = 324.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_o3ulk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ghitk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rundi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7kwaa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jye5l")
+toggle_mode = true
+
+[node name="add_beans" type="Label" parent="CanvasLayer/cook_menu/soda" unique_id=34339315]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 292.0
+offset_right = 644.0
+offset_bottom = 333.0
+text = "Add ice"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="cancel" type="Button" parent="CanvasLayer/cook_menu/soda" unique_id=1785161065]
+layout_mode = 0
+offset_left = 656.0
+offset_top = 423.0
+offset_right = 761.0
+offset_bottom = 472.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Cancel"
+
+[node name="cook" type="Button" parent="CanvasLayer/cook_menu/soda" unique_id=1475680648]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 423.0
+offset_right = 631.0
+offset_bottom = 472.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+action_mode = 0
+text = "Shake"
+
+[node name="title" type="Label" parent="CanvasLayer/cook_menu/soda" unique_id=687263239]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 170.0
+offset_right = 778.0
+offset_bottom = 211.0
+text = "Soda Machine"
+label_settings = SubResource("LabelSettings_vlew8")
+horizontal_alignment = 1
+
+[node name="stat1" type="Label" parent="CanvasLayer/cook_menu/soda" unique_id=753669193]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 220.0
+offset_right = 630.0
+offset_bottom = 261.0
+text = "Cola: 0%"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="stat2" type="Label" parent="CanvasLayer/cook_menu/soda" unique_id=1191758187]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 248.0
+offset_right = 610.0
+offset_bottom = 289.0
+text = "Ice: 0%"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="prog" type="TextureProgressBar" parent="CanvasLayer/cook_menu/soda" unique_id=834443052]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 377.0
+offset_right = 741.0
+offset_bottom = 409.0
+max_value = 50.0
+texture_under = SubResource("GradientTexture2D_rysoc")
+texture_progress = SubResource("GradientTexture2D_264po")
+
 [node name="audio" type="Node2D" parent="." unique_id=603641648]
 
 [node name="grilling" type="AudioStreamPlayer" parent="audio" unique_id=607603024]
@@ -8554,3 +8660,6 @@ parameters/looping = true
 [connection signal="pressed" from="CanvasLayer/cook_menu/shake/cancel" to="." method="_on_shake_cook_cancel_pressed"]
 [connection signal="button_down" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_down"]
 [connection signal="button_up" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_up"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/soda/cancel" to="." method="_on_shake_cook_cancel_pressed"]
+[connection signal="button_down" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_shake_button_down"]
+[connection signal="button_up" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_shake_button_up"]

@@ -1511,75 +1511,119 @@ var coffee_machine_beans = 0
 
 
 var shake_case = 0
+var shake_machine_milk = 0
+var shake_machine_ice_cream = 0
+var shake_machine_ice = 0
 
 func _on_shake_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		#print(equipped)
-		if equipped == "milk" && coffee_machine_milk < 10:
+		if equipped == "milk" && shake_machine_milk < 10:
 			_equip_item("none")
-			coffee_machine_milk += 5
-			coffee_machine_milk = min(coffee_machine_milk, 10)
-			$CanvasLayer/cook_menu/coffee/stat2.text = "Milk: " + str(roundi((coffee_machine_milk / 10.0) * 100.0)) + "%"
-			#print(coffee_machine_milk)
-		elif equipped == "bean" && coffee_machine_beans < 10:
+			shake_machine_milk += 5
+			shake_machine_milk = min(shake_machine_milk, 10)
+			$CanvasLayer/cook_menu/shake/stat2.text = "Milk: " + str(roundi((shake_machine_milk / 10.0) * 100.0)) + "%"
+		elif equipped == "ice_cream" && shake_machine_ice_cream < 10:
 			_equip_item("none")
-			coffee_machine_beans += 5
-			coffee_machine_beans = min(coffee_machine_beans, 10)
-			$CanvasLayer/cook_menu/coffee/stat1.text = "Beans: " + str(roundi((coffee_machine_beans / 10.0) * 100.0)) + "%"
-			
-			#print(coffee_machine_beans)
-		elif equipped == "coffee_cup" && coffee_case == 0:
-			put_in_items("coffee_cup", $map2/table/utilities/coffee_machine,)
+			shake_machine_ice_cream += 5
+			shake_machine_ice_cream = min(shake_machine_ice_cream, 10)
+			$CanvasLayer/cook_menu/shake/stat1.text = "Ice Cream: " + str(roundi((shake_machine_ice_cream / 10.0) * 100.0)) + "%"
+		elif equipped == "ice" && shake_machine_ice < 10:
 			_equip_item("none")
-			coffee_case += 1
-			$CanvasLayer/cook_menu/coffee.visible = 1
-		elif equipped == "none" && coffee_case == 3:
-			#_equip_item("coffee_cup2")
-			_equip_item($map2/table/utilities/coffee_machine/items.get_child(0))
+			shake_machine_ice += 5
+			shake_machine_ice = min(shake_machine_ice, 10)
+			$CanvasLayer/cook_menu/shake/stat3.text = "Ice: " + str(roundi((shake_machine_ice / 10.0) * 100.0)) + "%"
+		
+		elif equipped == "glass" && shake_case == 0:
+			put_in_items("glass", $map2/table/utilities/shake_machine,)
+			_equip_item("none")
+			shake_case += 1
+			$CanvasLayer/cook_menu/shake.visible = 1
+		elif equipped == "none" && shake_case == 3:
+			_equip_item($map2/table/utilities/shake_machine/items.get_child(0))
+			remove_item($map2/table/utilities/shake_machine/items)
+			shake_case = 0
+			light($map2/table/utilities/shake_machine, "off")
+		else:
+			var temp = "none"
+			for i in shake_flavors:
+				if equipped == i:
+					temp = equipped
+					break
+			if temp != "none" && shake_machine_flavor == "none":
+				shake_machine_flavor = temp
+				_equip_item("none")
+				$CanvasLayer/cook_menu/shake/stat4.text = "Flavour: " + str(shake_machine_flavor)
+			elif shake_case == 4:
+				_equip_item($map2/table/utilities/shake_machine/items.get_child(0))
+				remove_item($map2/table/utilities/shake_machine/items)
+				shake_case = 0
+				light($map2/table/utilities/shake_machine, "off")
+			elif shake_case != 2:
+				$CanvasLayer/cook_menu/shake.visible = 1
 			
-			remove_item($map2/table/utilities/coffee_machine/items)
-			coffee_case = 0
-			light($map2/table/utilities/coffee_machine, "off")
-			
-		elif coffee_case != 2:
-			$CanvasLayer/cook_menu/coffee.visible = 1
+
+var shake_machine_flavor = "none"
+var shake_flavors = [
+	"orange", "strawberry", "mango",
+	"syrup_vanilla", "syrup_choco",
+]
 
 func _on_shake_cook_cancel_pressed() -> void:
 	$CanvasLayer/cook_menu/shake.visible = 0
+#
+var shake_cook_pressed = 0
+
+
+#func _on_cook_shake_button_up() -> void:
+	#shake_cook_pressed = 0
+func _on_cook_shake_button_down() -> void:
+	shake_cook_pressed = 1
+	cook_shake()
+
+var shake_cook_time = 0
 
 func cook_shake():
-	if coffee_case != 1: return
-	$CanvasLayer/cook_menu/shake.visible = 0
-	
-	var coffee_add_beans = $CanvasLayer/cook_menu/coffee/checkbox_beans.button_pressed
-	var coffee_add_milk = $CanvasLayer/cook_menu/coffee/checkbox_milk.button_pressed
-	
-	#coffee_add_milk = 1
-	if coffee_add_milk: 
-		if coffee_machine_milk == 0: 
-			msg("No milk.")
-			return
-		coffee_machine_milk -= 1
-	if coffee_add_beans: 
-		if coffee_machine_beans == 0:
-			msg("No beans.")
-			return
-		coffee_machine_beans -= 1
-	
-	$CanvasLayer/cook_menu/coffee/stat1.text = "Beans: " + str(roundi((coffee_machine_beans / 10.0) * 100.0)) + "%"
-	$CanvasLayer/cook_menu/coffee/stat2.text = "Milk: " + str(roundi((coffee_machine_milk / 10.0) * 100.0)) + "%"
-	
-	coffee_case += 1
-	light($map2/table/utilities/coffee_machine, "on")
-	
-	await get_tree().create_timer(3.0).timeout
-	$map2/table/utilities/coffee_machine/items.get_child(0).get_node("fill").visible = 1
-	if coffee_add_milk:
-		$map2/table/utilities/coffee_machine/items.get_child(0).get_node("milk").visible = 1
+	var shake_add_ice = $CanvasLayer/cook_menu/shake/checkbox_ice.button_pressed
+	match shake_case:
+		1:
+			if shake_machine_milk == 0:
+				msg("No milk")
+				return
+			if shake_machine_ice_cream == 0:
+				msg("No icecream")
+				return
+			if shake_machine_flavor == "none":
+				msg("No flavour")
+				return
+			
+			shake_machine_milk -= 1
+			shake_machine_ice_cream -= 1
+			$CanvasLayer/cook_menu/coffee/stat1.text = "Beans: " + str(roundi((coffee_machine_beans / 10.0) * 100.0)) + "%"
+			$CanvasLayer/cook_menu/coffee/stat2.text = "Milk: " + str(roundi((coffee_machine_milk / 10.0) * 100.0)) + "%"
+			
+			
+			shake_case += 1
+		2:
+			light($map2/table/utilities/shake_machine, "on")
+			shake_cook_time += 1
+			await get_tree().create_timer(0.1).timeout
+			if $CanvasLayer/cook_menu/shake/cook.button_pressed:
+				cook_shake()
+			print(shake_cook_time)
+			
+			$CanvasLayer/cook_menu/shake/prog.value += 1
+			print("x")
+			
+			if $CanvasLayer/cook_menu/shake/prog.value >= 50:
+				shake_case += 1
 		
-	
-	coffee_case += 1
-	light($map2/table/utilities/coffee_machine, "ready")
+		3:
+			$CanvasLayer/cook_menu/shake.visible = 0
+			$map2/table/utilities/shake_machine/items.get_child(0).get_node("ice_cream").visible = 1
+			$map2/table/utilities/shake_machine/items.get_child(0).get_node(shake_machine_flavor).visible = 1
+			
+			light($map2/table/utilities/shake_machine, "ready")
+			shake_case += 1
 
 
 func light(loc, case):

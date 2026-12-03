@@ -912,6 +912,42 @@ bg_color = Color(0.28318033, 0.14202124, 0.024331948, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vlew8"]
 size = Vector2(108, 161)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rekj2"]
+bg_color = Color(0.92637897, 0, 0.009512754, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ip3rd"]
+bg_color = Color(0.96, 0.76800007, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rvhxa"]
+bg_color = Color(0.18999992, 0.95, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7nv0b"]
 bg_color = Color(0.099217765, 0.020497132, 0.067111254, 1)
 
@@ -1035,6 +1071,89 @@ corner_radius_top_left = 15
 corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eky20"]
+bg_color = Color(0.8277903, 0.6994363, 0.62715983, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o3ulk"]
+bg_color = Color(0.43060744, 0.120106004, 0.12068192, 1)
+draw_center = false
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ghitk"]
+bg_color = Color(0.43060744, 0.120106004, 0.12068192, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rundi"]
+bg_color = Color(0.5890151, 0.18155676, 0.18088365, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7kwaa"]
+bg_color = Color(0.33143026, 0.084445916, 0.084934585, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jye5l"]
+bg_color = Color(0.43137255, 0.12156863, 0.12156863, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="LabelSettings" id="LabelSettings_o3ulk"]
+font = ExtResource("4_lbhrr")
+font_size = 24
+font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_vlew8"]
+font = ExtResource("4_lbhrr")
+font_size = 33
+font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
 
 [node name="game" type="Node2D" unique_id=1513445094]
 script = ExtResource("1_uwrxv")
@@ -6556,6 +6675,42 @@ shape = SubResource("RectangleShape2D_vlew8")
 [node name="items" type="Node2D" parent="map2/table/utilities/coffee_machine" unique_id=1729212550]
 position = Vector2(-320, 84)
 
+[node name="lights" type="Control" parent="map2/table/utilities/coffee_machine" unique_id=552610502]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 119.0
+offset_right = 159.0
+offset_bottom = 40.0
+
+[node name="off" type="Panel" parent="map2/table/utilities/coffee_machine/lights" unique_id=169838462]
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rekj2")
+
+[node name="on" type="Panel" parent="map2/table/utilities/coffee_machine/lights" unique_id=1323505313]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ip3rd")
+
+[node name="ready" type="Panel" parent="map2/table/utilities/coffee_machine/lights" unique_id=609024924]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
+
 [node name="shake_machine" type="Node2D" parent="map2/table/utilities" unique_id=2006073314]
 position = Vector2(690, -166)
 
@@ -6655,6 +6810,42 @@ shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="items" type="Node2D" parent="map2/table/utilities/shake_machine" unique_id=651344048]
 position = Vector2(-320, 84)
+
+[node name="lights" type="Control" parent="map2/table/utilities/shake_machine" unique_id=1905817081]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 119.0
+offset_right = 159.0
+offset_bottom = 40.0
+
+[node name="off" type="Panel" parent="map2/table/utilities/shake_machine/lights" unique_id=2117151446]
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rekj2")
+
+[node name="on" type="Panel" parent="map2/table/utilities/shake_machine/lights" unique_id=442546771]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ip3rd")
+
+[node name="ready" type="Panel" parent="map2/table/utilities/shake_machine/lights" unique_id=548403138]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 
 [node name="soda_machine" type="Node2D" parent="map2/table/utilities" unique_id=826929325]
 position = Vector2(573, -166)
@@ -6783,6 +6974,42 @@ shape = SubResource("RectangleShape2D_vlew8")
 [node name="items" type="Node2D" parent="map2/table/utilities/soda_machine" unique_id=525340931]
 position = Vector2(-320, 84)
 
+[node name="lights" type="Control" parent="map2/table/utilities/soda_machine" unique_id=1171306082]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 119.0
+offset_right = 159.0
+offset_bottom = 40.0
+
+[node name="off" type="Panel" parent="map2/table/utilities/soda_machine/lights" unique_id=1175304437]
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rekj2")
+
+[node name="on" type="Panel" parent="map2/table/utilities/soda_machine/lights" unique_id=52841795]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ip3rd")
+
+[node name="ready" type="Panel" parent="map2/table/utilities/soda_machine/lights" unique_id=68981850]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
+
 [node name="juice_machine" type="Node2D" parent="map2/table/utilities" unique_id=1283256602]
 position = Vector2(453, -166)
 
@@ -6882,6 +7109,42 @@ shape = SubResource("RectangleShape2D_vlew8")
 
 [node name="items" type="Node2D" parent="map2/table/utilities/juice_machine" unique_id=1813399079]
 position = Vector2(-320, 84)
+
+[node name="lights" type="Control" parent="map2/table/utilities/juice_machine" unique_id=1281246188]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 119.0
+offset_right = 159.0
+offset_bottom = 40.0
+
+[node name="off" type="Panel" parent="map2/table/utilities/juice_machine/lights" unique_id=1669062241]
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rekj2")
+
+[node name="on" type="Panel" parent="map2/table/utilities/juice_machine/lights" unique_id=282921836]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ip3rd")
+
+[node name="ready" type="Panel" parent="map2/table/utilities/juice_machine/lights" unique_id=111446974]
+visible = false
+layout_mode = 0
+offset_left = -455.0
+offset_top = 223.0
+offset_right = -445.0
+offset_bottom = 233.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 
 [node name="basket" type="Node2D" parent="map2/table" unique_id=1394784682]
 position = Vector2(-3, 2)
@@ -7494,56 +7757,77 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="coffee" type="Control" parent="CanvasLayer/cook_menu" unique_id=470134738]
+[node name="coffee" type="Control" parent="CanvasLayer/cook_menu" unique_id=470134738 groups=["init_hide"]]
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="Panel3" type="Panel" parent="CanvasLayer/cook_menu/coffee" unique_id=2030507908]
+[node name="bg" type="Panel" parent="CanvasLayer/cook_menu/coffee" unique_id=2030507908]
 layout_mode = 0
-offset_left = -240.37866
-offset_top = 115.23242
-offset_right = -146.2616
-offset_bottom = 206.08696
+offset_left = 778.7439
+offset_top = 158.0
+offset_right = 1056.2317
+offset_bottom = 488.87918
 scale = Vector2(-1, 1)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ms3bu")
+theme_override_styles/panel = SubResource("StyleBoxFlat_eky20")
 
-[node name="button1" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=66917765]
+[node name="checkbox_beans" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=2104341172]
 layout_mode = 0
-offset_left = 612.0
+offset_left = 658.0
 offset_top = 272.0
-offset_right = 679.0
-offset_bottom = 321.0
+offset_right = 688.0
+offset_bottom = 302.0
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
-theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Milk"
+theme_override_styles/normal = SubResource("StyleBoxFlat_o3ulk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ghitk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rundi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7kwaa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jye5l")
+disabled = true
+toggle_mode = true
+button_pressed = true
 
-[node name="button2" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=2104341172]
+[node name="checkbox_milk" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=893661457]
 layout_mode = 0
-offset_left = 606.0
-offset_top = 328.0
-offset_right = 686.0
-offset_bottom = 377.0
+offset_left = 658.0
+offset_top = 314.0
+offset_right = 688.0
+offset_bottom = 344.0
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
-theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Beans"
+theme_override_styles/normal = SubResource("StyleBoxFlat_o3ulk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ghitk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rundi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7kwaa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jye5l")
+toggle_mode = true
+
+[node name="add_beans" type="Label" parent="CanvasLayer/cook_menu/coffee" unique_id=329793553]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 270.0
+offset_right = 644.0
+offset_bottom = 311.0
+text = "Add beans"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="add_milk" type="Label" parent="CanvasLayer/cook_menu/coffee" unique_id=1311172382]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 312.0
+offset_right = 644.0
+offset_bottom = 353.0
+text = "Add milk"
+label_settings = SubResource("LabelSettings_o3ulk")
 
 [node name="cancel" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=1922884469]
 layout_mode = 0
-offset_left = 603.0
-offset_top = 213.0
-offset_right = 689.0
-offset_bottom = 262.0
+offset_left = 656.0
+offset_top = 423.0
+offset_right = 761.0
+offset_bottom = 472.0
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
@@ -7552,57 +7836,47 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Cancel"
 
-[node name="Panel3" type="Panel" parent="CanvasLayer/cook_menu" unique_id=315634139]
+[node name="cook" type="Button" parent="CanvasLayer/cook_menu/coffee" unique_id=1325818032]
 layout_mode = 0
-offset_left = -240.37866
-offset_top = 115.23242
-offset_right = -146.2616
-offset_bottom = 206.08696
-scale = Vector2(-1, 1)
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ms3bu")
-
-[node name="button1" type="Button" parent="CanvasLayer/cook_menu" unique_id=122540488]
-layout_mode = 0
-offset_left = 612.0
-offset_top = 272.0
-offset_right = 679.0
-offset_bottom = 321.0
+offset_left = 526.0
+offset_top = 423.0
+offset_right = 631.0
+offset_bottom = 472.0
 theme_override_fonts/font = ExtResource("4_lbhrr")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
 theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
 theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Milk"
+text = "Cook"
 
-[node name="button2" type="Button" parent="CanvasLayer/cook_menu" unique_id=1068483646]
+[node name="title" type="Label" parent="CanvasLayer/cook_menu/coffee" unique_id=645591989]
 layout_mode = 0
-offset_left = 606.0
-offset_top = 328.0
-offset_right = 686.0
-offset_bottom = 377.0
-theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
-theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Beans"
+offset_left = 503.0
+offset_top = 170.0
+offset_right = 778.0
+offset_bottom = 211.0
+text = "Coffee Machine"
+label_settings = SubResource("LabelSettings_vlew8")
+horizontal_alignment = 1
 
-[node name="cancel" type="Button" parent="CanvasLayer/cook_menu" unique_id=1065548441]
+[node name="stat1" type="Label" parent="CanvasLayer/cook_menu/coffee" unique_id=357822524]
 layout_mode = 0
-offset_left = 603.0
-offset_top = 213.0
-offset_right = 689.0
-offset_bottom = 262.0
-theme_override_fonts/font = ExtResource("4_lbhrr")
-theme_override_font_sizes/font_size = 25
-theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
-theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
-text = "Cancel"
+offset_left = 521.0
+offset_top = 220.0
+offset_right = 630.0
+offset_bottom = 261.0
+text = "Beans: 0%"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="stat2" type="Label" parent="CanvasLayer/cook_menu/coffee" unique_id=1072492344]
+layout_mode = 0
+offset_left = 658.0
+offset_top = 220.0
+offset_right = 747.0
+offset_bottom = 261.0
+text = "Milk: 0%"
+label_settings = SubResource("LabelSettings_o3ulk")
 
 [node name="audio" type="Node2D" parent="." unique_id=603641648]
 
@@ -7707,3 +7981,5 @@ parameters/looping = true
 [connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cancel" to="." method="_on_coffee_cook_cancel_pressed"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cook" to="." method="cook_coffee"]

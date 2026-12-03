@@ -1435,33 +1435,46 @@ func _on_coffee_cup_container_input_event(viewport: Node, event: InputEvent, sha
 	if check_event(event):
 		_equip_item("coffee_cup", 1)
 
-
-
 func _on_coffee_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
+		#print(equipped)
 		if equipped == "milk" && coffee_machine_milk < 10:
 			_equip_item("none")
 			coffee_machine_milk += 5
 			coffee_machine_milk = min(coffee_machine_milk, 10)
-			print(coffee_machine_milk)
-		elif equipped == "beans" && coffee_machine_beans < 10:
+			$CanvasLayer/cook_menu/coffee/stat2.text = "Milk: " + str(roundi((coffee_machine_milk / 10.0) * 100.0)) + "%"
+			#print(coffee_machine_milk)
+		elif equipped == "bean" && coffee_machine_beans < 10:
 			_equip_item("none")
 			coffee_machine_beans += 5
 			coffee_machine_beans = min(coffee_machine_beans, 10)
-			print(coffee_machine_beans)
+			$CanvasLayer/cook_menu/coffee/stat1.text = "Beans: " + str(roundi((coffee_machine_beans / 10.0) * 100.0)) + "%"
+			
+			#print(coffee_machine_beans)
 		elif equipped == "coffee_cup" && coffee_case == 0:
 			put_in_items("coffee_cup", $map2/table/utilities/coffee_machine,)
 			_equip_item("none")
 			coffee_case += 1
-			cook_coffee()
+			$CanvasLayer/cook_menu/coffee.visible = 1
 		elif equipped == "none" && coffee_case == 3:
 			remove_item($map2/table/utilities/coffee_machine/items)
 			_equip_item("coffee_cup2")
 			coffee_case = 0
+			light($map2/table/utilities/coffee_machine, "off")
 			
+		elif coffee_case != 2:
+			$CanvasLayer/cook_menu/coffee.visible = 1
+			
+
+func _on_coffee_cook_cancel_pressed() -> void:
+	$CanvasLayer/cook_menu/coffee.visible = 0
 
 func cook_coffee():
 	if coffee_case != 1: return
+	$CanvasLayer/cook_menu/coffee.visible = 0
+	
+	var coffee_add_beans = $CanvasLayer/cook_menu/coffee/checkbox_beans.button_pressed
+	var coffee_add_milk = $CanvasLayer/cook_menu/coffee/checkbox_milk.button_pressed
 	
 	#coffee_add_milk = 1
 	if coffee_add_milk: 
@@ -1475,18 +1488,26 @@ func cook_coffee():
 			return
 		coffee_machine_beans -= 1
 	
+	$CanvasLayer/cook_menu/coffee/stat1.text = "Beans: " + str(roundi((coffee_machine_beans / 10.0) * 100.0)) + "%"
+	$CanvasLayer/cook_menu/coffee/stat2.text = "Milk: " + str(roundi((coffee_machine_milk / 10.0) * 100.0)) + "%"
+	
 	coffee_case += 1
+	light($map2/table/utilities/coffee_machine, "on")
+	
 	await get_tree().create_timer(3.0).timeout
 	$map2/table/utilities/coffee_machine/items.get_child(0).get_node("fill").visible = 1
 	coffee_case += 1
-
-var coffee_add_milk = 0
-var coffee_add_beans = 0
+	light($map2/table/utilities/coffee_machine, "ready")
+	
 
 var coffee_case = 0
 var coffee_machine_milk = 0
 var coffee_machine_beans = 0
 
+func light(loc, case):
+	loc.get_node("lights").get_node("ready").visible = 0
+	loc.get_node("lights").get_node("on").visible = 0
+	loc.get_node("lights").get_node(case).visible = 1
 
 
 

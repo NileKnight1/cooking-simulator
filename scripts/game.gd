@@ -902,7 +902,7 @@ func _put_plate(n):
 		print("X"+str(temp))
 		print(type_string(typeof(temp)))
 		plate_case[n] = "none"
-		if temp is Node2D:
+		if temp is Node2D or Control:
 			equipped = "complex"
 		else: equipped = str(temp.name)
 		_print(str(temp.name))
@@ -1435,32 +1435,60 @@ func _on_coffee_cup_container_input_event(viewport: Node, event: InputEvent, sha
 	if check_event(event):
 		_equip_item("coffee_cup", 1)
 
-var coffee_case = 0
 
 
 func _on_coffee_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
-		match_coffee()
+		if equipped == "milk" && coffee_machine_milk < 10:
+			_equip_item("none")
+			coffee_machine_milk += 5
+			coffee_machine_milk = min(coffee_machine_milk, 10)
+			print(coffee_machine_milk)
+		elif equipped == "beans" && coffee_machine_beans < 10:
+			_equip_item("none")
+			coffee_machine_beans += 5
+			coffee_machine_beans = min(coffee_machine_beans, 10)
+			print(coffee_machine_beans)
+		elif equipped == "coffee_cup" && coffee_case == 0:
+			put_in_items("coffee_cup", $map2/table/utilities/coffee_machine,)
+			_equip_item("none")
+			coffee_case += 1
+			cook_coffee()
+		elif equipped == "none" && coffee_case == 3:
+			remove_item($map2/table/utilities/coffee_machine/items)
+			_equip_item("coffee_cup2")
+			coffee_case = 0
+			
 
-func match_coffee():
-	match coffee_case:
-		0:
-			if equipped == "coffee_cup":
-				put_in_items("coffee_cup", $map2/table/utilities/coffee_machine,)
-				_equip_item("none")
-				coffee_case += 1
-				await get_tree().create_timer(1.0).timeout
-				print($map2/table/utilities/coffee_machine/items.get_children())
-				$map2/table/utilities/coffee_machine/items.get_child(0).get_node("fill").visible = 1
-				coffee_case += 1
-		1:
-			pass
-		2:
-			if equipped == "none":
-				remove_item($map2/table/utilities/coffee_machine/items)
-				_equip_item("coffee_cup2")
-				coffee_case = 0
-				
+func cook_coffee():
+	if coffee_case != 1: return
+	
+	#coffee_add_milk = 1
+	if coffee_add_milk: 
+		if coffee_machine_milk == 0: 
+			msg("No milk.")
+			return
+		coffee_machine_milk -= 1
+	if coffee_add_beans: 
+		if coffee_machine_beans == 0:
+			msg("No beans.")
+			return
+		coffee_machine_beans -= 1
+	
+	coffee_case += 1
+	await get_tree().create_timer(3.0).timeout
+	$map2/table/utilities/coffee_machine/items.get_child(0).get_node("fill").visible = 1
+	coffee_case += 1
+
+var coffee_add_milk = 0
+var coffee_add_beans = 0
+
+var coffee_case = 0
+var coffee_machine_milk = 0
+var coffee_machine_beans = 0
+
+
+
 
 var shake_case = 0
 
@@ -1527,6 +1555,7 @@ func match_juice():
 				remove_item($map2/table/utilities/juice_machine/items)
 				juice_case = 0
 
+
 func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("glass", 1)
@@ -1547,3 +1576,27 @@ func _on_milk_container_input_event(viewport: Node, event: InputEvent, shape_idx
 func _on_beans_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("bean", 1)
+func _on_ice_cream_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("ice_cream", 1)
+func _on_syrup_cola_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("syrup_vanilla", 1)
+func _on_syrup_choco_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("syrup_choco", 1)
+func _on_syrup_vanilla_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("syrup_vanilla", 1)
+func _on_ice_contianer_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("ice", 1)
+func _on_mango_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("mango", 1)
+func _on_strawberry_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("strawberry", 1)
+func _on_orange_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("orange", 1)

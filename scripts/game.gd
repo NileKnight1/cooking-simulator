@@ -154,7 +154,8 @@ func _find_enclosing_container(node: Node) -> Node:
 
 
 func _ready() -> void:
-	_on_go_left_pressed()
+	#_on_go_left_pressed() #edit
+	
 	for i in range(5):
 		#print(i)
 		customer_positions[i] = $map/customers.get_child(i).position.x
@@ -403,17 +404,7 @@ func sell(amount):
 		$CanvasLayer/upgrade_menu/menu3/buttons.get_child(i).text = str(prices[i+5][2]) + " " + str(prices[i+5][1]) + "$"
 
 
-var menu = [
-	"meat2",
-	#"lettuce",
-	#"cheese",
-]
 
-
-
-var o1 = 3
-var o2 = 3
-var max_burger_layers = 1
 
 
 var customer_order = [
@@ -423,6 +414,32 @@ var customer_order = [
 var customer_positions = [
 	0, 0, 0, 0, 0,
 ]
+
+
+
+var o1 = 3
+var o2 = 3
+var max_burger_layers = 3
+
+var burger_menu = [
+	"meat2",
+	"lettuce",
+	"cheese",
+]
+
+var menu = [
+	"burger",
+	"fries",
+	"chicken"
+]
+
+var drinks = [
+	"coffee",
+	"shake",
+	"soda",
+	"juice",
+]
+
 
 func customer_appear():
 	var temp = randi_range(0,4)
@@ -462,30 +479,63 @@ func customer_appear():
 	customer.get_node("Panel").visible = 1
 	await get_tree().create_timer(0.5).timeout
 	
-	#customer.get_node("order").text = menu[temp2]
-	
+	#customer.get_node("order").text = burger_menu[temp2]
 	#print(customer.get_node("items").get_child_count())
-	
 	customer_case[temp] = 1
+	var temp3
 	
-	var temp3 = randi_range(o1, o2)
-	if temp3 == 0:
-		_put_item("packet", customer)
-		_put_item("potato_cut2", customer)
-		customer_order[temp] = 0
-		sat_val_dec = 2
-	elif temp3 == 1:
-		_put_item("packet", customer)
-		_put_item("chicken2", customer)
-		customer_order[temp] = 1
+	if randi_range(0,1):
+		temp3 = drinks[randi_range(0, drinks.size()-1)]
+		print([temp3])
+		match temp3:
+			"coffee":
+				customer_order[temp] = ["coffee"]
+				customer_order[temp].append("fill")
+				if randi_range(0,1): customer_order[temp].append("milk")
+			"shake":
+				customer_order[temp] = ["shake"]
+				customer_order[temp].append(shake_flavors[randi_range(0, shake_flavors.size()-1)])
+				if randi_range(0,1): customer_order[temp].append("ice")
+			"soda":
+				customer_order[temp] = ["soda"]
+				customer_order[temp].append("syrup_cola")
+				if randi_range(0,1): customer_order[temp].append("ice")
+			"juice":
+				customer_order[temp] = ["juice"]
+				customer_order[temp].append(juice_flavors[randi_range(0, juice_flavors.size()-1)])
+				if randi_range(0,1): customer_order[temp].append("ice")
+		print(customer.get_node("items").get_children())
+		put_in_items(temp3, customer)
+		for i in customer_order[temp]:
+			if i == temp3: continue
+			customer.get_node("items").get_child(0).get_node(i).visible = 1
 	else:
-		_put_item("bread", customer)
-		temp3 = randi_range(1, max_burger_layers)
-		for i in range(temp3):
-			var temp2 = randi_range(0, menu.size()-1)
-			_put_item(menu[temp2],  customer)
-		_put_item("bread", customer)
-		customer_order[temp] = 2
+		temp3 = menu[randi_range(0, menu.size()-1)]
+		if temp3 == "fries":
+			_put_item("packet", customer)
+			_put_item("potato_cut2", customer)
+			customer_order[temp] = ["fries"]
+		elif temp3 == "chicken":
+			_put_item("packet", customer)
+			_put_item("chicken2", customer)
+			customer_order[temp] = ["chicken"]
+		elif temp3 == "burger":
+			_put_item("bread", customer)
+			customer_order[temp] = ["burger"]
+			customer_order[temp].append("")
+			temp3 = randi_range(1, max_burger_layers)
+			for i in range(temp3):
+				var temp2 = randi_range(0, burger_menu.size()-1)
+				_put_item(burger_menu[temp2],  customer)
+				customer_order[temp][1] += burger_menu[temp2][0]
+			_put_item("bread", customer)
+	
+	print(customer_order)
+	print(customer_order[temp])
+	#come
+	
+	
+	#print(customer.get_node("items").get_child(0).get_children())	
 	
 	play_sound(sound_bell)
 	#print(customer.get_node("items").get_child_count())
@@ -1287,10 +1337,10 @@ func check_price(id, case = 0):
 
 func _on_lettuce_pressed() -> void:
 	if check_price("lettuce", 1):
-		menu.append("lettuce")
+		burger_menu.append("lettuce")
 func _on_cheese_pressed() -> void:
 	if check_price("cheese", 1):
-		menu.append("cheese")
+		burger_menu.append("cheese")
 func _on_potato_pressed() -> void:
 	if check_price("potato", 1):
 		o1 = 0
@@ -1846,7 +1896,6 @@ func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 				light($map2/table/utilities/juice_machine, "off")
 			elif juice_case != 3:
 				$CanvasLayer/cook_menu/juice.visible = 1
-
 
 func _on_cook_juice_button_down() -> void:
 	cook_juice()

@@ -428,9 +428,9 @@ var burger_menu = [
 ]
 
 var menu = [
-	#"burger",
-	"fries",
-	"chicken"
+	"burger",
+	#"fries",
+	#"chicken"
 ]
 
 var drinks = [
@@ -744,9 +744,18 @@ func _customer_interact(n):
 				print(i)
 				if i == "ice": ice = 1
 				if !hand.get_node(i).visible: vis += 1
-			if !ice && customer_order[n][0] != "coffee":
+			if !ice && customer_order[n][1] != "coffee":
 				if hand.get_node("ice").visible: print("ice??")
 			print(vis)
+		
+		match customer_order[n][1]:
+			"coffee": 
+				base_price = 50
+				if customer_order[n].size() == 4: base_price += 10
+			"soda": base_price = 25
+			"juice": base_price = 35
+			"shake": base_price = 50
+			
 			
 	elif customer_order[n][0] == "fries" || customer_order[n][0] == "chicken":
 		if (hand.get_child(0).name) != "packet":
@@ -755,12 +764,12 @@ func _customer_interact(n):
 			mistakes += 5
 		if hand.get_child_count() > 1:
 			match customer_order[n][0]:
-				0: 
+				"fries": 
 					base_price += 80
 					if hand.get_child(1).name != "potato_cut2":
 						mistakes += 1
 						mistakes += not_cut_potato(hand.get_child(1).name)
-				1: 
+				"chicken": 
 					base_price += 120
 					if hand.get_child(1).name != "chicken2":
 						mistakes += 1
@@ -768,6 +777,7 @@ func _customer_interact(n):
 		else:
 			mistakes += 1
 	else:
+		print(customer_order[n])
 		for i in range(order.get_child_count()):
 			for j in range(4):
 				var clr = order.get_child(i).get_theme_stylebox("panel").bg_color
@@ -832,6 +842,7 @@ func _customer_interact(n):
 		#print("(0.7608, 0.5961, 0.1176, 1.0)")
 		#print(str(hand.get_child(0).get_theme_stylebox("panel").bg_color))
 		#print(hand.get_child(hand.get_child_count()-1).get_theme_stylebox("panel").bg_color)
+	
 	if mistakes == 0:
 		rand_msg(no_mistakes)
 	mistakes /= 2

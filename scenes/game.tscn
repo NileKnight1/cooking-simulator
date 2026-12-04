@@ -4536,90 +4536,17 @@ rotation = 3.1415927
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_js0lu")
 
-[node name="coffee_cup" type="Node2D" parent="map/items" unique_id=1134650447]
+[node name="coffee" type="Node2D" parent="map/items" unique_id=995914080]
 position = Vector2(391.5256, -195.76282)
 
-[node name="Panel5" type="Panel" parent="map/items/coffee_cup" unique_id=533932183]
-offset_left = -379.0
-offset_top = 300.0
-offset_right = -340.0
-offset_bottom = 326.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yd4ix")
-
-[node name="Panel7" type="Panel" parent="map/items/coffee_cup" unique_id=1901477693]
-offset_left = -381.32214
-offset_top = 307.1345
-offset_right = -370.2304
-offset_bottom = 317.53244
-rotation = 0.40073177
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bk1p3")
-
-[node name="Panel8" type="Panel" parent="map/items/coffee_cup" unique_id=1644318978]
-offset_left = -380.50058
-offset_top = 308.9715
-offset_right = -372.355
-offset_bottom = 316.6275
-rotation = 0.40073177
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_weeiq")
-
-[node name="Panel4" type="Panel" parent="map/items/coffee_cup" unique_id=1278329139]
-offset_left = -379.0
-offset_top = 295.0
-offset_right = -340.0
-offset_bottom = 305.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_66xif")
-
-[node name="fill" type="Panel" parent="map/items/coffee_cup" unique_id=1083678427]
-visible = false
-offset_left = -379.0
-offset_top = 295.0
-offset_right = -340.0
-offset_bottom = 305.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_n8ral")
-
-[node name="milk" type="Control" parent="map/items/coffee_cup" unique_id=66443546]
-visible = false
+[node name="base" type="Control" parent="map/items/coffee" unique_id=1472530485]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 
-[node name="milk2" type="Panel" parent="map/items/coffee_cup/milk" unique_id=673194348]
+[node name="Panel5" type="Panel" parent="map/items/coffee/base" unique_id=1317342975]
 layout_mode = 0
-offset_left = -375.0002
-offset_top = 297.88153
-offset_right = -368.22055
-offset_bottom = 302.11884
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s6met")
-
-[node name="milk3" type="Panel" parent="map/items/coffee_cup/milk" unique_id=1995385530]
-layout_mode = 0
-offset_left = -363.1358
-offset_top = 297.88153
-offset_right = -356.35614
-offset_bottom = 302.11884
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s6met")
-
-[node name="milk4" type="Panel" parent="map/items/coffee_cup/milk" unique_id=131365233]
-layout_mode = 0
-offset_left = -351.69513
-offset_top = 297.88153
-offset_right = -344.91547
-offset_bottom = 302.11884
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_s6met")
-
-[node name="coffee" type="Node2D" parent="map/items" unique_id=995914080]
-position = Vector2(391.5256, -195.76282)
-
-[node name="Panel5" type="Panel" parent="map/items/coffee" unique_id=1317342975]
 offset_left = -379.0
 offset_top = 300.0
 offset_right = -340.0
@@ -4627,7 +4554,8 @@ offset_bottom = 326.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_yd4ix")
 
-[node name="Panel7" type="Panel" parent="map/items/coffee" unique_id=1995915127]
+[node name="Panel7" type="Panel" parent="map/items/coffee/base" unique_id=1995915127]
+layout_mode = 0
 offset_left = -381.32214
 offset_top = 307.1345
 offset_right = -370.2304
@@ -4636,7 +4564,8 @@ rotation = 0.40073177
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bk1p3")
 
-[node name="Panel8" type="Panel" parent="map/items/coffee" unique_id=329996432]
+[node name="Panel8" type="Panel" parent="map/items/coffee/base" unique_id=329996432]
+layout_mode = 0
 offset_left = -380.50058
 offset_top = 308.9715
 offset_right = -372.355
@@ -4645,7 +4574,8 @@ rotation = 0.40073177
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_weeiq")
 
-[node name="Panel4" type="Panel" parent="map/items/coffee" unique_id=89565414]
+[node name="Panel4" type="Panel" parent="map/items/coffee/base" unique_id=89565414]
+layout_mode = 0
 offset_left = -379.0
 offset_top = 295.0
 offset_right = -340.0
@@ -4695,51 +4625,6 @@ offset_right = -344.91547
 offset_bottom = 302.11884
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s6met")
-
-[node name="coffee_cup2" type="Node2D" parent="map/items" unique_id=1534824366]
-position = Vector2(391.5256, -195.76282)
-
-[node name="Panel5" type="Panel" parent="map/items/coffee_cup2" unique_id=1806811520]
-offset_left = -379.0
-offset_top = 300.0
-offset_right = -340.0
-offset_bottom = 326.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_yd4ix")
-
-[node name="Panel7" type="Panel" parent="map/items/coffee_cup2" unique_id=951459148]
-offset_left = -381.32214
-offset_top = 307.1345
-offset_right = -370.2304
-offset_bottom = 317.53244
-rotation = 0.40073177
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_bk1p3")
-
-[node name="Panel8" type="Panel" parent="map/items/coffee_cup2" unique_id=982039443]
-offset_left = -380.50058
-offset_top = 308.9715
-offset_right = -372.355
-offset_bottom = 316.6275
-rotation = 0.40073177
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_weeiq")
-
-[node name="Panel4" type="Panel" parent="map/items/coffee_cup2" unique_id=51920689]
-offset_left = -379.0
-offset_top = 295.0
-offset_right = -340.0
-offset_bottom = 305.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_66xif")
-
-[node name="fill" type="Panel" parent="map/items/coffee_cup2" unique_id=985232770]
-offset_left = -379.0
-offset_top = 295.0
-offset_right = -340.0
-offset_bottom = 305.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_n8ral")
 
 [node name="milk" type="Node2D" parent="map/items" unique_id=479455992]
 position = Vector2(-9, 75)
@@ -5176,7 +5061,14 @@ vertical_alignment = 1
 [node name="glass" type="Node2D" parent="map/items" unique_id=137403954]
 position = Vector2(391.5256, -195.76282)
 
-[node name="Panel2" type="Panel" parent="map/items/glass" unique_id=1441170590]
+[node name="base" type="Control" parent="map/items/glass" unique_id=661484536]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel2" type="Panel" parent="map/items/glass/base" unique_id=1441170590]
+layout_mode = 0
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5184,7 +5076,8 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="glass" type="Panel" parent="map/items/glass" unique_id=2074822664]
+[node name="glass" type="Panel" parent="map/items/glass/base" unique_id=2074822664]
+layout_mode = 0
 offset_left = -369.52554
 offset_top = 282.76282
 offset_right = -348.52554
@@ -5192,7 +5085,8 @@ offset_bottom = 325.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass" unique_id=978033844]
+[node name="neck" type="Panel" parent="map/items/glass/base" unique_id=978033844]
+layout_mode = 0
 offset_left = -369.5256
 offset_top = 278.76282
 offset_right = -348.5256
@@ -6226,7 +6120,14 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 [node name="juice" type="Node2D" parent="map/items" unique_id=446751940]
 position = Vector2(391.5256, -195.76282)
 
-[node name="Panel2" type="Panel" parent="map/items/juice" unique_id=1657538264]
+[node name="base" type="Control" parent="map/items/juice" unique_id=72971018]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Panel2" type="Panel" parent="map/items/juice/base" unique_id=1657538264]
+layout_mode = 0
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -6234,7 +6135,8 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="glass" type="Panel" parent="map/items/juice" unique_id=550949926]
+[node name="glass" type="Panel" parent="map/items/juice/base" unique_id=550949926]
+layout_mode = 0
 offset_left = -369.52554
 offset_top = 282.76282
 offset_right = -348.52554
@@ -6242,7 +6144,8 @@ offset_bottom = 325.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/juice" unique_id=932854472]
+[node name="neck" type="Panel" parent="map/items/juice/base" unique_id=932854472]
+layout_mode = 0
 offset_left = -369.5256
 offset_top = 278.76282
 offset_right = -348.5256

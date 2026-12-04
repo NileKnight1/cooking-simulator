@@ -1818,7 +1818,7 @@ func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 			_equip_item("none")
 			juice_machine_ice += 5
 			juice_machine_ice = min(juice_machine_ice, 10)
-			$CanvasLayer/cook_menu/juice/stat3.text = "Ice: " + str(roundi((juice_machine_ice / 10.0) * 100.0)) + "%"
+			$CanvasLayer/cook_menu/juice/stat1.text = "Ice: " + str(roundi((juice_machine_ice / 10.0) * 100.0)) + "%"
 		elif equipped == "glass" && juice_case == 0:
 			put_in_items("juice", $map2/table/utilities/juice_machine,)
 			_equip_item("none")
@@ -1838,15 +1838,14 @@ func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 			if temp != "none" && juice_machine_flavor == "none":
 				juice_machine_flavor = temp
 				_equip_item("none")
-				$CanvasLayer/cook_menu/juice/stat4.text = "Flavour: " + str(juice_machine_flavor)
+				$CanvasLayer/cook_menu/juice/stat2.text = "Flavour: " + str(juice_machine_flavor)
 			elif juice_case == 3:
 				_equip_item($map2/table/utilities/juice_machine/items.get_child(0))
 				remove_item($map2/table/utilities/juice_machine/items)
 				juice_case = 0
 				light($map2/table/utilities/juice_machine, "off")
-			elif juice_case != 2:
+			elif juice_case != 3:
 				$CanvasLayer/cook_menu/juice.visible = 1
-			
 
 
 func _on_cook_juice_button_down() -> void:

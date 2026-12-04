@@ -28,9 +28,9 @@ A game made with godot.
 
 
 ### New Updates
-#### Version 1.1
+#### Version 5.53-12.4.26
 	- Introducing a new whole section.
 	- The new sections contains 12 ingredients for 4 machines: Coffee, Shakes, Soda, Juice machines
 	- Some ingredients are usable through more than machine, some are special for one machine.
 	###### Current State:
-		- You can make drinks, but they're not orderer by customers yet.
+		- You can make drinks, they are ordered by custmoers, also reviewd, but no paying yet.

@@ -1468,6 +1468,10 @@ func _on_coffee_machine_input_event(viewport: Node, event: InputEvent, shape_idx
 			$CanvasLayer/cook_menu/coffee.visible = 1
 			
 
+func close_cook_menu():
+	for i in $CanvasLayer/cook_menu.get_children():
+		i.visible = 0
+
 func _on_coffee_cook_cancel_pressed() -> void:
 	$CanvasLayer/cook_menu/coffee.visible = 0
 
@@ -1532,7 +1536,6 @@ func _on_shake_machine_input_event(viewport: Node, event: InputEvent, shape_idx:
 			shake_machine_ice += 5
 			shake_machine_ice = min(shake_machine_ice, 10)
 			$CanvasLayer/cook_menu/shake/stat3.text = "Ice: " + str(roundi((shake_machine_ice / 10.0) * 100.0)) + "%"
-		
 		elif equipped == "glass" && shake_case == 0:
 			put_in_items("glass", $map2/table/utilities/shake_machine,)
 			_equip_item("none")
@@ -1592,36 +1595,31 @@ func cook_shake():
 			if shake_machine_flavor == "none":
 				msg("No flavour")
 				return
-			
+			if shake_add_ice && shake_machine_ice == 0:
+				msg("No ice")
+				return
+			shake_case += 1
 			shake_machine_milk -= 1
 			shake_machine_ice_cream -= 1
+			if shake_add_ice: shake_machine_ice -= 1
+			
 			$CanvasLayer/cook_menu/shake/stat1.text = "Ice Cream: " + str(roundi((shake_machine_ice_cream / 10.0) * 100.0)) + "%"
 			$CanvasLayer/cook_menu/shake/stat2.text = "Milk: " + str(roundi((shake_machine_milk / 10.0) * 100.0)) + "%"
 			$CanvasLayer/cook_menu/shake/stat3.text = "Ice: " + str(roundi((shake_machine_ice / 10.0) * 100.0)) + "%"
 			$CanvasLayer/cook_menu/shake/stat4.text = "Flavour: none" 
+			light($map2/table/utilities/shake_machine, "on")
+			$CanvasLayer/cook_menu/shake.visible = 0
+			await get_tree().create_timer(3.0).timeout
+			$map2/table/utilities/shake_machine/items.get_child(0).get_node("ice_cream").visible = 1
+			$map2/table/utilities/shake_machine/items.get_child(0).get_node(shake_machine_flavor).visible = 1
+			if shake_add_ice: $map2/table/utilities/shake_machine/items.get_child(0).get_node("ice").visible = 1
+			
 			shake_machine_flavor = "none"
 			
-			shake_case += 1
-		2:
-			light($map2/table/utilities/shake_machine, "on")
-			shake_cook_time += 1
-			await get_tree().create_timer(0.1).timeout
-			if $CanvasLayer/cook_menu/shake/cook.button_pressed:
-				cook_shake()
-			print(shake_cook_time)
+			light($map2/table/utilities/shake_machine, "ready")
 			
-			$CanvasLayer/cook_menu/shake/prog.value += 1
-			print("x")
 			
-			if $CanvasLayer/cook_menu/shake/prog.value >= 50:
-				$CanvasLayer/cook_menu/shake/prog.value = 0
-				$CanvasLayer/cook_menu/shake.visible = 0
-				$map2/table/utilities/shake_machine/items.get_child(0).get_node("ice_cream").visible = 1
-				$map2/table/utilities/shake_machine/items.get_child(0).get_node(shake_machine_flavor).visible = 1
-				
-				light($map2/table/utilities/shake_machine, "ready")
-				shake_case = 3
-
+			shake_case = 3
 
 var soda_machine_cola = 0
 var soda_machine_ice = 0
@@ -1653,7 +1651,7 @@ func _on_soda_machine_input_event(viewport: Node, event: InputEvent, shape_idx: 
 			remove_item($map2/table/utilities/soda_machine/items)
 			soda_case = 0
 			light($map2/table/utilities/soda_machine, "off")
-		elif soda_case != 2:
+		else:
 			$CanvasLayer/cook_menu/soda.visible = 1
 			
 
@@ -1678,10 +1676,16 @@ func cook_soda():
 			if soda_machine_cola == 0:
 				msg("No cola.")
 				return
+			if soda_add_ice && soda_machine_ice == 0:
+				msg("No ice.")
+				return
+			
 			soda_machine_cola -= 1
 			$CanvasLayer/cook_menu/soda/stat1.text = "Cola: " + str(roundi((soda_machine_cola / 10.0) * 100.0)) + "%"
 			soda_case += 1
+			cook_soda()
 		2:
+			$CanvasLayer/cook_menu/soda/checkbox_ice.disabled = 1
 			light($map2/table/utilities/soda_machine, "on")
 			soda_cook_time += 1
 			await get_tree().create_timer(0.1).timeout
@@ -1695,8 +1699,10 @@ func cook_soda():
 			if $CanvasLayer/cook_menu/soda/prog.value >= 50:
 				$CanvasLayer/cook_menu/soda/prog.value = 0
 				$CanvasLayer/cook_menu/soda.visible = 0
-				$map2/table/utilities/soda_machine/items.get_child(0).get_node("ice_cream").visible = 1
+				$map2/table/utilities/soda_machine/items.get_child(0).get_node("syrup_cola").visible = 1
+				if soda_add_ice: $map2/table/utilities/soda_machine/items.get_child(0).get_node("ice").visible = 1
 				
+				$CanvasLayer/cook_menu/soda/checkbox_ice.disabled = 0
 				light($map2/table/utilities/soda_machine, "ready")
 				soda_case = 3
 
@@ -1730,10 +1736,6 @@ func _on_glass_container_input_event(viewport: Node, event: InputEvent, shape_id
 		_equip_item("glass", 1)
 
 
-func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
-	if check_event(event):
-		match_juice()
-
 func _on_milk_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("milk", 1)
@@ -1764,3 +1766,88 @@ func _on_strawberry_container_input_event(viewport: Node, event: InputEvent, sha
 func _on_orange_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("orange", 1)
+
+var juice_machine_ice = 0
+var juice_cook_time = 0
+var juice_machine_flavor = "none"
+var juice_flavors = [
+	"orange", "strawberry", "mango",
+]
+
+func cook_juice():
+	var juice_add_ice = $CanvasLayer/cook_menu/juice/checkbox_ice.button_pressed
+	match juice_case:
+		1:
+			if juice_add_ice && juice_machine_ice == 0:
+				msg("No ice.")
+				return
+			if juice_machine_flavor == "none":
+				msg("No flavour")
+				return
+			
+			if juice_add_ice: juice_machine_ice -= 1
+			$CanvasLayer/cook_menu/juice/stat1.text = "Ice: " + str(roundi((juice_machine_ice / 10.0) * 100.0)) + "%"
+			juice_case += 1
+			cook_juice()
+		2:
+			$CanvasLayer/cook_menu/juice/checkbox_ice.disabled = 1
+			light($map2/table/utilities/juice_machine, "on")
+			juice_cook_time += 1
+			await get_tree().create_timer(0.1).timeout
+			if $CanvasLayer/cook_menu/juice/cook.button_pressed:
+				cook_juice()
+			print(juice_cook_time)
+			
+			$CanvasLayer/cook_menu/juice/prog.value += 1
+			print("x")
+			
+			if $CanvasLayer/cook_menu/juice/prog.value >= 50:
+				$CanvasLayer/cook_menu/juice/prog.value = 0
+				$CanvasLayer/cook_menu/juice.visible = 0
+				$map2/table/utilities/juice_machine/items.get_child(0).get_node(juice_machine_flavor).visible = 1
+				if juice_add_ice: $map2/table/utilities/juice_machine/items.get_child(0).get_node("ice").visible = 1
+				
+				juice_cook_time = 0
+				$CanvasLayer/cook_menu/juice/checkbox_ice.disabled = 0
+				light($map2/table/utilities/juice_machine, "ready")
+				juice_case = 3
+
+func _on_juice_machine_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		if equipped == "ice" && juice_machine_ice < 10:
+			_equip_item("none")
+			juice_machine_ice += 5
+			juice_machine_ice = min(juice_machine_ice, 10)
+			$CanvasLayer/cook_menu/juice/stat3.text = "Ice: " + str(roundi((juice_machine_ice / 10.0) * 100.0)) + "%"
+		elif equipped == "glass" && juice_case == 0:
+			put_in_items("juice", $map2/table/utilities/juice_machine,)
+			_equip_item("none")
+			juice_case += 1
+			$CanvasLayer/cook_menu/juice.visible = 1
+		elif equipped == "none" && juice_case == 3:
+			_equip_item($map2/table/utilities/juice_machine/items.get_child(0))
+			remove_item($map2/table/utilities/juice_machine/items)
+			juice_case = 0
+			light($map2/table/utilities/juice_machine, "off")
+		else:
+			var temp = "none"
+			for i in juice_flavors:
+				if equipped == i:
+					temp = equipped
+					break
+			if temp != "none" && juice_machine_flavor == "none":
+				juice_machine_flavor = temp
+				_equip_item("none")
+				$CanvasLayer/cook_menu/juice/stat4.text = "Flavour: " + str(juice_machine_flavor)
+			elif juice_case == 3:
+				_equip_item($map2/table/utilities/juice_machine/items.get_child(0))
+				remove_item($map2/table/utilities/juice_machine/items)
+				juice_case = 0
+				light($map2/table/utilities/juice_machine, "off")
+			elif juice_case != 2:
+				$CanvasLayer/cook_menu/juice.visible = 1
+			
+
+
+func _on_cook_juice_button_down() -> void:
+	cook_juice()

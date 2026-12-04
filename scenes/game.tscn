@@ -953,6 +953,24 @@ corner_radius_top_right = 7
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x2ts8"]
+bg_color = Color(0.07450981, 0.003921569, 0, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+corner_detail = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fiuy"]
+bg_color = Color(0.07597872, 0.0057498273, 0.0008557437, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ss2i"]
 bg_color = Color(1, 0.8872281, 0.87628794, 1)
 border_width_left = 1
@@ -978,6 +996,30 @@ corner_radius_top_left = 7
 corner_radius_top_right = 7
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iwdqm"]
+bg_color = Color(0.8156863, 0.14509805, 0.39215687, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l0ny2"]
+bg_color = Color(1, 0.64705884, 0, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fikvi"]
+bg_color = Color(1, 0.6509804, 0.16862746, 1)
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fedci"]
 bg_color = Color(0.7399973, 0.50968647, 0.07642933, 1)
@@ -5051,10 +5093,10 @@ text = "MREO"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="glass" type="Node2D" parent="map/items" unique_id=943446080]
+[node name="glass" type="Node2D" parent="map/items" unique_id=137403954]
 position = Vector2(391.5256, -195.76282)
 
-[node name="Panel2" type="Panel" parent="map/items/glass" unique_id=2132348281]
+[node name="Panel2" type="Panel" parent="map/items/glass" unique_id=1441170590]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5062,7 +5104,7 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="glass" type="Panel" parent="map/items/glass" unique_id=1907618014]
+[node name="glass" type="Panel" parent="map/items/glass" unique_id=2074822664]
 offset_left = -369.52554
 offset_top = 282.76282
 offset_right = -348.52554
@@ -5070,7 +5112,7 @@ offset_bottom = 325.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass" unique_id=1689669973]
+[node name="neck" type="Panel" parent="map/items/glass" unique_id=978033844]
 offset_left = -369.5256
 offset_top = 278.76282
 offset_right = -348.5256
@@ -5078,12 +5120,12 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="ice_cream" type="Node2D" parent="map/items/glass" unique_id=2002177235]
+[node name="ice_cream" type="Node2D" parent="map/items/glass" unique_id=973074632]
 visible = false
 position = Vector2(0.42367733, -1.2711871)
 scale = Vector2(1, 0.99999994)
 
-[node name="Panel12" type="Panel" parent="map/items/glass/ice_cream" unique_id=1331839596]
+[node name="Panel12" type="Panel" parent="map/items/glass/ice_cream" unique_id=12969929]
 offset_left = -363.1358
 offset_top = 272.0341
 offset_right = -351.8647
@@ -5091,7 +5133,7 @@ offset_bottom = 283.3052
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mowrl")
 
-[node name="Panel13" type="Panel" parent="map/items/glass/ice_cream" unique_id=210589065]
+[node name="Panel13" type="Panel" parent="map/items/glass/ice_cream" unique_id=2091983053]
 offset_left = -363.1358
 offset_top = 271.1866
 offset_right = -351.8647
@@ -5099,7 +5141,7 @@ offset_bottom = 282.45773
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g3qou")
 
-[node name="Panel14" type="Panel" parent="map/items/glass/ice_cream" unique_id=24943829]
+[node name="Panel14" type="Panel" parent="map/items/glass/ice_cream" unique_id=136190112]
 offset_left = -363.1358
 offset_top = 269.9154
 offset_right = -351.8647
@@ -5107,11 +5149,11 @@ offset_bottom = 281.18652
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mowrl")
 
-[node name="strawberry" type="Node2D" parent="map/items/glass" unique_id=666189403]
+[node name="strawberry" type="Node2D" parent="map/items/glass" unique_id=1123262992]
 visible = false
 scale = Vector2(1, 0.9999999)
 
-[node name="strawberry" type="Panel" parent="map/items/glass/strawberry" unique_id=37958838]
+[node name="strawberry" type="Panel" parent="map/items/glass/strawberry" unique_id=707942120]
 offset_left = -369.52557
 offset_top = 282.76285
 offset_right = -348.52557
@@ -5119,7 +5161,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_o5ny5")
 
-[node name="Panel" type="Panel" parent="map/items/glass/strawberry" unique_id=131208266]
+[node name="Panel" type="Panel" parent="map/items/glass/strawberry" unique_id=1187086715]
 offset_left = -369.52563
 offset_top = 272.76282
 offset_right = -348.52563
@@ -5127,7 +5169,7 @@ offset_bottom = 287.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_7itva")
 
-[node name="glass" type="Panel" parent="map/items/glass/strawberry" unique_id=60209359]
+[node name="glass" type="Panel" parent="map/items/glass/strawberry" unique_id=1054143427]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5135,7 +5177,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass/strawberry" unique_id=1119904886]
+[node name="neck" type="Panel" parent="map/items/glass/strawberry" unique_id=2039079672]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5143,7 +5185,7 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="Panel2" type="Panel" parent="map/items/glass/strawberry" unique_id=1183547203]
+[node name="Panel2" type="Panel" parent="map/items/glass/strawberry" unique_id=1614551682]
 offset_left = -368.52554
 offset_top = 275.7628
 offset_right = -349.52554
@@ -5151,11 +5193,11 @@ offset_bottom = 287.7628
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vvi2r")
 
-[node name="orange" type="Node2D" parent="map/items/glass" unique_id=43549752]
+[node name="orange" type="Node2D" parent="map/items/glass" unique_id=953189223]
 visible = false
 scale = Vector2(1, 0.9999999)
 
-[node name="orange" type="Panel" parent="map/items/glass/orange" unique_id=1722016245]
+[node name="orange" type="Panel" parent="map/items/glass/orange" unique_id=2123941985]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5163,7 +5205,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_awynl")
 
-[node name="Panel" type="Panel" parent="map/items/glass/orange" unique_id=625910194]
+[node name="Panel" type="Panel" parent="map/items/glass/orange" unique_id=1468570639]
 offset_left = -369.52563
 offset_top = 272.76282
 offset_right = -348.52563
@@ -5171,7 +5213,7 @@ offset_bottom = 287.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_r2n6p")
 
-[node name="glass" type="Panel" parent="map/items/glass/orange" unique_id=1787012331]
+[node name="glass" type="Panel" parent="map/items/glass/orange" unique_id=1152318888]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5179,7 +5221,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass/orange" unique_id=34313692]
+[node name="neck" type="Panel" parent="map/items/glass/orange" unique_id=1114151274]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5187,7 +5229,7 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="Panel2" type="Panel" parent="map/items/glass/orange" unique_id=1149242939]
+[node name="Panel2" type="Panel" parent="map/items/glass/orange" unique_id=558093525]
 offset_left = -368.52554
 offset_top = 275.7628
 offset_right = -349.52554
@@ -5195,11 +5237,11 @@ offset_bottom = 287.7628
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_deyyv")
 
-[node name="mango" type="Node2D" parent="map/items/glass" unique_id=271625264]
+[node name="mango" type="Node2D" parent="map/items/glass" unique_id=910781059]
 visible = false
 scale = Vector2(1, 0.9999999)
 
-[node name="mango" type="Panel" parent="map/items/glass/mango" unique_id=441504322]
+[node name="mango" type="Panel" parent="map/items/glass/mango" unique_id=1197532404]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5207,7 +5249,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_65ua2")
 
-[node name="Panel" type="Panel" parent="map/items/glass/mango" unique_id=454959232]
+[node name="Panel" type="Panel" parent="map/items/glass/mango" unique_id=668770224]
 offset_left = -369.52563
 offset_top = 272.76282
 offset_right = -348.52563
@@ -5215,7 +5257,7 @@ offset_bottom = 287.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_vnd7u")
 
-[node name="glass" type="Panel" parent="map/items/glass/mango" unique_id=1620725149]
+[node name="glass" type="Panel" parent="map/items/glass/mango" unique_id=981649151]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5223,7 +5265,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass/mango" unique_id=124777770]
+[node name="neck" type="Panel" parent="map/items/glass/mango" unique_id=563334546]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5231,7 +5273,7 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="Panel2" type="Panel" parent="map/items/glass/mango" unique_id=860471003]
+[node name="Panel2" type="Panel" parent="map/items/glass/mango" unique_id=421594689]
 offset_left = -368.52554
 offset_top = 275.7628
 offset_right = -349.52554
@@ -5239,11 +5281,11 @@ offset_bottom = 287.7628
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_fccuv")
 
-[node name="syrup_choco" type="Node2D" parent="map/items/glass" unique_id=782364]
+[node name="syrup_choco" type="Node2D" parent="map/items/glass" unique_id=443140034]
 visible = false
 scale = Vector2(1, 0.9999999)
 
-[node name="syrup_choco" type="Panel" parent="map/items/glass/syrup_choco" unique_id=2069272106]
+[node name="syrup_choco" type="Panel" parent="map/items/glass/syrup_choco" unique_id=1260831082]
 offset_left = -369.5255
 offset_top = 282.76285
 offset_right = -348.5255
@@ -5251,7 +5293,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1id2h")
 
-[node name="Panel" type="Panel" parent="map/items/glass/syrup_choco" unique_id=1290828428]
+[node name="Panel" type="Panel" parent="map/items/glass/syrup_choco" unique_id=1672520505]
 offset_left = -369.52563
 offset_top = 272.76282
 offset_right = -348.52563
@@ -5259,7 +5301,7 @@ offset_bottom = 287.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kpl5h")
 
-[node name="glass" type="Panel" parent="map/items/glass/syrup_choco" unique_id=1861286399]
+[node name="glass" type="Panel" parent="map/items/glass/syrup_choco" unique_id=603457434]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5267,7 +5309,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass/syrup_choco" unique_id=410754934]
+[node name="neck" type="Panel" parent="map/items/glass/syrup_choco" unique_id=689332908]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5275,7 +5317,7 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="Panel2" type="Panel" parent="map/items/glass/syrup_choco" unique_id=8707137]
+[node name="Panel2" type="Panel" parent="map/items/glass/syrup_choco" unique_id=979574410]
 offset_left = -368.52554
 offset_top = 275.7628
 offset_right = -349.52554
@@ -5283,27 +5325,19 @@ offset_bottom = 287.7628
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_nej56")
 
-[node name="syrup_vanilla" type="Node2D" parent="map/items/glass" unique_id=189498337]
+[node name="syrup_cola" type="Node2D" parent="map/items/glass" unique_id=1594729105]
 visible = false
 scale = Vector2(1, 0.9999999)
 
-[node name="syrup_vanilla" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=1596376892]
+[node name="syrup_cola" type="Panel" parent="map/items/glass/syrup_cola" unique_id=1530191702]
 offset_left = -369.5255
 offset_top = 282.76285
 offset_right = -348.5255
 offset_bottom = 325.00003
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_7ss2i")
+theme_override_styles/panel = SubResource("StyleBoxFlat_x2ts8")
 
-[node name="Panel" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=593159474]
-offset_left = -369.52563
-offset_top = 272.76282
-offset_right = -348.52563
-offset_bottom = 287.76282
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_vgiqa")
-
-[node name="glass" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=908398819]
+[node name="glass" type="Panel" parent="map/items/glass/syrup_cola" unique_id=1185534070]
 offset_left = -369.52554
 offset_top = 282.76285
 offset_right = -348.52554
@@ -5311,7 +5345,7 @@ offset_bottom = 325.00003
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
-[node name="neck" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=76698097]
+[node name="neck" type="Panel" parent="map/items/glass/syrup_cola" unique_id=561958484]
 offset_left = -369.52563
 offset_top = 278.76282
 offset_right = -348.52563
@@ -5319,7 +5353,51 @@ offset_bottom = 288.76282
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
 
-[node name="Panel2" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=1013343527]
+[node name="Panel2" type="Panel" parent="map/items/glass/syrup_cola" unique_id=2001362955]
+offset_left = -368.52554
+offset_top = 279.6612
+offset_right = -349.52554
+offset_bottom = 287.7628
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fiuy")
+
+[node name="syrup_vanilla" type="Node2D" parent="map/items/glass" unique_id=1823849363]
+visible = false
+scale = Vector2(1, 0.9999999)
+
+[node name="syrup_vanilla" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=964202544]
+offset_left = -369.5255
+offset_top = 282.76285
+offset_right = -348.5255
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ss2i")
+
+[node name="Panel" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=1596434053]
+offset_left = -369.52563
+offset_top = 272.76282
+offset_right = -348.52563
+offset_bottom = 287.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vgiqa")
+
+[node name="glass" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=1882885700]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="neck" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=206342352]
+offset_left = -369.52563
+offset_top = 278.76282
+offset_right = -348.52563
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="Panel2" type="Panel" parent="map/items/glass/syrup_vanilla" unique_id=1327383474]
 offset_left = -368.52554
 offset_top = 275.7628
 offset_right = -349.52554
@@ -5327,10 +5405,10 @@ offset_bottom = 287.7628
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1uieh")
 
-[node name="ice_creamx" type="Node2D" parent="map/items/glass" unique_id=765856867]
+[node name="ice_creamx" type="Node2D" parent="map/items/glass" unique_id=2001198413]
 visible = false
 
-[node name="Panel12" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1339581532]
+[node name="Panel12" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1621216878]
 offset_left = -363.1358
 offset_top = 272.0341
 offset_right = -351.8647
@@ -5338,7 +5416,7 @@ offset_bottom = 283.3052
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mowrl")
 
-[node name="Panel13" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1858479401]
+[node name="Panel13" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1175560497]
 offset_left = -363.1358
 offset_top = 271.1866
 offset_right = -351.8647
@@ -5346,13 +5424,170 @@ offset_bottom = 282.45773
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_g3qou")
 
-[node name="Panel14" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1257479873]
+[node name="Panel14" type="Panel" parent="map/items/glass/ice_creamx" unique_id=1206621367]
 offset_left = -363.1358
 offset_top = 269.9154
 offset_right = -351.8647
 offset_bottom = 281.18652
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mowrl")
+
+[node name="ice" type="Node2D" parent="map/items/glass" unique_id=1845593818]
+visible = false
+
+[node name="glass" type="Panel" parent="map/items/glass/ice" unique_id=463997454]
+offset_left = -369.52554
+offset_top = 306.35608
+offset_right = -348.52554
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="juice" type="Node2D" parent="map/items" unique_id=446751940]
+position = Vector2(391.5256, -195.76282)
+
+[node name="Panel2" type="Panel" parent="map/items/juice" unique_id=1657538264]
+offset_left = -369.52563
+offset_top = 278.76282
+offset_right = -348.52563
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="glass" type="Panel" parent="map/items/juice" unique_id=550949926]
+offset_left = -369.52554
+offset_top = 282.76282
+offset_right = -348.52554
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="neck" type="Panel" parent="map/items/juice" unique_id=932854472]
+offset_left = -369.5256
+offset_top = 278.76282
+offset_right = -348.5256
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="strawberry" type="Node2D" parent="map/items/juice" unique_id=993093583]
+visible = false
+scale = Vector2(1, 0.9999999)
+
+[node name="strawberry" type="Panel" parent="map/items/juice/strawberry" unique_id=38762501]
+offset_left = -369.52557
+offset_top = 282.76285
+offset_right = -348.52557
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_o5ny5")
+
+[node name="glass" type="Panel" parent="map/items/juice/strawberry" unique_id=1675111260]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="neck" type="Panel" parent="map/items/juice/strawberry" unique_id=651119767]
+offset_left = -369.52563
+offset_top = 278.76282
+offset_right = -348.52563
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="Panel3" type="Panel" parent="map/items/juice/strawberry" unique_id=1908636373]
+offset_left = -368.52554
+offset_top = 279.6612
+offset_right = -349.52554
+offset_bottom = 287.7628
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_iwdqm")
+
+[node name="orange" type="Node2D" parent="map/items/juice" unique_id=1960914327]
+visible = false
+scale = Vector2(1, 0.9999999)
+
+[node name="orange" type="Panel" parent="map/items/juice/orange" unique_id=1291527008]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_awynl")
+
+[node name="glass" type="Panel" parent="map/items/juice/orange" unique_id=687040577]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="neck" type="Panel" parent="map/items/juice/orange" unique_id=167901576]
+offset_left = -369.52563
+offset_top = 278.76282
+offset_right = -348.52563
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="Panel3" type="Panel" parent="map/items/juice/orange" unique_id=1467466827]
+offset_left = -368.52554
+offset_top = 279.6612
+offset_right = -349.52554
+offset_bottom = 287.7628
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l0ny2")
+
+[node name="mango" type="Node2D" parent="map/items/juice" unique_id=1268636032]
+visible = false
+scale = Vector2(1, 0.9999999)
+
+[node name="mango" type="Panel" parent="map/items/juice/mango" unique_id=536215073]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_65ua2")
+
+[node name="glass" type="Panel" parent="map/items/juice/mango" unique_id=1312134971]
+offset_left = -369.52554
+offset_top = 282.76285
+offset_right = -348.52554
+offset_bottom = 325.00003
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
+
+[node name="neck" type="Panel" parent="map/items/juice/mango" unique_id=725037413]
+offset_left = -369.52563
+offset_top = 278.76282
+offset_right = -348.52563
+offset_bottom = 288.76282
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s0g06")
+
+[node name="Panel3" type="Panel" parent="map/items/juice/mango" unique_id=1385981912]
+offset_left = -368.52554
+offset_top = 279.6612
+offset_right = -349.52554
+offset_bottom = 287.7628
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fikvi")
+
+[node name="ice" type="Node2D" parent="map/items/juice" unique_id=1473559346]
+visible = false
+
+[node name="glass" type="Panel" parent="map/items/juice/ice" unique_id=1378387022]
+offset_left = -369.52554
+offset_top = 306.35608
+offset_right = -348.52554
+offset_bottom = 325.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2gnni")
 
 [node name="map2" type="Node2D" parent="." unique_id=376497137]
 position = Vector2(-1459, 0)
@@ -8551,6 +8786,112 @@ max_value = 50.0
 texture_under = SubResource("GradientTexture2D_rysoc")
 texture_progress = SubResource("GradientTexture2D_264po")
 
+[node name="juice" type="Control" parent="CanvasLayer/cook_menu" unique_id=1136238552 groups=["init_hide"]]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="bg" type="Panel" parent="CanvasLayer/cook_menu/juice" unique_id=461162577]
+layout_mode = 0
+offset_left = 778.7439
+offset_top = 158.0
+offset_right = 1056.2317
+offset_bottom = 488.87918
+scale = Vector2(-1, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_eky20")
+
+[node name="checkbox_ice" type="Button" parent="CanvasLayer/cook_menu/juice" unique_id=2004202423]
+layout_mode = 0
+offset_left = 658.0
+offset_top = 294.0
+offset_right = 688.0
+offset_bottom = 324.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_o3ulk")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ghitk")
+theme_override_styles/hover = SubResource("StyleBoxFlat_rundi")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_7kwaa")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jye5l")
+toggle_mode = true
+
+[node name="add_beans" type="Label" parent="CanvasLayer/cook_menu/juice" unique_id=1382165910]
+layout_mode = 0
+offset_left = 531.0
+offset_top = 292.0
+offset_right = 644.0
+offset_bottom = 333.0
+text = "Add ice"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="close" type="Button" parent="CanvasLayer/cook_menu/juice" unique_id=1880862441]
+layout_mode = 0
+offset_left = 656.0
+offset_top = 423.0
+offset_right = 761.0
+offset_bottom = 472.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Close"
+
+[node name="cook" type="Button" parent="CanvasLayer/cook_menu/juice" unique_id=1141498051]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 423.0
+offset_right = 631.0
+offset_bottom = 472.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+action_mode = 0
+text = "Blend"
+
+[node name="title" type="Label" parent="CanvasLayer/cook_menu/juice" unique_id=925009535]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 170.0
+offset_right = 778.0
+offset_bottom = 211.0
+text = "Juice Machine"
+label_settings = SubResource("LabelSettings_vlew8")
+horizontal_alignment = 1
+
+[node name="stat1" type="Label" parent="CanvasLayer/cook_menu/juice" unique_id=437909856]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 222.0
+offset_right = 610.0
+offset_bottom = 263.0
+text = "Ice: 0%"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="stat2" type="Label" parent="CanvasLayer/cook_menu/juice" unique_id=1993007948]
+layout_mode = 0
+offset_left = 521.0
+offset_top = 249.0
+offset_right = 671.0
+offset_bottom = 290.0
+text = "Flavour: none"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="prog" type="TextureProgressBar" parent="CanvasLayer/cook_menu/juice" unique_id=139549864]
+layout_mode = 0
+offset_left = 539.0
+offset_top = 377.0
+offset_right = 741.0
+offset_bottom = 409.0
+max_value = 50.0
+texture_under = SubResource("GradientTexture2D_rysoc")
+texture_progress = SubResource("GradientTexture2D_264po")
+
 [node name="audio" type="Node2D" parent="." unique_id=603641648]
 
 [node name="grilling" type="AudioStreamPlayer" parent="audio" unique_id=607603024]
@@ -8654,10 +8995,12 @@ parameters/looping = true
 [connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/back" to="." method="_on_back_pressed"]
-[connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cancel" to="." method="_on_coffee_cook_cancel_pressed"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cancel" to="." method="close_cook_menu"]
 [connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cook" to="." method="cook_coffee"]
-[connection signal="pressed" from="CanvasLayer/cook_menu/shake/cancel" to="." method="_on_shake_cook_cancel_pressed"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/shake/cancel" to="." method="close_cook_menu"]
 [connection signal="button_down" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_down"]
 [connection signal="button_up" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_up"]
-[connection signal="pressed" from="CanvasLayer/cook_menu/soda/cancel" to="." method="_on_soda_cook_cancel_pressed"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/soda/cancel" to="." method="close_cook_menu"]
 [connection signal="button_down" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_soda_button_down"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/juice/close" to="." method="close_cook_menu"]
+[connection signal="button_down" from="CanvasLayer/cook_menu/juice/cook" to="." method="_on_cook_juice_button_down"]

@@ -6046,7 +6046,6 @@ position = Vector2(66, 3)
 shape = SubResource("RectangleShape2D_1kice")
 
 [node name="syrup_cola_container" type="Area2D" parent="map2/table/utilities/containers/conatiner8" unique_id=556533921 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner8/syrup_cola_container" unique_id=1841138023]
@@ -8660,6 +8659,5 @@ parameters/looping = true
 [connection signal="pressed" from="CanvasLayer/cook_menu/shake/cancel" to="." method="_on_shake_cook_cancel_pressed"]
 [connection signal="button_down" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_down"]
 [connection signal="button_up" from="CanvasLayer/cook_menu/shake/cook" to="." method="_on_cook_shake_button_up"]
-[connection signal="pressed" from="CanvasLayer/cook_menu/soda/cancel" to="." method="_on_shake_cook_cancel_pressed"]
-[connection signal="button_down" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_shake_button_down"]
-[connection signal="button_up" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_shake_button_up"]
+[connection signal="pressed" from="CanvasLayer/cook_menu/soda/cancel" to="." method="_on_soda_cook_cancel_pressed"]
+[connection signal="button_down" from="CanvasLayer/cook_menu/soda/cook" to="." method="_on_cook_soda_button_down"]

@@ -242,11 +242,15 @@ border_color = Color(0.53333336, 0.33333334, 0.16862746, 1)
 bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
 skew = Vector2(0.295, 0)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_rysoc"]
-size = Vector2(174, 84)
+[sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_rysoc"]
+points = PackedVector2Array(-63, -43, -90, 42, 90, 42, 66, -41)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p57ef"]
 bg_color = Color(0.016438399, 0.0459783, 0.08098947, 1)
+skew = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6cwij"]
+bg_color = Color(0, 0, 0, 1)
 skew = Vector2(0.5, 0)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_bekt7"]
@@ -265,11 +269,19 @@ skew = Vector2(-0.5, 0)
 bg_color = Color(0.49428302, 0.44790745, 0.14120907, 1)
 skew = Vector2(-0.5, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_osiit"]
+bg_color = Color(0, 0, 0, 0.1764706)
+skew = Vector2(-0.5, 0)
+
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_u5sy4"]
 points = PackedVector2Array(47.250244, -22.525848, 58.341736, 73.90018, -21.699615, 45.223053, -30.420532, -54.576477, 10.855164, -36.539948)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5newe"]
 bg_color = Color(0.8842496, 0.6009115, 0.73867214, 1)
+skew = Vector2(0.295, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bqsge"]
+bg_color = Color(0, 0, 0, 0.1764706)
 skew = Vector2(0.295, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_37s47"]
@@ -285,6 +297,10 @@ points = PackedVector2Array(36, -30.5, 54, 30.5, -37, 30.5, -52, -29.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhx41"]
 bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
+skew = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k2jov"]
+bg_color = Color(0, 0, 0, 0.1764706)
 skew = Vector2(0.5, 0)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_p57ef"]
@@ -303,6 +319,15 @@ corner_radius_top_right = 45
 corner_radius_bottom_right = 45
 corner_radius_bottom_left = 45
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h1bth"]
+bg_color = Color(0, 0, 0, 0.1764706)
+skew = Vector2(0.295, 0)
+border_color = Color(0.9214348, 0.9217454, 0.91452676, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
+
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ncv88"]
 radius = 23.0
 height = 62.0
@@ -313,6 +338,14 @@ border_width_left = 1
 border_width_top = 1
 border_width_right = 1
 border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvj0x"]
+bg_color = Color(0, 0, 0, 0.1764706)
 border_color = Color(0, 0, 0, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
@@ -2885,10 +2918,14 @@ position = Vector2(-368, 182)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/preparing/preparing_area" unique_id=600403664]
 position = Vector2(73, 42)
-shape = SubResource("RectangleShape2D_rysoc")
+shape = SubResource("ConvexPolygonShape2D_rysoc")
 
 [node name="items" type="Node2D" parent="map/table/utilities/preparing" unique_id=170795806]
 position = Vector2(-326, 110)
+
+[node name="Polygon2D" type="Polygon2D" parent="map/table/utilities/preparing" unique_id=1478553460 groups=["hover_polygon"]]
+visible = false
+polygon = PackedVector2Array(-357, 182, -380, 265, -207, 266, -232, 182)
 
 [node name="grill" type="Node2D" parent="map/table/utilities" unique_id=794151912]
 
@@ -2903,7 +2940,16 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
-[node name="grill0" type="Area2D" parent="map/table/utilities/grill/0" unique_id=1143789292]
+[node name="hover" type="Panel" parent="map/table/utilities/grill/0" unique_id=546923049 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
+
+[node name="grill0" type="Area2D" parent="map/table/utilities/grill/0" unique_id=1143789292 groups=["init_show"]]
+visible = false
 position = Vector2(620, 0)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/0/grill0" unique_id=1187134393]
@@ -2912,7 +2958,6 @@ rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
 [node name="1" type="Node2D" parent="map/table/utilities/grill" unique_id=1234236953]
-visible = false
 position = Vector2(-593, -50)
 
 [node name="Panel" type="Panel" parent="map/table/utilities/grill/1" unique_id=520965470]
@@ -2931,8 +2976,15 @@ position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
+[node name="hover" type="Panel" parent="map/table/utilities/grill/1" unique_id=1199176440 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
+
 [node name="2" type="Node2D" parent="map/table/utilities/grill" unique_id=515139415]
-visible = false
 position = Vector2(-544, 0)
 
 [node name="Panel" type="Panel" parent="map/table/utilities/grill/2" unique_id=1662470172]
@@ -2951,8 +3003,15 @@ position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
+[node name="hover" type="Panel" parent="map/table/utilities/grill/2" unique_id=32844744 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
+
 [node name="3" type="Node2D" parent="map/table/utilities/grill" unique_id=803652282]
-visible = false
 position = Vector2(-519, -50)
 
 [node name="Panel" type="Panel" parent="map/table/utilities/grill/3" unique_id=1567215876]
@@ -2971,10 +3030,17 @@ position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
+[node name="hover" type="Panel" parent="map/table/utilities/grill/3" unique_id=983626480 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
+
 [node name="fryers" type="Node2D" parent="map/table/utilities" unique_id=1014319309]
 
 [node name="fryer" type="Node2D" parent="map/table/utilities/fryers" unique_id=1733665971]
-visible = false
 
 [node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer" unique_id=1565417797]
 offset_left = 509.0
@@ -2988,7 +3054,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
 offset_left = 569.0
 offset_top = 136.0
 offset_right = 590.0
-offset_bottom = 160.0
+offset_bottom = 153.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
 
@@ -3008,7 +3074,17 @@ offset_bottom = 130.97333
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_1kice")
 
-[node name="fryer" type="Area2D" parent="map/table/utilities/fryers/fryer" unique_id=2114777889]
+[node name="hover" type="Panel" parent="map/table/utilities/fryers/fryer" unique_id=360301852 groups=["hover_polygon"]]
+visible = false
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_osiit")
+
+[node name="fryer" type="Area2D" parent="map/table/utilities/fryers/fryer" unique_id=2114777889 groups=["init_show"]]
+visible = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/fryers/fryer/fryer" unique_id=608101507]
 position = Vector2(537, 90.000015)
@@ -3020,7 +3096,6 @@ position = Vector2(653.00006, 24.999985)
 rotation = 1.2418357
 
 [node name="fryer2" type="Node2D" parent="map/table/utilities/fryers" unique_id=392975265]
-visible = false
 position = Vector2(-94, 0)
 
 [node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer2" unique_id=948075252]
@@ -3028,14 +3103,6 @@ offset_left = 509.0
 offset_top = 50.0
 offset_right = 596.0
 offset_bottom = 140.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
-
-[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer2" unique_id=1745875590]
-offset_left = 569.0
-offset_top = 136.0
-offset_right = 590.0
-offset_bottom = 160.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
 
@@ -3066,8 +3133,24 @@ shape = SubResource("ConvexPolygonShape2D_u5sy4")
 position = Vector2(653.00006, 24.999985)
 rotation = 1.2418357
 
-[node name="fryer3" type="Node2D" parent="map/table/utilities/fryers" unique_id=1770370944]
+[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer2" unique_id=955033035]
+offset_left = 569.0
+offset_top = 136.0
+offset_right = 590.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
+
+[node name="hover" type="Panel" parent="map/table/utilities/fryers/fryer2" unique_id=1005130728 groups=["hover_polygon"]]
 visible = false
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_osiit")
+
+[node name="fryer3" type="Node2D" parent="map/table/utilities/fryers" unique_id=1770370944]
 position = Vector2(-190, 0)
 
 [node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer3" unique_id=260005415]
@@ -3075,14 +3158,6 @@ offset_left = 509.0
 offset_top = 50.0
 offset_right = 596.0
 offset_bottom = 140.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
-
-[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer3" unique_id=596906272]
-offset_left = 569.0
-offset_top = 136.0
-offset_right = 590.0
-offset_bottom = 160.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
 
@@ -3113,8 +3188,24 @@ shape = SubResource("ConvexPolygonShape2D_u5sy4")
 position = Vector2(653.00006, 24.999985)
 rotation = 1.2418357
 
-[node name="cutting_board" type="Node2D" parent="map/table/utilities" unique_id=1206661236]
+[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer3" unique_id=1660147995]
+offset_left = 569.0
+offset_top = 136.0
+offset_right = 590.0
+offset_bottom = 153.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ssvqc")
+
+[node name="hover" type="Panel" parent="map/table/utilities/fryers/fryer3" unique_id=267211751 groups=["hover_polygon"]]
 visible = false
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_osiit")
+
+[node name="cutting_board" type="Node2D" parent="map/table/utilities" unique_id=1206661236]
 position = Vector2(-73, 0)
 
 [node name="Panel2" type="Panel" parent="map/table/utilities/cutting_board" unique_id=544258953]
@@ -3126,6 +3217,16 @@ rotation = 6.2831855
 scale = Vector2(1, -1)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_5newe")
+
+[node name="hover" type="Panel" parent="map/table/utilities/cutting_board" unique_id=1088853411 groups=["hover_polygon"]]
+offset_left = 173.0
+offset_top = 137.0
+offset_right = 264.0
+offset_bottom = 197.405
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bqsge")
 
 [node name="Panel4" type="Panel" parent="map/table/utilities/cutting_board" unique_id=1692174141]
 offset_left = 184.0
@@ -3157,7 +3258,6 @@ shape = SubResource("ConvexPolygonShape2D_iywne")
 position = Vector2(189, -8)
 
 [node name="packing_board" type="Node2D" parent="map/table/utilities" unique_id=218146988]
-visible = false
 position = Vector2(-175, 0)
 
 [node name="Panel2" type="Panel" parent="map/table/utilities/packing_board" unique_id=1399105596]
@@ -3169,6 +3269,16 @@ rotation = 6.2831855
 scale = Vector2(1, -1)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bhx41")
+
+[node name="hover" type="Panel" parent="map/table/utilities/packing_board" unique_id=1795500748 groups=["hover_polygon"]]
+offset_left = 396.0
+offset_top = 145.0
+offset_right = 487.0
+offset_bottom = 209.24344
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_k2jov")
 
 [node name="packing_board" type="Area2D" parent="map/table/utilities/packing_board" unique_id=2147374158]
 
@@ -3193,6 +3303,14 @@ offset_bottom = 144.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ir15t")
 
+[node name="hover" type="Panel" parent="map/table/utilities/plates/plate0" unique_id=750986155 groups=["hover_polygon"]]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
 [node name="plate0" type="Area2D" parent="map/table/utilities/plates/plate0" unique_id=376648156]
 position = Vector2(448, 2)
 
@@ -3204,7 +3322,6 @@ shape = SubResource("CapsuleShape2D_ncv88")
 [node name="items" type="Node2D" parent="map/table/utilities/plates/plate0" unique_id=1005732374]
 
 [node name="plate1" type="Node2D" parent="map/table/utilities/plates" unique_id=1471324272]
-visible = false
 position = Vector2(-428, -53)
 
 [node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate1" unique_id=405559702]
@@ -3225,8 +3342,15 @@ shape = SubResource("CapsuleShape2D_ncv88")
 
 [node name="items" type="Node2D" parent="map/table/utilities/plates/plate1" unique_id=1158751002]
 
+[node name="hover" type="Panel" parent="map/table/utilities/plates/plate1" unique_id=2123235354 groups=["hover_polygon"]]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
 [node name="plate2" type="Node2D" parent="map/table/utilities/plates" unique_id=755839579]
-visible = false
 position = Vector2(-372, 1)
 
 [node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate2" unique_id=311792914]
@@ -3247,8 +3371,15 @@ shape = SubResource("CapsuleShape2D_ncv88")
 
 [node name="items" type="Node2D" parent="map/table/utilities/plates/plate2" unique_id=1677507435]
 
+[node name="hover" type="Panel" parent="map/table/utilities/plates/plate2" unique_id=1335588712 groups=["hover_polygon"]]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
 [node name="plate3" type="Node2D" parent="map/table/utilities/plates" unique_id=805557768]
-visible = false
 position = Vector2(-356, -53)
 
 [node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate3" unique_id=1057411228]
@@ -3269,6 +3400,14 @@ shape = SubResource("CapsuleShape2D_ncv88")
 
 [node name="items" type="Node2D" parent="map/table/utilities/plates/plate3" unique_id=245599481]
 
+[node name="hover" type="Panel" parent="map/table/utilities/plates/plate3" unique_id=1653807444 groups=["hover_polygon"]]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
 [node name="basket" type="Node2D" parent="map/table" unique_id=2071571903]
 position = Vector2(-3, 2)
 
@@ -3287,6 +3426,14 @@ offset_right = 616.0
 offset_bottom = 287.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_trtic")
+
+[node name="hover" type="Panel" parent="map/table/basket" unique_id=965552746 groups=["hover_polygon"]]
+offset_left = 544.0
+offset_top = 255.0
+offset_right = 616.0
+offset_bottom = 353.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wvj0x")
 
 [node name="basket_area" type="Area2D" parent="map/table/basket" unique_id=1202598588]
 
@@ -8072,6 +8219,11 @@ offset_bottom = 233.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 
+[node name="hover" type="Polygon2D" parent="map2/table/utilities/coffee_machine" unique_id=1135849404 groups=["hover_polygon"]]
+visible = false
+color = Color(0, 0, 0, 0.1764706)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
 [node name="shake_machine" type="Node2D" parent="map2/table/utilities" unique_id=2006073314]
 position = Vector2(690, -166)
 
@@ -8207,6 +8359,11 @@ offset_right = -445.0
 offset_bottom = 233.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
+
+[node name="hover" type="Polygon2D" parent="map2/table/utilities/shake_machine" unique_id=289179841 groups=["hover_polygon"]]
+visible = false
+color = Color(0, 0, 0, 0.1764706)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
 
 [node name="soda_machine" type="Node2D" parent="map2/table/utilities" unique_id=826929325]
 position = Vector2(573, -166)
@@ -8371,6 +8528,11 @@ offset_bottom = 233.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 
+[node name="hover" type="Polygon2D" parent="map2/table/utilities/soda_machine" unique_id=1302049626 groups=["hover_polygon"]]
+visible = false
+color = Color(0, 0, 0, 0.1764706)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
 [node name="juice_machine" type="Node2D" parent="map2/table/utilities" unique_id=1283256602]
 position = Vector2(453, -166)
 
@@ -8506,6 +8668,11 @@ offset_right = -445.0
 offset_bottom = 233.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
+
+[node name="hover" type="Polygon2D" parent="map2/table/utilities/juice_machine" unique_id=2032157151 groups=["hover_polygon"]]
+visible = false
+color = Color(0, 0, 0, 0.1764706)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
 
 [node name="basket" type="Node2D" parent="map2/table" unique_id=1394784682]
 position = Vector2(-3, 2)
@@ -9073,7 +9240,8 @@ position = Vector2(46.125004, 54.875004)
 scale = Vector2(0.13720705, 0.13720705)
 texture = ExtResource("6_p57ef")
 
-[node name="closed" type="Control" parent="CanvasLayer" unique_id=894665426]
+[node name="closed" type="Control" parent="CanvasLayer" unique_id=894665426 groups=["init_show"]]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 pivot_offset = Vector2(128, -117)
@@ -9111,7 +9279,8 @@ rotation = -0.4300428
 scale = Vector2(0.23461343, 0.23461343)
 texture = ExtResource("9_0tnpc")
 
-[node name="cook_menu" type="Control" parent="CanvasLayer" unique_id=152757985]
+[node name="cook_menu" type="Control" parent="CanvasLayer" unique_id=152757985 groups=["init_show"]]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0

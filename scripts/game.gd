@@ -116,7 +116,6 @@ func hover_area_group_mini() -> void:
 			if not area.mouse_exited.is_connected(on_exit):
 				area.mouse_exited.connect(on_exit)
 
-
 func _get_outer_containers() -> Array[Node]:
 	var result: Array[Node] = []
 	for area_node in get_tree().get_nodes_in_group("hover_area_mini"):
@@ -131,7 +130,6 @@ func _get_outer_containers() -> Array[Node]:
 			current = current.get_parent()
 	return result
 
-
 func _get_group_areas_under(root: Node, group_name: String) -> Array[Area2D]:
 	var areas: Array[Area2D] = []
 	for area_node in get_tree().get_nodes_in_group(group_name):
@@ -139,8 +137,6 @@ func _get_group_areas_under(root: Node, group_name: String) -> Array[Area2D]:
 		if area != null and root.is_ancestor_of(area):
 			areas.append(area)
 	return areas
-
-
 
 func _find_enclosing_container(node: Node) -> Node:
 	var current := node.get_parent()
@@ -151,6 +147,24 @@ func _find_enclosing_container(node: Node) -> Node:
 		current = current.get_parent()
 	return null
 
+func hover_utilities():
+	for hover in get_tree().get_nodes_in_group("hover_polygon"):
+		for child in hover.get_parent().get_children():
+			if child is Area2D:
+				print(child)
+				
+				if hover is Polygon2D: hover.color = Color("#0000002d")
+				hover.visible = 0
+				
+				child.mouse_entered.connect(func():
+					hover.visible = 1
+				)
+				child.mouse_exited.connect(func():
+					hover.visible = 0
+				)
+				
+				
+				break
 
 
 func _ready() -> void:
@@ -170,6 +184,7 @@ func _ready() -> void:
 	get_tree().call_group("init_hide", "hide")
 	hover_area_group()
 	hover_area_group_mini()
+	hover_utilities()
 	
 	open_container($map2/table/utilities/containers_covers/container5)
 	open_container($map2/table/utilities/containers_covers/container6)

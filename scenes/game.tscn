@@ -10247,6 +10247,7 @@ theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
 text = "Ingredients"
 
 [node name="utilities" type="Button" parent="CanvasLayer/upgrade_menu/menu1" unique_id=1721033423]
+visible = false
 offset_left = 559.0
 offset_top = 346.0
 offset_right = 720.0

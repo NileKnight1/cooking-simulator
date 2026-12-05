@@ -519,8 +519,8 @@ var max_burger_layers = 3
 
 var burger_menu = [
 	"meat2",
-	"lettuce",
-	"cheese",
+	#"lettuce",
+	#"cheese",
 ]
 
 var menu = [
@@ -530,10 +530,10 @@ var menu = [
 ]
 
 var drinks = [
-	"coffee",
-	"shake",
-	"soda",
-	"juice",
+	#"coffee",
+	#"shake",
+	#"soda",
+	#"juice",
 ]
 
 
@@ -580,7 +580,7 @@ func customer_appear():
 	customer_case[temp] = 1
 	var temp3
 	
-	if randi_range(0,1):
+	if randi_range(0,1) && drinks.size():
 	#if 1:
 		temp3 = drinks[randi_range(0, drinks.size()-1)]
 		print([temp3])
@@ -1129,16 +1129,16 @@ func _put_plate(n):
 	#
 
 
-func _on_lettuce_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_lettuce_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("lettuce", 1)
 func _on_cheese_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("cheese", 1)
-func _on_bread_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_bread_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("bread", 1)
-func _on_meat_container_area_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_meat_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("meat1", 1)
 

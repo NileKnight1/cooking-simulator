@@ -32,9 +32,9 @@ A game made with godot.
 	- Introducing a new whole section.
 	- The new sections contains 12 ingredients for 4 machines: Coffee, Shakes, Soda, Juice machines
 	- Some ingredients are usable through more than machine, some are special for one machine.
-	###### Current State:
+#### Version 14.47-12.5-26
+	- Replacing old text-menu way of buying utilities by a new interactive way!
+	Current State:
 		- You can now fully sell drinks!
 		- Double/Triple upgrades are purchasable but not effectable (already unlocked), will be fixed soon.
 		- Customers ordering not-unlocked orders will be fixed soon. 
-#### Version 14.47-12.5-26
-	- Replacing old text-menu way of buying utilities by a new interactive way!

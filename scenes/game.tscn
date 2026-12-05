@@ -144,18 +144,12 @@ corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
-size = Vector2(154, 159)
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gee14"]
 bg_color = Color(0.6343545, 0.20984882, 0.5197683, 1)
 corner_radius_top_left = 25
 corner_radius_top_right = 25
 corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
-size = Vector2(156, 158)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rysoc"]
 bg_color = Color(0.69803923, 0.9607843, 0.32156864, 1)
@@ -166,6 +160,82 @@ border_width_right = 1
 border_width_bottom = 1
 border_color = Color(0.4075613, 0.58082193, 0.14163226, 1)
 corner_radius_bottom_left = 11
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
+size = Vector2(77, 73.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kice"]
+size = Vector2(75.25, 74.125)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vaoao"]
+bg_color = Color(0.20392157, 0.09803922, 0.011764706, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hdxto"]
+bg_color = Color(0.119389705, 0.06353179, 2.4065375e-08, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0jan"]
+bg_color = Color(0.49, 0, 0, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uh8v6"]
+bg_color = Color(0.16924527, 0.1692453, 0.16924521, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncv88"]
+bg_color = Color(0.8150032, 0.00012807593, 6.9308284e-05, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fd0d"]
+bg_color = Color(0.9999861, 0.90015984, 0.88310415, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mjh4"]
+bg_color = Color(1, 0.9019608, 0.88235295, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iywne"]
+size = Vector2(154, 159)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ca42v"]
 bg_color = Color(1, 0.85400003, 0.26999998, 1)
@@ -260,67 +330,6 @@ height = 64.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g33qm"]
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(0.5, 0)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0jan"]
-bg_color = Color(0.49, 0, 0, 1)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uh8v6"]
-bg_color = Color(0.16924527, 0.1692453, 0.16924521, 1)
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-corner_radius_bottom_right = 5
-corner_radius_bottom_left = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncv88"]
-bg_color = Color(0.8150032, 0.00012807593, 6.9308284e-05, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fd0d"]
-bg_color = Color(0.9999861, 0.90015984, 0.88310415, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mjh4"]
-bg_color = Color(1, 0.9019608, 0.88235295, 1)
-border_width_left = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 15
-corner_radius_top_right = 15
-corner_radius_bottom_right = 15
-corner_radius_bottom_left = 15
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 bg_color = Color(0.016438399, 0.0459783, 0.08098947, 1)
@@ -1146,11 +1155,8 @@ bg_color = Color(0.7399973, 0.50968647, 0.07642933, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o8ni1"]
 bg_color = Color(0.13692191, 0.058086, 0.0015105294, 1)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_264po"]
-size = Vector2(78, 78)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_1kice"]
-size = Vector2(78, 78)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lbhrr"]
+size = Vector2(156, 158)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vgxg3"]
 bg_color = Color(0.8147181, 0.14526612, 0.39324215, 1)
@@ -2074,6 +2080,476 @@ offset_right = 529.0
 offset_bottom = 328.0
 theme_override_constants/separation = 7
 
+[node name="conatiner1" type="Panel" parent="map/table/utilities/containers" unique_id=488688101]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_u5sy4")
+
+[node name="container" type="HFlowContainer" parent="map/table/utilities/containers/conatiner1" unique_id=485147222]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="bread" type="Control" parent="map/table/utilities/containers/conatiner1/container" unique_id=1655975761]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/container/bread" unique_id=948103675]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 25.0
+offset_right = 60.0
+offset_bottom = 53.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_dinhu")
+
+[node name="meat" type="Control" parent="map/table/utilities/containers/conatiner1/container" unique_id=1587242552]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/container/meat" unique_id=174161703]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 26.0
+offset_right = 55.75
+offset_bottom = 53.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
+
+[node name="lettuce" type="Control" parent="map/table/utilities/containers/conatiner1/container" unique_id=33056268]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/container/lettuce" unique_id=360555936]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 24.0
+offset_right = 57.14287
+offset_bottom = 50.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
+
+[node name="cheese" type="Control" parent="map/table/utilities/containers/conatiner1/container" unique_id=1780337518]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="labels" type="Node2D" parent="map/table/utilities/containers/conatiner1" unique_id=1936334406]
+
+[node name="Label" type="Label" parent="map/table/utilities/containers/conatiner1/labels" unique_id=1529159770]
+offset_left = -39.0
+offset_top = 51.0
+offset_right = 119.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 19
+text = "Bread"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="map/table/utilities/containers/conatiner1/labels" unique_id=1810212488]
+offset_left = 41.0
+offset_top = 51.0
+offset_right = 199.0
+offset_bottom = 88.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 19
+text = "Meat"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="map/table/utilities/containers/conatiner1/labels" unique_id=272337714]
+offset_left = -39.0
+offset_top = 130.0
+offset_right = 119.0
+offset_bottom = 167.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 19
+text = "Lettuce"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="map/table/utilities/containers/conatiner1/labels" unique_id=247997892]
+offset_left = 42.0
+offset_top = 130.0
+offset_right = 200.0
+offset_bottom = 167.0
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 19
+text = "Cheese"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="bread_container" type="Area2D" parent="map/table/utilities/containers/conatiner1" unique_id=1711701569 groups=["hover_area_mini", "init_show"]]
+position = Vector2(54, 36)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/containers/conatiner1/bread_container" unique_id=1550517500]
+position = Vector2(-15, 3)
+shape = SubResource("RectangleShape2D_264po")
+
+[node name="meat_container" type="Area2D" parent="map/table/utilities/containers/conatiner1" unique_id=165137492 groups=["hover_area_mini", "init_show"]]
+position = Vector2(54, 36)
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map/table/utilities/containers/conatiner1/meat_container" unique_id=843898797]
+position = Vector2(66, 3)
+shape = SubResource("RectangleShape2D_1kice")
+
+[node name="lettuce_container" type="Area2D" parent="map/table/utilities/containers/conatiner1" unique_id=540921476 groups=["hover_area_mini", "init_show"]]
+position = Vector2(54, 36)
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map/table/utilities/containers/conatiner1/lettuce_container" unique_id=38433180]
+position = Vector2(-15, 83.75)
+shape = SubResource("RectangleShape2D_264po")
+
+[node name="cheese_container" type="Area2D" parent="map/table/utilities/containers/conatiner1" unique_id=622388863 groups=["hover_area_mini", "init_show"]]
+position = Vector2(54, 36)
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="map/table/utilities/containers/conatiner1/cheese_container" unique_id=172345100]
+position = Vector2(66.625, 83.0625)
+shape = SubResource("RectangleShape2D_1kice")
+
+[node name="locked" type="HFlowContainer" parent="map/table/utilities/containers/conatiner1" unique_id=1174829788]
+visible = false
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="item1" type="Control" parent="map/table/utilities/containers/conatiner1/locked" unique_id=932301433]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1" unique_id=1519307559]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1" unique_id=1947968074]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map/table/utilities/containers/conatiner1/locked/item1" unique_id=1616145265]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=236350961]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=2024247178]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=2029156881]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=629632890]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=512193998]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item1/lock" unique_id=843436002]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item2" type="Control" parent="map/table/utilities/containers/conatiner1/locked" unique_id=340882004]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2" unique_id=438144857]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2" unique_id=1679150728]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map/table/utilities/containers/conatiner1/locked/item2" unique_id=1437087837]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=2092891468]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=746625266]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=1698192404]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=1803235259]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=977222081]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item2/lock" unique_id=640443646]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item3" type="Control" parent="map/table/utilities/containers/conatiner1/locked" unique_id=1366781081]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3" unique_id=1183845328]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3" unique_id=1620711160]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map/table/utilities/containers/conatiner1/locked/item3" unique_id=320406204]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=1535068043]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=565114953]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=1609049973]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=1605048649]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=1827012807]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item3/lock" unique_id=1752863110]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item4" type="Control" parent="map/table/utilities/containers/conatiner1/locked" unique_id=638328001]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4" unique_id=1426461000]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4" unique_id=1640263154]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map/table/utilities/containers/conatiner1/locked/item4" unique_id=1953314971]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=405005150]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=278162144]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=376412991]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=1249912351]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=208926046]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/containers/conatiner1/locked/item4/lock" unique_id=723771220]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="bread" type="Panel" parent="map/table/utilities/containers" unique_id=364807887 groups=["hover_area"]]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -2134,13 +2610,6 @@ offset_bottom = 122.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_gee14")
 
-[node name="meat_container_area" type="Area2D" parent="map/table/utilities/containers/meat" unique_id=2090102954]
-position = Vector2(50, 10)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/containers/meat/meat_container_area" unique_id=508309987]
-position = Vector2(29, 70)
-shape = SubResource("RectangleShape2D_lbhrr")
-
 [node name="lettuce" type="Panel" parent="map/table/utilities/containers" unique_id=1255631351 groups=["hover_area"]]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -2167,14 +2636,6 @@ offset_bottom = 111.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rysoc")
 
-[node name="lettuce_container" type="Area2D" parent="map/table/utilities/containers/lettuce" unique_id=1113135019]
-position = Vector2(534, -24)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/containers/lettuce/lettuce_container" unique_id=339468706]
-visible = false
-position = Vector2(-454, 104)
-shape = SubResource("RectangleShape2D_iywne")
-
 [node name="cheese" type="Panel" parent="map/table/utilities/containers" unique_id=44474222 groups=["hover_area"]]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -2194,19 +2655,12 @@ vertical_alignment = 1
 
 [node name="Panel" type="Panel" parent="map/table/utilities/containers/cheese" unique_id=1871961362]
 layout_mode = 0
-offset_left = 52.142883
-offset_top = 71.0
-offset_right = 109.285706
-offset_bottom = 111.0
+offset_left = -566.0
+offset_top = 106.0
+offset_right = -526.0
+offset_bottom = 134.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_ca42v")
-
-[node name="cheese_container2" type="Area2D" parent="map/table/utilities/containers/cheese" unique_id=947438151]
-position = Vector2(347, 48)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/containers/cheese/cheese_container2" unique_id=866941646]
-position = Vector2(-267, 32)
-shape = SubResource("RectangleShape2D_iywne")
 
 [node name="packets" type="Panel" parent="map/table/utilities/containers" unique_id=508486484 groups=["hover_area"]]
 layout_mode = 2
@@ -2329,6 +2783,7 @@ position = Vector2(275, 105)
 shape = SubResource("RectangleShape2D_u5sy4")
 
 [node name="potato" type="Panel" parent="map/table/utilities/containers" unique_id=1733152271 groups=["hover_area"]]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 2
@@ -2361,7 +2816,8 @@ position = Vector2(54, 36)
 position = Vector2(26, 44)
 shape = SubResource("RectangleShape2D_p57ef")
 
-[node name="containers_covers" type="Node2D" parent="map/table/utilities" unique_id=1815900199]
+[node name="containers_covers" type="Node2D" parent="map/table/utilities" unique_id=1815900199 groups=["init_show"]]
+visible = false
 
 [node name="bread" type="Node2D" parent="map/table/utilities/containers_covers" unique_id=2064481711]
 position = Vector2(-335, 0)
@@ -4552,7 +5008,8 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_wvj0x")
 position = Vector2(580, 305)
 shape = SubResource("CapsuleShape2D_vlew8")
 
-[node name="main_menu" type="Node2D" parent="map/table" unique_id=1108796322]
+[node name="main_menu" type="Node2D" parent="map/table" unique_id=1108796322 groups=["init_show"]]
+visible = false
 
 [node name="containers" type="HBoxContainer" parent="map/table/main_menu" unique_id=1740716393]
 offset_left = -631.0
@@ -7947,7 +8404,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="orange_container" type="Area2D" parent="map2/table/utilities/containers/conatiner6" unique_id=1509449299 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner6/orange_container" unique_id=1366005331]
@@ -7955,7 +8411,6 @@ position = Vector2(-15, 3)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="strawberry_container" type="Area2D" parent="map2/table/utilities/containers/conatiner6" unique_id=225445223 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner6/strawberry_container" unique_id=272361696]
@@ -7966,16 +8421,346 @@ shape = SubResource("RectangleShape2D_1kice")
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner6/mango_container" unique_id=1571570079]
-position = Vector2(-15, 83)
+position = Vector2(-15, 83.75)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="ice_contianer" type="Area2D" parent="map2/table/utilities/containers/conatiner6" unique_id=174593076 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner6/ice_contianer" unique_id=795322724]
-position = Vector2(66, 83)
+position = Vector2(66.625, 83.0625)
 shape = SubResource("RectangleShape2D_1kice")
+
+[node name="locked" type="HFlowContainer" parent="map2/table/utilities/containers/conatiner6" unique_id=1044634918]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="item1" type="Control" parent="map2/table/utilities/containers/conatiner6/locked" unique_id=2009074780]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1" unique_id=1755542020]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1" unique_id=1445288017]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner6/locked/item1" unique_id=577754163]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=268940352]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=1803708446]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=2036333508]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=580909365]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=11561601]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item1/lock" unique_id=710202439]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item2" type="Control" parent="map2/table/utilities/containers/conatiner6/locked" unique_id=1035501021]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2" unique_id=1588685628]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2" unique_id=2140073342]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner6/locked/item2" unique_id=1058480497]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=893022016]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=340341814]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=428718870]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=1231662430]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=2027782867]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item2/lock" unique_id=1647791722]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item3" type="Control" parent="map2/table/utilities/containers/conatiner6/locked" unique_id=524910431]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3" unique_id=1753399494]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3" unique_id=674760315]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner6/locked/item3" unique_id=720318159]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=1003188592]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=833389512]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=1849928167]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=573477648]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=378543783]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item3/lock" unique_id=1411407347]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item4" type="Control" parent="map2/table/utilities/containers/conatiner6/locked" unique_id=487413313]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4" unique_id=1690755326]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4" unique_id=2045905565]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner6/locked/item4" unique_id=257089585]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=2060092480]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=64360355]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=1203603721]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=888529089]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=2097839406]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner6/locked/item4/lock" unique_id=720036474]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="conatiner8" type="Panel" parent="map2/table/utilities/containers" unique_id=1790217956]
 layout_mode = 2
@@ -8206,7 +8991,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="syrup_vanilla_container" type="Area2D" parent="map2/table/utilities/containers/conatiner8" unique_id=537168866 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner8/syrup_vanilla_container" unique_id=2087044510]
@@ -8214,27 +8998,356 @@ position = Vector2(-15, 3)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="syrup_choco_container" type="Area2D" parent="map2/table/utilities/containers/conatiner8" unique_id=2040548448 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner8/syrup_choco_container" unique_id=1053701137]
-position = Vector2(66, 3)
+position = Vector2(66.5, 3)
 shape = SubResource("RectangleShape2D_1kice")
 
 [node name="syrup_cola_container" type="Area2D" parent="map2/table/utilities/containers/conatiner8" unique_id=556533921 groups=["hover_area_mini", "init_show"]]
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner8/syrup_cola_container" unique_id=1841138023]
-position = Vector2(-15, 83)
+position = Vector2(-15, 83.5)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="ice_cream_container" type="Area2D" parent="map2/table/utilities/containers/conatiner8" unique_id=1809733464 groups=["hover_area_mini", "init_show"]]
-visible = false
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner8/ice_cream_container" unique_id=597416566]
-position = Vector2(66, 83)
+position = Vector2(66.25, 84.125)
 shape = SubResource("RectangleShape2D_1kice")
+
+[node name="locked" type="HFlowContainer" parent="map2/table/utilities/containers/conatiner8" unique_id=260623937]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="item1" type="Control" parent="map2/table/utilities/containers/conatiner8/locked" unique_id=2088739474]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1" unique_id=686468274]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1" unique_id=1611952972]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner8/locked/item1" unique_id=1418272153]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=106997014]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=32323199]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=482174140]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=297887716]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=659320604]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item1/lock" unique_id=665188768]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item2" type="Control" parent="map2/table/utilities/containers/conatiner8/locked" unique_id=48116004]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2" unique_id=633437840]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2" unique_id=507424822]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner8/locked/item2" unique_id=1483674632]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=1833817387]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=1128380899]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=640747511]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=1170217239]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=1336166696]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item2/lock" unique_id=1678924971]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item3" type="Control" parent="map2/table/utilities/containers/conatiner8/locked" unique_id=1912937127]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3" unique_id=581018411]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3" unique_id=144703911]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner8/locked/item3" unique_id=1261370564]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=1898472995]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=1886396284]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=856828144]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=41376518]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=1948912365]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item3/lock" unique_id=1591108829]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item4" type="Control" parent="map2/table/utilities/containers/conatiner8/locked" unique_id=270255080]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4" unique_id=1045466878]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4" unique_id=177763735]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner8/locked/item4" unique_id=5100331]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=1040332850]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=953175385]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=1782345015]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=784647389]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=1103202006]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner8/locked/item4/lock" unique_id=545963432]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="conatiner7" type="Panel" parent="map2/table/utilities/containers" unique_id=1050463382]
 layout_mode = 2
@@ -8508,22 +9621,353 @@ shape = SubResource("RectangleShape2D_264po")
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner7/coffee_cup_container" unique_id=2037549787]
-position = Vector2(66, 3)
+position = Vector2(67, 3)
 shape = SubResource("RectangleShape2D_1kice")
 
 [node name="milk_container" type="Area2D" parent="map2/table/utilities/containers/conatiner7" unique_id=1883304192 groups=["hover_area_mini"]]
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D3" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner7/milk_container" unique_id=1845555956]
-position = Vector2(-15, 83)
+position = Vector2(-14.5, 84)
 shape = SubResource("RectangleShape2D_264po")
 
 [node name="beans_container" type="Area2D" parent="map2/table/utilities/containers/conatiner7" unique_id=59885866 groups=["hover_area_mini"]]
 position = Vector2(54, 36)
 
 [node name="CollisionShape2D4" type="CollisionShape2D" parent="map2/table/utilities/containers/conatiner7/beans_container" unique_id=1498060814]
-position = Vector2(66, 83)
+position = Vector2(67, 84.75)
 shape = SubResource("RectangleShape2D_1kice")
+
+[node name="locked" type="HFlowContainer" parent="map2/table/utilities/containers/conatiner7" unique_id=81025637]
+custom_minimum_size = Vector2(160, 160)
+layout_mode = 0
+offset_right = 160.0
+offset_bottom = 160.0
+mouse_filter = 2
+
+[node name="item1" type="Control" parent="map2/table/utilities/containers/conatiner7/locked" unique_id=1112149886]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1" unique_id=306988526]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1" unique_id=2021061340]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner7/locked/item1" unique_id=1322031737]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=1454032133]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=246017268]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=317050819]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=2021225839]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=742756701]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item1/lock" unique_id=1174996802]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item2" type="Control" parent="map2/table/utilities/containers/conatiner7/locked" unique_id=1486690595]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2" unique_id=1549710278]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2" unique_id=1420433543]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner7/locked/item2" unique_id=2070979708]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=1803910743]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=253246889]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=860759834]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=2135440920]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=511160262]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item2/lock" unique_id=1724181015]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item3" type="Control" parent="map2/table/utilities/containers/conatiner7/locked" unique_id=1230287438]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3" unique_id=1023003586]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3" unique_id=2031434944]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner7/locked/item3" unique_id=1227018069]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=343393428]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=909969428]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=302725826]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=1132001571]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=446299095]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item3/lock" unique_id=669793738]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="item4" type="Control" parent="map2/table/utilities/containers/conatiner7/locked" unique_id=761403521]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Panel8" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4" unique_id=434138007]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 81.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_vaoao")
+
+[node name="Panel7" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4" unique_id=1580779104]
+custom_minimum_size = Vector2(78, 78)
+layout_mode = 0
+offset_right = 78.0
+offset_bottom = 78.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hdxto")
+
+[node name="lock" type="Control" parent="map2/table/utilities/containers/conatiner7/locked/item4" unique_id=1017247168]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 35.0
+offset_right = 60.0
+offset_bottom = 75.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=2072433688]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=581313209]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=470300296]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=547345030]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=1069604680]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/containers/conatiner7/locked/item4/lock" unique_id=1698753594]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="containers_covers" type="Node2D" parent="map2/table/utilities" unique_id=1691292666]
 
@@ -11240,11 +12684,12 @@ parameters/looping = true
 [connection signal="input_event" from="map/customers/customer3/cusomter1_area" to="." method="_on_cusomter_3_area_input_event"]
 [connection signal="input_event" from="map/customers/customer4/cusomter1_area" to="." method="_on_cusomter_4_area_input_event"]
 [connection signal="input_event" from="map/customers/customer5/cusomter1_area" to="." method="_on_cusomter_5_area_input_event"]
+[connection signal="input_event" from="map/table/utilities/containers/conatiner1/bread_container" to="." method="_on_bread_container_input_event"]
+[connection signal="input_event" from="map/table/utilities/containers/conatiner1/meat_container" to="." method="_on_meat_container_input_event"]
+[connection signal="input_event" from="map/table/utilities/containers/conatiner1/lettuce_container" to="." method="_on_lettuce_container_input_event"]
+[connection signal="input_event" from="map/table/utilities/containers/conatiner1/cheese_container" to="." method="_on_cheese_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/containers/bread/bread_container_area" to="." method="_on_bread_container_area_input_event"]
 [connection signal="mouse_entered" from="map/table/utilities/containers/bread/bread_container_area" to="." method="_on_bread_container_area_mouse_entered"]
-[connection signal="input_event" from="map/table/utilities/containers/meat/meat_container_area" to="." method="_on_meat_container_area_input_event"]
-[connection signal="input_event" from="map/table/utilities/containers/lettuce/lettuce_container" to="." method="_on_lettuce_container_area_input_event"]
-[connection signal="input_event" from="map/table/utilities/containers/cheese/cheese_container2" to="." method="_on_cheese_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/containers/packets/packets_container2" to="." method="_on_packets_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/containers/chicken/chicken_container2" to="." method="_on_chicken_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/containers/potato/potatoes_container2" to="." method="_on_potatoes_container_input_event"]

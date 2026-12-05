@@ -257,6 +257,71 @@ skew = Vector2(0.5, 0)
 radius = 22.0
 height = 64.0
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g33qm"]
+bg_color = Color(0, 0, 0, 1)
+skew = Vector2(0.5, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_g0jan"]
+bg_color = Color(0.49, 0, 0, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uh8v6"]
+bg_color = Color(0.16924527, 0.1692453, 0.16924521, 1)
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ncv88"]
+bg_color = Color(0.8150032, 0.00012807593, 6.9308284e-05, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1fd0d"]
+bg_color = Color(0.9999861, 0.90015984, 0.88310415, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0mjh4"]
+bg_color = Color(1, 0.9019608, 0.88235295, 1)
+border_width_left = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ssvqc"]
 bg_color = Color(0.016438399, 0.0459783, 0.08098947, 1)
 skew = Vector2(-0.5, 0)
@@ -274,7 +339,11 @@ bg_color = Color(0, 0, 0, 0.1764706)
 skew = Vector2(-0.5, 0)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_u5sy4"]
-points = PackedVector2Array(47.250244, -22.525848, 58.341736, 73.90018, -21.699615, 45.223053, -30.420532, -54.576477, 10.855164, -36.539948)
+points = PackedVector2Array(47.60959, -23.459045, 58.341736, 73.90018, -21.699615, 45.223053, -30.420532, -54.576477, 10.28125, -37.832474)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d1om7"]
+bg_color = Color(0, 0, 0, 0.8784314)
+skew = Vector2(-0.5, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5newe"]
 bg_color = Color(0.8842496, 0.6009115, 0.73867214, 1)
@@ -292,19 +361,27 @@ skew = Vector2(0.295, 0)
 bg_color = Color(0, 0, 0, 1)
 skew = Vector2(0.295, 0)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bkxpl"]
+bg_color = Color(0, 0, 0, 0.8784314)
+skew = Vector2(0.295, 0)
+
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_iywne"]
 points = PackedVector2Array(36, -30.5, 54, 30.5, -37, 30.5, -52, -29.5)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bhx41"]
 bg_color = Color(0.98973805, 0.8408705, 0.73654884, 1)
-skew = Vector2(0.5, 0)
+skew = Vector2(0.295, 0)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k2jov"]
 bg_color = Color(0, 0, 0, 0.1764706)
-skew = Vector2(0.5, 0)
+skew = Vector2(0.295, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y2jf0"]
+bg_color = Color(0, 0, 0, 0.8784314)
+skew = Vector2(0.295, 0)
 
 [sub_resource type="ConvexPolygonShape2D" id="ConvexPolygonShape2D_p57ef"]
-points = PackedVector2Array(56.069214, -1.1147461, -21.373077, -46.980743, -27.258331, 21.2128, 52.416016, 67.2128)
+points = PackedVector2Array(62.26538, 0.1532135, -17.408966, -45.846786, -32.954483, 19.078842, 46.71985, 65.07883)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ir15t"]
 bg_color = Color(0.8, 0.8, 0.792, 1)
@@ -331,6 +408,15 @@ corner_radius_bottom_left = 45
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ncv88"]
 radius = 23.0
 height = 62.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hy75c"]
+bg_color = Color(0, 0, 0, 0.8784314)
+skew = Vector2(0.295, 0)
+border_color = Color(0.9214348, 0.9217454, 0.91452676, 1)
+corner_radius_top_left = 45
+corner_radius_top_right = 45
+corner_radius_bottom_right = 45
+corner_radius_bottom_left = 45
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_trtic"]
 bg_color = Color(0.18000486, 0.18000486, 0.18000486, 1)
@@ -1313,6 +1399,16 @@ corner_radius_top_right = 15
 corner_radius_bottom_right = 15
 corner_radius_bottom_left = 15
 
+[sub_resource type="LabelSettings" id="LabelSettings_vlew8"]
+font = ExtResource("4_lbhrr")
+font_size = 33
+font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o3ulk"]
+font = ExtResource("4_lbhrr")
+font_size = 24
+font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o3ulk"]
 bg_color = Color(0.43060744, 0.120106004, 0.12068192, 1)
 draw_center = false
@@ -1373,16 +1469,6 @@ corner_radius_top_left = 10
 corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
-
-[sub_resource type="LabelSettings" id="LabelSettings_o3ulk"]
-font = ExtResource("4_lbhrr")
-font_size = 24
-font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_vlew8"]
-font = ExtResource("4_lbhrr")
-font_size = 33
-font_color = Color(0.28235295, 0.14117648, 0.023529412, 1)
 
 [sub_resource type="Gradient" id="Gradient_rysoc"]
 offsets = PackedFloat32Array(0)
@@ -2929,10 +3015,10 @@ polygon = PackedVector2Array(-357, 182, -380, 265, -207, 266, -232, 182)
 
 [node name="grill" type="Node2D" parent="map/table/utilities" unique_id=794151912]
 
-[node name="0" type="Node2D" parent="map/table/utilities/grill" unique_id=2121285789]
+[node name="grill0" type="Node2D" parent="map/table/utilities/grill" unique_id=2121285789]
 position = Vector2(-618, 0)
 
-[node name="Panel" type="Panel" parent="map/table/utilities/grill/0" unique_id=2091707042]
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill0" unique_id=2091707042]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -2940,7 +3026,7 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
-[node name="hover" type="Panel" parent="map/table/utilities/grill/0" unique_id=546923049 groups=["hover_polygon"]]
+[node name="hover" type="Panel" parent="map/table/utilities/grill/grill0" unique_id=546923049 groups=["hover_polygon"]]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -2948,19 +3034,98 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
 
-[node name="grill0" type="Area2D" parent="map/table/utilities/grill/0" unique_id=1143789292 groups=["init_show"]]
+[node name="grill0" type="Area2D" parent="map/table/utilities/grill/grill0" unique_id=1143789292 groups=["init_show"]]
 visible = false
 position = Vector2(620, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/0/grill0" unique_id=1187134393]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill0/grill0" unique_id=1187134393]
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
-[node name="1" type="Node2D" parent="map/table/utilities/grill" unique_id=1234236953]
+[node name="buy" type="Area2D" parent="map/table/utilities/grill/grill0" unique_id=580606235 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill0/buy" unique_id=1130083650]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="locked" type="Panel" parent="map/table/utilities/grill/grill0" unique_id=1587666142 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g33qm")
+
+[node name="lock" type="Control" parent="map/table/utilities/grill/grill0" unique_id=2118503756]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=174210468]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=2018320113]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=2003810030]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=384488807]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=530794076]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/grill/grill0/lock" unique_id=1123745352]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="grill1" type="Node2D" parent="map/table/utilities/grill" unique_id=1234236953]
 position = Vector2(-593, -50)
 
-[node name="Panel" type="Panel" parent="map/table/utilities/grill/1" unique_id=520965470]
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill1" unique_id=520965470]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -2968,15 +3133,15 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
-[node name="grill1" type="Area2D" parent="map/table/utilities/grill/1" unique_id=2027455899]
+[node name="grill1" type="Area2D" parent="map/table/utilities/grill/grill1" unique_id=2027455899]
 position = Vector2(620, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/1/grill1" unique_id=949353284]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill1/grill1" unique_id=949353284]
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
-[node name="hover" type="Panel" parent="map/table/utilities/grill/1" unique_id=1199176440 groups=["hover_polygon"]]
+[node name="hover" type="Panel" parent="map/table/utilities/grill/grill1" unique_id=1199176440 groups=["hover_polygon"]]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -2984,10 +3149,89 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
 
-[node name="2" type="Node2D" parent="map/table/utilities/grill" unique_id=515139415]
+[node name="buy" type="Area2D" parent="map/table/utilities/grill/grill1" unique_id=66815437 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill1/buy" unique_id=1936360151]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="locked" type="Panel" parent="map/table/utilities/grill/grill1" unique_id=1723811061 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g33qm")
+
+[node name="lock" type="Control" parent="map/table/utilities/grill/grill1" unique_id=1957876718]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=157039527]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=1314934039]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=849576218]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=1836059236]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=791110211]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/grill/grill1/lock" unique_id=1555137245]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="grill2" type="Node2D" parent="map/table/utilities/grill" unique_id=515139415]
 position = Vector2(-544, 0)
 
-[node name="Panel" type="Panel" parent="map/table/utilities/grill/2" unique_id=1662470172]
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill2" unique_id=1662470172]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -2995,15 +3239,15 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
-[node name="grill2" type="Area2D" parent="map/table/utilities/grill/2" unique_id=810999126]
+[node name="grill2" type="Area2D" parent="map/table/utilities/grill/grill2" unique_id=810999126]
 position = Vector2(620, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/2/grill2" unique_id=1251694977]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill2/grill2" unique_id=1251694977]
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
-[node name="hover" type="Panel" parent="map/table/utilities/grill/2" unique_id=32844744 groups=["hover_polygon"]]
+[node name="hover" type="Panel" parent="map/table/utilities/grill/grill2" unique_id=32844744 groups=["hover_polygon"]]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -3011,10 +3255,89 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
 
-[node name="3" type="Node2D" parent="map/table/utilities/grill" unique_id=803652282]
+[node name="buy" type="Area2D" parent="map/table/utilities/grill/grill2" unique_id=2072622081 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill2/buy" unique_id=1529822345]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="locked" type="Panel" parent="map/table/utilities/grill/grill2" unique_id=1132305778 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g33qm")
+
+[node name="lock" type="Control" parent="map/table/utilities/grill/grill2" unique_id=320543899]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=263298125]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=381571562]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=1767128867]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=1536170776]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=1217925686]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/grill/grill2/lock" unique_id=481210990]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
+[node name="grill3" type="Node2D" parent="map/table/utilities/grill" unique_id=803652282]
 position = Vector2(-519, -50)
 
-[node name="Panel" type="Panel" parent="map/table/utilities/grill/3" unique_id=1567215876]
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill3" unique_id=1567215876]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
@@ -3022,21 +3345,100 @@ offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_p57ef")
 
-[node name="grill3" type="Area2D" parent="map/table/utilities/grill/3" unique_id=2000638070]
+[node name="grill3" type="Area2D" parent="map/table/utilities/grill/grill3" unique_id=2000638070]
 position = Vector2(620, 0)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/3/grill3" unique_id=1578385070]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill3/grill3" unique_id=1578385070]
 position = Vector2(-589, 121)
 rotation = -1.5707964
 shape = SubResource("CapsuleShape2D_bekt7")
 
-[node name="hover" type="Panel" parent="map/table/utilities/grill/3" unique_id=983626480 groups=["hover_polygon"]]
+[node name="hover" type="Panel" parent="map/table/utilities/grill/grill3" unique_id=983626480 groups=["hover_polygon"]]
 offset_left = -3.0
 offset_top = 98.0
 offset_right = 64.0
 offset_bottom = 142.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_6cwij")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/grill/grill3" unique_id=385727712 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/grill/grill3/buy" unique_id=1624948693]
+position = Vector2(-589, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_bekt7")
+
+[node name="locked" type="Panel" parent="map/table/utilities/grill/grill3" unique_id=74129285 groups=["hover_polygon"]]
+offset_left = -3.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 142.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g33qm")
+
+[node name="lock" type="Control" parent="map/table/utilities/grill/grill3" unique_id=827571657]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=1092187637]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=49905950]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=498721751]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=462399332]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=1133437930]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/grill/grill3/lock" unique_id=451841914]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="fryers" type="Node2D" parent="map/table/utilities" unique_id=1014319309]
 
@@ -3095,6 +3497,84 @@ shape = SubResource("ConvexPolygonShape2D_u5sy4")
 position = Vector2(653.00006, 24.999985)
 rotation = 1.2418357
 
+[node name="locked" type="Panel" parent="map/table/utilities/fryers/fryer" unique_id=863627294]
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d1om7")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/fryers/fryer" unique_id=183990111 groups=["buy_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/fryers/fryer/buy" unique_id=852550343]
+position = Vector2(537, 90.000015)
+rotation = -0.3675562
+shape = SubResource("ConvexPolygonShape2D_u5sy4")
+
+[node name="lock" type="Control" parent="map/table/utilities/fryers/fryer" unique_id=1500253649]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 530.0
+offset_top = 85.0
+offset_right = 570.0
+offset_bottom = 125.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=1353244789]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=1717482291]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=173762709]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=1558301504]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=215007332]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/fryers/fryer/lock" unique_id=2044150233]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="fryer2" type="Node2D" parent="map/table/utilities/fryers" unique_id=392975265]
 position = Vector2(-94, 0)
 
@@ -3149,6 +3629,84 @@ offset_right = 596.0
 offset_bottom = 140.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_osiit")
+
+[node name="locked" type="Panel" parent="map/table/utilities/fryers/fryer2" unique_id=504591538]
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d1om7")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/fryers/fryer2" unique_id=1310246481 groups=["buy_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/fryers/fryer2/buy" unique_id=1752054386]
+position = Vector2(537, 90.000015)
+rotation = -0.3675562
+shape = SubResource("ConvexPolygonShape2D_u5sy4")
+
+[node name="lock" type="Control" parent="map/table/utilities/fryers/fryer2" unique_id=350952649]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 530.0
+offset_top = 85.0
+offset_right = 570.0
+offset_bottom = 125.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=1436510065]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=1956829025]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=1843068702]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=1263303869]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=202098757]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/fryers/fryer2/lock" unique_id=440640404]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="fryer3" type="Node2D" parent="map/table/utilities/fryers" unique_id=1770370944]
 position = Vector2(-190, 0)
@@ -3205,6 +3763,84 @@ offset_bottom = 140.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_osiit")
 
+[node name="locked" type="Panel" parent="map/table/utilities/fryers/fryer3" unique_id=1787483715]
+offset_left = 509.0
+offset_top = 50.0
+offset_right = 596.0
+offset_bottom = 140.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_d1om7")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/fryers/fryer3" unique_id=374661941 groups=["buy_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/fryers/fryer3/buy" unique_id=379616515]
+position = Vector2(537, 90.000015)
+rotation = -0.3675562
+shape = SubResource("ConvexPolygonShape2D_u5sy4")
+
+[node name="lock" type="Control" parent="map/table/utilities/fryers/fryer3" unique_id=162505710]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 530.0
+offset_top = 85.0
+offset_right = 570.0
+offset_bottom = 125.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=156013496]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=1985197975]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=1980735128]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=591895911]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=1821799772]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/fryers/fryer3/lock" unique_id=609866331]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="cutting_board" type="Node2D" parent="map/table/utilities" unique_id=1206661236]
 position = Vector2(-73, 0)
 
@@ -3248,17 +3884,96 @@ scale = Vector2(1, -1)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bt5mj")
 
+[node name="locked" type="Panel" parent="map/table/utilities/cutting_board" unique_id=1192062110]
+offset_left = 173.0
+offset_top = 137.0
+offset_right = 264.0
+offset_bottom = 197.405
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bkxpl")
+
 [node name="cutting_board" type="Area2D" parent="map/table/utilities/cutting_board" unique_id=1144695332]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/cutting_board/cutting_board" unique_id=928133535]
 position = Vector2(219, 106.5)
 shape = SubResource("ConvexPolygonShape2D_iywne")
 
+[node name="buy" type="Area2D" parent="map/table/utilities/cutting_board" unique_id=186913637 groups=["buy_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/cutting_board/buy" unique_id=1608682737]
+position = Vector2(219, 106.5)
+shape = SubResource("ConvexPolygonShape2D_iywne")
+
 [node name="items" type="Node2D" parent="map/table/utilities/cutting_board" unique_id=1701124484]
 position = Vector2(189, -8)
 
+[node name="lock" type="Control" parent="map/table/utilities/cutting_board" unique_id=288969559]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 198.0
+offset_top = 96.0
+offset_right = 238.0
+offset_bottom = 136.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=1481934739]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=51036118]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=451064104]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=44274437]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=412477087]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/cutting_board/lock" unique_id=1230665390]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="packing_board" type="Node2D" parent="map/table/utilities" unique_id=218146988]
-position = Vector2(-175, 0)
+position = Vector2(-189, -7)
 
 [node name="Panel2" type="Panel" parent="map/table/utilities/packing_board" unique_id=1399105596]
 offset_left = 396.0
@@ -3280,6 +3995,16 @@ scale = Vector2(1, -1)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_k2jov")
 
+[node name="locked" type="Panel" parent="map/table/utilities/packing_board" unique_id=293248011]
+offset_left = 396.0
+offset_top = 145.0
+offset_right = 487.0
+offset_bottom = 209.24344
+rotation = 6.2831855
+scale = Vector2(1, -1)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_y2jf0")
+
 [node name="packing_board" type="Area2D" parent="map/table/utilities/packing_board" unique_id=2147374158]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/packing_board/packing_board" unique_id=854250624]
@@ -3287,8 +4012,78 @@ position = Vector2(424, 112.00001)
 rotation = -0.5235988
 shape = SubResource("ConvexPolygonShape2D_p57ef")
 
+[node name="buy" type="Area2D" parent="map/table/utilities/packing_board" unique_id=1889780929 groups=["buy_area"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/packing_board/buy" unique_id=1403991872]
+position = Vector2(424, 112.00001)
+rotation = -0.5235988
+shape = SubResource("ConvexPolygonShape2D_p57ef")
+
 [node name="items" type="Node2D" parent="map/table/utilities/packing_board" unique_id=1085744023]
 position = Vector2(410, -9)
+
+[node name="lock" type="Control" parent="map/table/utilities/packing_board" unique_id=100703573]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 422.0
+offset_top = 105.0
+offset_right = 462.0
+offset_bottom = 145.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=1174973963]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=91509827]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=338375967]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=741927971]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=1882798840]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/packing_board/lock" unique_id=1233840411]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="plates" type="Node2D" parent="map/table/utilities" unique_id=1069025668]
 
@@ -3321,6 +4116,85 @@ shape = SubResource("CapsuleShape2D_ncv88")
 
 [node name="items" type="Node2D" parent="map/table/utilities/plates/plate0" unique_id=1005732374]
 
+[node name="locked" type="Panel" parent="map/table/utilities/plates/plate0" unique_id=2105294116]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hy75c")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/plates/plate0" unique_id=109086777 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/plates/plate0/buy" unique_id=233237425]
+position = Vector2(-587, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="lock" type="Control" parent="map/table/utilities/plates/plate0" unique_id=1761218659]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=1831756604]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=287708969]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=596891883]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=1935441481]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=1173307250]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/plates/plate0/lock" unique_id=1716126134]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="plate1" type="Node2D" parent="map/table/utilities/plates" unique_id=1471324272]
 position = Vector2(-428, -53)
 
@@ -3349,6 +4223,85 @@ offset_right = 64.0
 offset_bottom = 144.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
+[node name="locked" type="Panel" parent="map/table/utilities/plates/plate1" unique_id=248998815]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hy75c")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/plates/plate1" unique_id=1689290197 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/plates/plate1/buy" unique_id=745945802]
+position = Vector2(-587, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="lock" type="Control" parent="map/table/utilities/plates/plate1" unique_id=863368017]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=1903301766]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=1839793876]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=2010836241]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=1359747786]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=2003788506]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/plates/plate1/lock" unique_id=1028151127]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="plate2" type="Node2D" parent="map/table/utilities/plates" unique_id=755839579]
 position = Vector2(-372, 1)
@@ -3379,6 +4332,85 @@ offset_bottom = 144.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
 
+[node name="locked" type="Panel" parent="map/table/utilities/plates/plate2" unique_id=925750565]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hy75c")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/plates/plate2" unique_id=651167044 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/plates/plate2/buy" unique_id=610239694]
+position = Vector2(-587, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="lock" type="Control" parent="map/table/utilities/plates/plate2" unique_id=596923115]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=1500977494]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=1714586699]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=2127648486]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=621443915]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=1155905710]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/plates/plate2/lock" unique_id=766126367]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="plate3" type="Node2D" parent="map/table/utilities/plates" unique_id=805557768]
 position = Vector2(-356, -53)
 
@@ -3407,6 +4439,85 @@ offset_right = 64.0
 offset_bottom = 144.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h1bth")
+
+[node name="locked" type="Panel" parent="map/table/utilities/plates/plate3" unique_id=64677254]
+offset_left = 1.0
+offset_top = 98.0
+offset_right = 64.0
+offset_bottom = 144.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_hy75c")
+
+[node name="buy" type="Area2D" parent="map/table/utilities/plates/plate3" unique_id=1581826943 groups=["buy_area"]]
+position = Vector2(620, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map/table/utilities/plates/plate3/buy" unique_id=189601374]
+position = Vector2(-587, 121)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_ncv88")
+
+[node name="lock" type="Control" parent="map/table/utilities/plates/plate3" unique_id=1852107845]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 11.0
+offset_top = 113.0
+offset_right = 51.0
+offset_bottom = 153.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=1965047344]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=1571002957]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=937832870]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=1121808956]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=353571076]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map/table/utilities/plates/plate3/lock" unique_id=198392894]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="basket" type="Node2D" parent="map/table" unique_id=2071571903]
 position = Vector2(-3, 2)
@@ -8175,7 +9286,7 @@ text = "COFFEE"
 [node name="coffee_machine" type="Area2D" parent="map2/table/utilities/coffee_machine" unique_id=564860679]
 position = Vector2(-327, 77)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/coffee_machine/coffee_machine" unique_id=1350108775]
+[node name="CollisionShape2Dx" type="CollisionShape2D" parent="map2/table/utilities/coffee_machine/coffee_machine" unique_id=1350108775]
 visible = false
 position = Vector2(40, 79.5)
 shape = SubResource("RectangleShape2D_vlew8")
@@ -8219,10 +9330,84 @@ offset_bottom = 233.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 
+[node name="locked" type="Polygon2D" parent="map2/table/utilities/coffee_machine" unique_id=1856328340]
+color = Color(0, 0, 0, 0.8784314)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
 [node name="hover" type="Polygon2D" parent="map2/table/utilities/coffee_machine" unique_id=1135849404 groups=["hover_polygon"]]
 visible = false
 color = Color(0, 0, 0, 0.1764706)
 polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="buy" type="Area2D" parent="map2/table/utilities/coffee_machine" unique_id=1346997253 groups=["buy_area"]]
+position = Vector2(-327, 77)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/coffee_machine/buy" unique_id=807982976]
+position = Vector2(40, 79.5)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="lock" type="Control" parent="map2/table/utilities/coffee_machine" unique_id=1905972422]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -308.0
+offset_top = 155.0
+offset_right = -268.0
+offset_bottom = 195.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=115628781]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=1991213588]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=1017349889]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=1835042696]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=464827440]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/coffee_machine/lock" unique_id=1705517954]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="shake_machine" type="Node2D" parent="map2/table/utilities" unique_id=2006073314]
 position = Vector2(690, -166)
@@ -8364,6 +9549,80 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 visible = false
 color = Color(0, 0, 0, 0.1764706)
 polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="locked" type="Polygon2D" parent="map2/table/utilities/shake_machine" unique_id=1848221015]
+color = Color(0, 0, 0, 0.8784314)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="buy" type="Area2D" parent="map2/table/utilities/shake_machine" unique_id=1253706338 groups=["buy_area"]]
+position = Vector2(-327, 77)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/shake_machine/buy" unique_id=1529052327]
+position = Vector2(40, 79.5)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="lock" type="Control" parent="map2/table/utilities/shake_machine" unique_id=183037396]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -308.0
+offset_top = 155.0
+offset_right = -268.0
+offset_bottom = 195.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=1157215693]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=475224830]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=2088225058]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=1692990989]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=2078810621]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/shake_machine/lock" unique_id=1099193485]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="soda_machine" type="Node2D" parent="map2/table/utilities" unique_id=826929325]
 position = Vector2(573, -166)
@@ -8533,6 +9792,80 @@ visible = false
 color = Color(0, 0, 0, 0.1764706)
 polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
 
+[node name="locked" type="Polygon2D" parent="map2/table/utilities/soda_machine" unique_id=81092062]
+color = Color(0, 0, 0, 0.8784314)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="buy" type="Area2D" parent="map2/table/utilities/soda_machine" unique_id=803421847 groups=["buy_area"]]
+position = Vector2(-327, 77)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/soda_machine/buy" unique_id=24870457]
+position = Vector2(40, 79.5)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="lock" type="Control" parent="map2/table/utilities/soda_machine" unique_id=1379406862]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -308.0
+offset_top = 155.0
+offset_right = -268.0
+offset_bottom = 195.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=120018189]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=1223615769]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=188297684]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=252637408]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=519271396]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/soda_machine/lock" unique_id=533218376]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
+
 [node name="juice_machine" type="Node2D" parent="map2/table/utilities" unique_id=1283256602]
 position = Vector2(453, -166)
 
@@ -8673,6 +10006,80 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_rvhxa")
 visible = false
 color = Color(0, 0, 0, 0.1764706)
 polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="locked" type="Polygon2D" parent="map2/table/utilities/juice_machine" unique_id=1415405398]
+color = Color(0, 0, 0, 0.8784314)
+polygon = PackedVector2Array(-335, 77, -232, 77, -232, 222, -243, 238, -341, 238, -341, 218, -335, 205, -334, 126, -342, 127, -342, 95)
+
+[node name="buy" type="Area2D" parent="map2/table/utilities/juice_machine" unique_id=1468794437 groups=["buy_area"]]
+position = Vector2(-327, 77)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map2/table/utilities/juice_machine/buy" unique_id=1550860310]
+position = Vector2(40, 79.5)
+shape = SubResource("RectangleShape2D_vlew8")
+
+[node name="lock" type="Control" parent="map2/table/utilities/juice_machine" unique_id=2084873154]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -308.0
+offset_top = 155.0
+offset_right = -268.0
+offset_bottom = 195.0
+mouse_filter = 2
+
+[node name="Panel3" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=69660792]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -14.0
+offset_right = 31.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel5" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=448291786]
+layout_mode = 0
+offset_left = 11.0
+offset_top = -12.0
+offset_right = 29.0
+offset_bottom = 10.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_g0jan")
+
+[node name="Panel4" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=74168439]
+layout_mode = 0
+offset_left = 10.0
+offset_top = -13.0
+offset_right = 30.0
+offset_bottom = 11.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_uh8v6")
+
+[node name="Panel" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=1253201886]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -1.0
+offset_right = 34.0
+offset_bottom = 27.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ncv88")
+
+[node name="Panel2" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=1688633378]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 6.0
+offset_right = 23.0
+offset_bottom = 12.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_1fd0d")
+
+[node name="Panel6" type="Panel" parent="map2/table/utilities/juice_machine/lock" unique_id=262267594]
+layout_mode = 0
+offset_left = 18.0
+offset_top = 11.0
+offset_right = 22.0
+offset_bottom = 20.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0mjh4")
 
 [node name="basket" type="Node2D" parent="map2/table" unique_id=1394784682]
 position = Vector2(-3, 2)
@@ -9198,6 +10605,7 @@ text = "Buy a board for packing chickens and potatoes."
 autowrap_mode = 2
 
 [node name="msg" type="Label" parent="CanvasLayer" unique_id=1156576289 groups=["init_hide"]]
+visible = false
 offset_left = 285.0
 offset_top = 22.0
 offset_right = 1005.0
@@ -9278,6 +10686,78 @@ position = Vector2(42.000004, 55.000008)
 rotation = -0.4300428
 scale = Vector2(0.23461343, 0.23461343)
 texture = ExtResource("9_0tnpc")
+
+[node name="buy_menu" type="Control" parent="CanvasLayer" unique_id=1814427376 groups=["init_hide"]]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+
+[node name="bg" type="Panel" parent="CanvasLayer/buy_menu" unique_id=360633769]
+layout_mode = 0
+offset_left = 885.7439
+offset_top = 224.0
+offset_right = 1377.2317
+offset_bottom = 422.87918
+scale = Vector2(-1, 1)
+theme_override_styles/panel = SubResource("StyleBoxFlat_eky20")
+
+[node name="cancel" type="Button" parent="CanvasLayer/buy_menu" unique_id=192536246]
+layout_mode = 0
+offset_left = 656.0
+offset_top = 359.0
+offset_right = 761.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Cancel"
+
+[node name="buy" type="Button" parent="CanvasLayer/buy_menu" unique_id=2103305299]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 359.0
+offset_right = 631.0
+offset_bottom = 408.0
+theme_override_fonts/font = ExtResource("4_lbhrr")
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxFlat_gxtfn")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_twgab")
+theme_override_styles/hover = SubResource("StyleBoxFlat_02fa5")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_nepv3")
+text = "Buy"
+
+[node name="title" type="Label" parent="CanvasLayer/buy_menu" unique_id=1348612120]
+layout_mode = 0
+offset_left = 503.0
+offset_top = 230.0
+offset_right = 778.0
+offset_bottom = 271.0
+text = "Coffee Machine"
+label_settings = SubResource("LabelSettings_vlew8")
+horizontal_alignment = 1
+
+[node name="stat1" type="Label" parent="CanvasLayer/buy_menu" unique_id=386143118]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 280.0
+offset_right = 620.0
+offset_bottom = 321.0
+text = "Buying price: 1000$"
+label_settings = SubResource("LabelSettings_o3ulk")
+
+[node name="stat2" type="Label" parent="CanvasLayer/buy_menu" unique_id=1924436375]
+layout_mode = 0
+offset_left = 414.0
+offset_top = 314.0
+offset_right = 652.0
+offset_bottom = 355.0
+text = "Average product: 100$"
+label_settings = SubResource("LabelSettings_o3ulk")
 
 [node name="cook_menu" type="Control" parent="CanvasLayer" unique_id=152757985 groups=["init_show"]]
 visible = false
@@ -9768,10 +11248,10 @@ parameters/looping = true
 [connection signal="input_event" from="map/table/utilities/containers/chicken/chicken_container2" to="." method="_on_chicken_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/containers/potato/potatoes_container2" to="." method="_on_potatoes_container_input_event"]
 [connection signal="input_event" from="map/table/utilities/preparing/preparing_area" to="." method="_on_preparing_input_event"]
-[connection signal="input_event" from="map/table/utilities/grill/0/grill0" to="." method="_on_grill_0_input_event"]
-[connection signal="input_event" from="map/table/utilities/grill/1/grill1" to="." method="_on_grill_1_input_event"]
-[connection signal="input_event" from="map/table/utilities/grill/2/grill2" to="." method="_on_grill_2_input_event"]
-[connection signal="input_event" from="map/table/utilities/grill/3/grill3" to="." method="_on_grill_3_input_event"]
+[connection signal="input_event" from="map/table/utilities/grill/grill0/grill0" to="." method="_on_grill_0_input_event"]
+[connection signal="input_event" from="map/table/utilities/grill/grill1/grill1" to="." method="_on_grill_1_input_event"]
+[connection signal="input_event" from="map/table/utilities/grill/grill2/grill2" to="." method="_on_grill_2_input_event"]
+[connection signal="input_event" from="map/table/utilities/grill/grill3/grill3" to="." method="_on_grill_3_input_event"]
 [connection signal="input_event" from="map/table/utilities/fryers/fryer/fryer" to="." method="_on_fryer_input_event"]
 [connection signal="input_event" from="map/table/utilities/fryers/fryer2/fryer" to="." method="_on_fryer2_input_event"]
 [connection signal="input_event" from="map/table/utilities/fryers/fryer3/fryer" to="." method="_on_fryer3_input_event"]
@@ -9847,6 +11327,8 @@ parameters/looping = true
 [connection signal="mouse_exited" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_mouse_exited"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/buttons/packing_board" to="." method="_on_packing_board_pressed"]
 [connection signal="pressed" from="CanvasLayer/upgrade_menu/menu3/back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="CanvasLayer/buy_menu/cancel" to="." method="_on_cancel_buying_pressed"]
+[connection signal="pressed" from="CanvasLayer/buy_menu/buy" to="." method="_on_buy_utility_pressed"]
 [connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cancel" to="." method="close_cook_menu"]
 [connection signal="pressed" from="CanvasLayer/cook_menu/coffee/cook" to="." method="cook_coffee"]
 [connection signal="pressed" from="CanvasLayer/cook_menu/shake/cancel" to="." method="close_cook_menu"]

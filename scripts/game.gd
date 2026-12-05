@@ -151,9 +151,9 @@ func hover_utilities():
 	for hover in get_tree().get_nodes_in_group("hover_polygon"):
 		for child in hover.get_parent().get_children():
 			if child is Area2D:
-				print(child)
+				#print(child)
 				
-				if hover is Polygon2D: hover.color = Color("#0000002d")
+				#if hover is Polygon2D: hover.color = Color("#0000002d")
 				hover.visible = 0
 				
 				child.mouse_entered.connect(func():
@@ -165,6 +165,85 @@ func hover_utilities():
 				
 				
 				break
+
+func buy_areas():
+	for area in get_tree().get_nodes_in_group("buy_area"):
+		var send_area
+		for child in area.get_parent().get_children():
+			if child is Area2D:
+				send_area = child
+				child.get_child(0).set_deferred("disabled", 1)
+				break
+				
+		for child in area.get_parent().get_children():
+			if child.name == "hover":
+				area.mouse_entered.connect(func():
+					child.visible = 1
+				)
+				area.mouse_exited.connect(func():
+					child.visible = 0
+				)
+				
+				area.input_event.connect(func(_viewport: Viewport, event: InputEvent, _shape_idx: int) -> void:
+					if check_event(event):
+						buy_utility(send_area)
+				)
+		
+		print(area)
+		
+
+var utilities_prices = [
+	["coffee_machine", 1000, 50],
+	["shake_machine", 1000, 50],
+	["juice_machine", 1000, 50],
+	["soda_machine", 1000, 50],
+	["cutting_board", 500, 0],
+	["packing_board", 500, 0],
+	["fryer", 111, 11],
+	["fryer2", 111, 11],
+	["fryer3", 111, 11],
+	["grill0", 0, 100],
+	["grill1", 100, 99],
+	["grill2", 100, 99],
+	["grill3", 100, 99],
+	["plate0", 50, 100],
+	["plate1", 100, 99],
+	["plate2", 100, 99],
+	["plate3", 100, 99],
+	
+	
+
+]
+
+func buy_utility(send_area):
+	print(send_area)
+	buying_utility = send_area
+	for i in utilities_prices:
+		if i[0] == buying_utility.get_parent().name:
+			buying_array = i
+			$CanvasLayer/buy_menu/title.text = i[0]
+			$CanvasLayer/buy_menu/stat1.text = "Buying price: " + str(i[1]) + "$"
+			$CanvasLayer/buy_menu/stat2.text = "Average product: " + str(i[2]) + "$"
+			
+			$CanvasLayer/buy_menu.visible = 1
+
+var buying_utility = null
+var buying_array = null
+
+func _on_buy_utility_pressed() -> void:
+	if buying_array[1] > money: return
+	sell(-buying_array[1])
+	buying_utility.get_child(0).set_deferred("disabled", 0)
+	buying_utility.get_parent().get_node("buy").visible = 0
+	buying_utility.get_parent().get_node("locked").visible = 0
+	buying_utility.get_parent().get_node("lock").visible = 0
+	
+	_on_cancel_buying_pressed()
+
+
+func _on_cancel_buying_pressed() -> void:
+	$CanvasLayer/buy_menu.visible = 0
+
 
 
 func _ready() -> void:
@@ -185,6 +264,8 @@ func _ready() -> void:
 	hover_area_group()
 	hover_area_group_mini()
 	hover_utilities()
+	buy_areas()
+	
 	
 	open_container($map2/table/utilities/containers_covers/container5)
 	open_container($map2/table/utilities/containers_covers/container6)

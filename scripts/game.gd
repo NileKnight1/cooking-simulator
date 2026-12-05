@@ -1775,6 +1775,8 @@ func cook_soda():
 				msg("No ice.")
 				return
 			
+			if soda_add_ice: soda_machine_ice -= 1
+			
 			soda_machine_cola -= 1
 			$CanvasLayer/cook_menu/soda/stat1.text = "Cola: " + str(roundi((soda_machine_cola / 10.0) * 100.0)) + "%"
 			soda_case += 1
@@ -1881,7 +1883,10 @@ func cook_juice():
 				return
 			
 			if juice_add_ice: juice_machine_ice -= 1
+			
 			$CanvasLayer/cook_menu/juice/stat1.text = "Ice: " + str(roundi((juice_machine_ice / 10.0) * 100.0)) + "%"
+			$CanvasLayer/cook_menu/juice/stat2.text = "Flavour: none"
+			
 			juice_case += 1
 			cook_juice()
 		2:
@@ -1901,7 +1906,7 @@ func cook_juice():
 				$CanvasLayer/cook_menu/juice.visible = 0
 				$map2/table/utilities/juice_machine/items.get_child(0).get_node(juice_machine_flavor).visible = 1
 				if juice_add_ice: $map2/table/utilities/juice_machine/items.get_child(0).get_node("ice").visible = 1
-				
+				juice_machine_flavor = "none"
 				juice_cook_time = 0
 				$CanvasLayer/cook_menu/juice/checkbox_ice.disabled = 0
 				light($map2/table/utilities/juice_machine, "ready")

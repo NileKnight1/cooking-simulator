@@ -339,9 +339,8 @@ func start_game():
 
 	await get_tree().create_timer(0.5).timeout
 	$map/table/main_menu.visible = 0
-	open_container($map/table/utilities/containers_covers/bread)
-	await get_tree().create_timer(0.3).timeout
-	open_container($map/table/utilities/containers_covers/meat)
+	open_container($map/table/utilities/containers_covers/container1)
+	#await get_tree().create_timer(0.3).timeout
 	await get_tree().create_timer(0.5).timeout
 	
 	play_sound(sound_moving)
@@ -370,8 +369,8 @@ func force_start_game():
 	close_container($map/table/main_menu/containers_covers/settings)
 
 	$map/table/main_menu.visible = 0
-	open_container($map/table/utilities/containers_covers/bread)
-	open_container($map/table/utilities/containers_covers/meat)
+	open_container($map/table/utilities/containers_covers/container1)
+	open_container($map/table/utilities/containers_covers/container7)
 	
 	play_sound(sound_moving)
 	var tween = create_tween().set_parallel()
@@ -1395,7 +1394,11 @@ func fryer_cook(n):
 	else:
 		_print("no potato_cut")
 
-func _on_packets_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+func _on_sticks_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
+	if check_event(event):
+		_equip_item("stick", 1)
+
+func _on_packet_container_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:
 	if check_event(event):
 		_equip_item("packet", 1)
 		
